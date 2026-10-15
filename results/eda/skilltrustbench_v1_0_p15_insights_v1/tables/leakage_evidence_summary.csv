@@ -1,0 +1,6 @@
+evidence_type,group_count,non_singleton_group_count,cases_in_non_singleton_groups,largest_group_size
+exact_case_fingerprint,5520,0,0,1
+normalized_root_skill_sha256,5517,2,4,2
+dataset_family_id,5,4,36,29
+near_root_skill,3952,3952,3520,
+shared_nonempty_file_sha256,6530,6530,5051,235

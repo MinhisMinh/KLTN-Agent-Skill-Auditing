@@ -1,0 +1,11 @@
+{
+  "input_dir": "results/eda/skilltrustbench_v1_0_p1_static_v1",
+  "output_dir": "results/eda/skilltrustbench_v1_0_p15_insights_v1",
+  "seed": 42,
+  "train_fraction": 0.70,
+  "validation_fraction": 0.15,
+  "test_fraction": 0.15,
+  "confidence_level": 0.95,
+  "labels": ["normal", "suspicious", "malicious"],
+  "largest_clusters_limit": 50
+}

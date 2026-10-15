@@ -75,6 +75,17 @@
 - **Consequences:** Python receives structural complexity and call evidence. Other languages have lower-confidence lexical coverage that can match comments and strings. Cross-file flows and additional language ASTs are deferred.
 - **Evidence:** `eda_config_p1.json`; `src/eda/static_analysis.py`; `results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json`; `security_features.parquet`.
 
+## DEC-2026-010 — Use leakage-cluster grouping for primary benchmark evaluation
+- **Date:** 2026-10-15
+- **Status:** Proposed; implemented as a Checkpoint 2 comparison protocol
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** The P1.5 Module A run observes that a random stratified split crosses 674 non-singleton leakage components, involving 2,513 cases in those components. Source labels also carry substantial judgment information.
+- **Options considered:** Use only a case-level random stratified split; group connected leakage components; hold out complete sources; report all three as complementary protocols.
+- **Decision and rationale:** Use the leakage-cluster grouped split as the proposed primary evaluation protocol because it prevents known exact, family and accepted near-duplicate relationships from crossing partitions. Retain the random split as a leakage-sensitive diagnostic and the feasible source holdout as a stronger source-shift stress test.
+- **Consequences:** The primary split has zero known crossing components but does not preserve every source in every partition. Connected components can contain transitive weak links, so results should include split composition and sensitivity to the clustering method. Source-only scores remain shortcut diagnostics, not detector performance.
+- **Evidence:** `docs/p15_methodology.md`; `results/eda/skilltrustbench_v1_0_p15_insights_v1/dataset_bias_report.md`; `split_validation.json`; `tables/split_manifest.csv`; `tables/source_only_baseline_metrics.csv`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

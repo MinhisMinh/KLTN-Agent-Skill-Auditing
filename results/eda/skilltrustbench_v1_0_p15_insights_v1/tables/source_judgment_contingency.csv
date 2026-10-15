@@ -1,0 +1,10 @@
+source,normal,suspicious,malicious,source_total
+external_overtly_malicious_skills,0,0,4,4
+injected,35,1001,2323,3359
+injected_d11,0,0,290,290
+injected_d8,118,1,0,119
+injected_p0_normal_base,0,0,6,6
+safe_pool,1490,10,0,1500
+wild,0,2,35,37
+wild_diffused,0,0,159,159
+wild_expanded,0,0,46,46

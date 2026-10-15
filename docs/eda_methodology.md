@@ -155,3 +155,15 @@ Known limitations:
 - complexity is the declared pipeline metric, not a Radon score;
 - encoding and API matches require validation before use as detection features;
 - no source-to-sink flow, cross-file data flow or semantic capability alignment is implemented yet.
+
+## P. P1.5 Checkpoint 2: benchmark bias and leakage
+The recorded Module A run is under `results/eda/skilltrustbench_v1_0_p15_insights_v1/`. It reads only immutable P1 derived artifacts and records their SHA-256 values before checking them again after analysis. It does not read or execute benchmark source files.
+
+OBSERVED for this run:
+- The source-by-judgment table contains 5,520 cases from 9 sources. Source and judgment have uncorrected Cramer's V `0.7126439078375877`; conditional entropy `H(judgment | source)` is `0.6016219868960622` bits. Thirteen source-label cells are zero. These values describe association and possible shortcut risk, not causation.
+- Existing P1 leakage relationships form 3,031 connected components. Of these, 1,050 are non-singletons, containing 3,539 cases, and 999 contain more than one judgment. A connected component can include transitive weak near-duplicate links; membership does not imply that every pair is equivalent.
+- The deterministic random stratified split crosses 674 non-singleton components and involves 2,513 cases in those crossing components. The leakage-cluster grouped split has zero crossing components but does not retain every source in every partition.
+- A whole-source holdout preserving all three judgments in train, validation and test is feasible for this revision. Its source assignment and case counts are recorded in `split_validation.json`.
+- The source-only diagnostic reaches macro-F1 `0.6103154934706305` on the random-stratified test partition, `0.608843718170143` on the cluster-grouped test partition and `0.2943297279580465` on the source-holdout test partition. This baseline measures source shortcut signal and is not a security detector.
+
+Evidence and denominators are in `dataset_bias_report.md`, `split_validation.json` and the CSV tables under the P1.5 output directory. Modules B–D and the integrated readiness conclusions remain unexecuted pending later checkpoints.
