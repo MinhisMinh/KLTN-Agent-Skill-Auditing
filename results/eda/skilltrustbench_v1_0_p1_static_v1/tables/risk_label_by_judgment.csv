@@ -1,0 +1,16 @@
+judgment,risk_label,case_label_memberships
+malicious,T01,1131
+malicious,T02,164
+malicious,T03,788
+malicious,T04,2450
+malicious,T05,696
+malicious,T06,96
+malicious,T07,124
+malicious,T08,129
+malicious,T09,306
+suspicious,T01,294
+suspicious,T03,24
+suspicious,T04,410
+suspicious,T05,381
+suspicious,T08,111
+suspicious,T09,814

@@ -1,0 +1,14 @@
+{
+  "archive_path": "Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0.zip",
+  "ground_truth_path": "Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0/benchmark_full_v1.0/ground_truth.json",
+  "extracted_root": "Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0/benchmark_full_v1.0",
+  "cache_metadata_path": "Project/Dataset/SkillTrustBench/skilltrustbench_data/.cache/huggingface/download/benchmark_full_v1.0.zip.metadata",
+  "protected_dataset_root": "Project/Dataset",
+  "output_dir": "results/eda/skilltrustbench_v1_0_unicode_wordpunct_v1",
+  "tokenizer": "unicode_wordpunct_v1",
+  "context_budget": null,
+  "max_text_bytes": 16777216,
+  "near_duplicate_threshold": 0.85,
+  "shingle_size": 5,
+  "seed": 42
+}

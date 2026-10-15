@@ -1,0 +1,17 @@
+rule_id,category,finding_count
+API_DESERIALIZE,deserialization,22
+API_DYNAMIC_CODE,dynamic_execution,2907
+API_DYNAMIC_IMPORT,dynamic_import,119
+API_ENV_ACCESS,environment_access,760
+API_FILE_DELETE,filesystem_delete,329
+API_FILE_WRITE,filesystem_write,3165
+API_NETWORK,network_access,2314
+API_PACKAGE_INSTALL,dependency_install,1326
+API_PRIVILEGE,privilege_change,432
+API_PROCESS_EXEC,process_execution,1524
+API_SHELL_TOOL,process_execution,1911
+ENC_BASE64_LONG,encoding_indicator,5070
+ENC_HEX_ESCAPE_DENSE,encoding_indicator,14
+ENC_HIGH_ENTROPY_LINE,encoding_indicator,5115
+ENC_LONG_LINE,encoding_indicator,619
+ENC_UNICODE_ESCAPE_DENSE,encoding_indicator,54

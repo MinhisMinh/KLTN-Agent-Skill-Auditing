@@ -1,0 +1,15 @@
+source,judgment,case_count
+external_overtly_malicious_skills,malicious,4
+injected,malicious,2323
+injected,normal,35
+injected,suspicious,1001
+injected_d11,malicious,290
+injected_d8,normal,118
+injected_d8,suspicious,1
+injected_p0_normal_base,malicious,6
+safe_pool,normal,1490
+safe_pool,suspicious,10
+wild,malicious,35
+wild,suspicious,2
+wild_diffused,malicious,159
+wild_expanded,malicious,46

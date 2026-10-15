@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "--config",
+    "eda_config_p1.json"
+  ],
+  "counts": {
+    "case_rows": 5520,
+    "exact_duplicate_groups": 6547,
+    "file_rows": 37720,
+    "label_link_rows": 21097,
+    "near_duplicate_edges": 3952,
+    "security_findings": 25681
+  },
+  "duration_seconds": 212.82351300000005,
+  "figures": [
+    "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1\\figures\\judgment_distribution.png",
+    "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1\\figures\\files_per_case.png"
+  ],
+  "generated_at_utc": "2026-10-15T00:34:38.802972+00:00",
+  "status": "completed",
+  "warnings": [
+    "License remains unresolved."
+  ],
+  "working_directory": "D:\\UIT\\KLTN"
+}

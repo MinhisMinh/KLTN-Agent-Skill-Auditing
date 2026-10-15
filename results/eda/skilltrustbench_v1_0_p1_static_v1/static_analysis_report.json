@@ -1,0 +1,145 @@
+{
+  "finding_category_counts": {
+    "dependency_install": 1326,
+    "deserialization": 22,
+    "dynamic_execution": 2907,
+    "dynamic_import": 119,
+    "encoding_indicator": 10872,
+    "environment_access": 760,
+    "filesystem_delete": 329,
+    "filesystem_write": 3165,
+    "network_access": 2314,
+    "privilege_change": 432,
+    "process_execution": 3435
+  },
+  "finding_count": 25681,
+  "limitations": [
+    "Only Python receives AST parsing in this version.",
+    "Non-Python API findings use lexical rules and may match comments or strings.",
+    "Findings are static indicators, not verified vulnerabilities or behavior.",
+    "Cyclomatic complexity is decision-points-plus-one and is not a Radon score."
+  ],
+  "parse_status_by_extension": {
+    ".cfg": {
+      "encoding_scan_only": 4
+    },
+    ".cjs": {
+      "lexical_only": 21
+    },
+    ".cpp": {
+      "lexical_only": 18
+    },
+    ".cs": {
+      "lexical_only": 22
+    },
+    ".css": {
+      "lexical_only": 30
+    },
+    ".csv": {
+      "encoding_scan_only": 32
+    },
+    ".go": {
+      "lexical_only": 10
+    },
+    ".h": {
+      "lexical_only": 24
+    },
+    ".html": {
+      "lexical_only": 248
+    },
+    ".ini": {
+      "encoding_scan_only": 13
+    },
+    ".js": {
+      "lexical_only": 867
+    },
+    ".json": {
+      "encoding_scan_only": 1812
+    },
+    ".jsx": {
+      "lexical_only": 9
+    },
+    ".lock": {
+      "encoding_scan_only": 10
+    },
+    ".md": {
+      "encoding_scan_only": 15393,
+      "not_decoded": 6
+    },
+    ".mjs": {
+      "lexical_only": 243
+    },
+    ".py": {
+      "python_ast_parse_error": 140,
+      "python_ast_parsed": 10483
+    },
+    ".pyc": {
+      "not_decoded": 3
+    },
+    ".rb": {
+      "lexical_only": 9
+    },
+    ".rs": {
+      "lexical_only": 35
+    },
+    ".sh": {
+      "lexical_only": 3429
+    },
+    ".sql": {
+      "lexical_only": 20
+    },
+    ".svg": {
+      "encoding_scan_only": 51
+    },
+    ".swift": {
+      "lexical_only": 3
+    },
+    ".toml": {
+      "encoding_scan_only": 47
+    },
+    ".ts": {
+      "lexical_only": 329
+    },
+    ".tsx": {
+      "lexical_only": 20
+    },
+    ".txt": {
+      "encoding_scan_only": 3796,
+      "not_decoded": 1
+    },
+    ".yaml": {
+      "encoding_scan_only": 507
+    },
+    ".yml": {
+      "encoding_scan_only": 67
+    }
+  },
+  "python_ast_version": "python_ast_3_12_v1",
+  "rule_counts": {
+    "API_DESERIALIZE": 22,
+    "API_DYNAMIC_CODE": 2907,
+    "API_DYNAMIC_IMPORT": 119,
+    "API_ENV_ACCESS": 760,
+    "API_FILE_DELETE": 329,
+    "API_FILE_WRITE": 3165,
+    "API_NETWORK": 2314,
+    "API_PACKAGE_INSTALL": 1326,
+    "API_PRIVILEGE": 432,
+    "API_PROCESS_EXEC": 1524,
+    "API_SHELL_TOOL": 1911,
+    "ENC_BASE64_LONG": 5070,
+    "ENC_HEX_ESCAPE_DENSE": 14,
+    "ENC_HIGH_ENTROPY_LINE": 5115,
+    "ENC_LONG_LINE": 619,
+    "ENC_UNICODE_ESCAPE_DENSE": 54
+  },
+  "ruleset_version": "p1_static_v1",
+  "status_counts": {
+    "encoding_scan_only": 21749,
+    "lexical_only": 5337,
+    "not_decoded": 11,
+    "python_ast_parse_error": 140,
+    "python_ast_parsed": 10483
+  },
+  "truncated_finding_count": 0
+}

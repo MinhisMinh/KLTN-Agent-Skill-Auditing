@@ -1,0 +1,7 @@
+judgment,ast_status,file_count
+malicious,python_ast_parse_error,106
+malicious,python_ast_parsed,5898
+normal,python_ast_parse_error,16
+normal,python_ast_parsed,2245
+suspicious,python_ast_parse_error,18
+suspicious,python_ast_parsed,2340

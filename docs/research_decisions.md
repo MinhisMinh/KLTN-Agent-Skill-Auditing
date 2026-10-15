@@ -1,0 +1,88 @@
+# Research Decision Log
+
+**Updated:** 2026-10-15. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
+
+## DEC-2026-001 — Use SkillTrustBench as the initial evaluation dataset
+- **Status:** Proposed (dataset selected in discussion; formal revision/approval TBD)
+- **Context:** Research focuses on third-party AI Agent Skill security auditing.
+- **Proposal:** Profile and evaluate on SkillTrustBench; freeze an exact revision before reporting statistics.
+- **Reason:** Aligns with user-selected benchmark and planned thesis evaluation.
+- **Evidence:** User's dataset choice; `docs/research_context.md`; official dataset page.
+- **Follow-up:** Inspect actual local dataset, license, labels, schema, checksum.
+
+## DEC-2026-002 — Make CASE the primary analytical unit
+- **Status:** Proposed
+- **Context:** A skill may consist of multiple files; file counts alone cannot represent security samples.
+- **Proposal:** Maintain both file-level and case-level features, joining on stable IDs.
+- **Reason:** Avoid pseudo-replication and support label-aware evaluation.
+- **Follow-up:** Confirm dataset case identifiers and mappings.
+
+## DEC-2026-003 — Prioritize read-only EDA before audit model implementation
+- **Status:** Proposed
+- **Context:** Current known result is a file-type inventory; LOC, tokens, structure and bias not yet validated.
+- **Proposal:** P0 integrity/schema/LOC/tokens/labels/duplicates; P1 AST/API heuristics; P2 semantic alignment and performance.
+- **Reason:** Provides evidence for architectural and budget decisions.
+- **Follow-up:** Produce reproducible case/file feature tables and descriptive report.
+
+## DEC-2026-004 — Preserve three-view auditing architecture as thesis direction
+- **Status:** Proposed implementation approach; architecture described in thesis proposal
+- **Context:** Proposal describes Semantic, Code AST and API/Privilege views with fusion and LLM static reasoning.
+- **Proposal:** Compare each view and combinations through controlled ablation; report evidence spans.
+- **Reason:** Aligns experimental design with thesis objectives.
+- **Follow-up:** Specify interface schemas, baselines and metrics after EDA.
+
+## DEC-2026-005 — Treat benchmark skill contents as untrusted
+- **Status:** Proposed operational safeguard
+- **Context:** Skill packages may contain malicious instructions or executable payloads.
+- **Proposal:** Read-only static analysis by default; no execution/import/install/network calls from samples.
+- **Reason:** Prevents analysis tooling from triggering attacks.
+- **Follow-up:** Define separate approval gate for sandbox dynamic testing.
+
+## DEC-2026-006 — Share ChatGPT/Codex context via versioned Markdown
+- **Status:** Proposed working convention
+- **Context:** Codex VS Code can read `D:\UIT\KLTN`; automatic access to ChatGPT Project history is not established.
+- **Proposal:** Maintain `AGENTS.md`, `docs/research_context.md`, `docs/eda_methodology.md`, and this decision log in Git.
+- **Reason:** Reusable, reviewable, durable handoff.
+- **Follow-up:** Copy into workspace, verify paths, ask Codex to read and summarize with file references.
+
+## DEC-2026-007 — Use the ZIP as the canonical P0 inventory
+- **Date:** 2026-10-14
+- **Status:** Proposed; implemented for the first local P0 run
+- **Owner:** TBD
+- **Context:** The ZIP contains canonical paths that cannot be represented exactly by a normal Windows extraction, and the current extracted tree lacks three archive files.
+- **Options considered:** Analyze the extracted tree directly; repair/re-extract before analysis; stream canonical bytes from the ZIP and reconcile the extracted tree separately.
+- **Decision and rationale:** The implemented pipeline streams file bytes from the hashed ZIP and treats extraction state as a separate integrity feature. This preserves canonical paths and avoids silently omitting files.
+- **Consequences:** File and case measurements describe archive contents. Local-path status is reported as exact, Windows-normalized or missing. The implementation does not modify the extracted dataset.
+- **Evidence:** `results/eda/skilltrustbench_v1_0_unicode_wordpunct_v1/dataset_manifest.json`; `data_quality_report.json`; `file_features.parquet`.
+
+## DEC-2026-008 — Use an offline lexical tokenizer for the initial P0 run
+- **Date:** 2026-10-14
+- **Status:** Proposed; implemented for the first local P0 run
+- **Owner:** TBD
+- **Context:** No model tokenizer has been approved, and `tiktoken` is not installed in the current environment.
+- **Options considered:** Block all token analysis; install/select a model tokenizer now; use a deterministic offline lexical tokenizer with an explicit limitation.
+- **Decision and rationale:** Use `unicode_wordpunct_v1` for reproducible descriptive token counts while leaving context-budget fields null.
+- **Consequences:** These counts support relative corpus profiling but must not be reported as LLM context-window consumption. A later model-tokenizer run must use a distinct output directory and manifest.
+- **Evidence:** `eda_config.json`; `dataset_manifest.json`; `case_features.parquet`.
+
+## DEC-2026-009 — Limit P1 AST v1 to Python and label all rules as indicators
+- **Date:** 2026-10-15
+- **Status:** Proposed; implemented for the first local P1 run
+- **Owner:** TBD
+- **Context:** Python's standard-library AST is available locally, while tree-sitter, tree-sitter language bundles and Radon are not installed. The benchmark also contains several non-Python languages.
+- **Options considered:** Install multi-language parsers before P1; analyze every language with regular expressions; use Python AST structurally and versioned lexical rules for supported non-Python files.
+- **Decision and rationale:** Implement `python_ast_3_12_v1` for Python and `lexical_static_v1` indicators for supported non-Python code. Store evidence spans and matched symbols without raw snippets. Mark every output as a static indicator rather than a verified vulnerability.
+- **Consequences:** Python receives structural complexity and call evidence. Other languages have lower-confidence lexical coverage that can match comments and strings. Cross-file flows and additional language ASTs are deferred.
+- **Evidence:** `eda_config_p1.json`; `src/eda/static_analysis.py`; `results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json`; `security_features.parquet`.
+
+## Decision entry template
+### DEC-YYYY-NNN — Title
+- **Date:** YYYY-MM-DD
+- **Status:** Proposed | Accepted | Superseded | Rejected
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** ...
+- **Options considered:** ...
+- **Decision and rationale:** ...
+- **Consequences:** ...
+- **Evidence:** ...

@@ -1,0 +1,50 @@
+{
+  "environment": {
+    "matplotlib": "3.8.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "tiktoken": null
+  },
+  "generated_at_utc": "2026-10-15T00:34:38.802972+00:00",
+  "inputs": {
+    "archive_and_local_ground_truth_match": true,
+    "archive_ground_truth_path": "benchmark_full_v1.0/ground_truth.json",
+    "archive_ground_truth_sha256": "46009af2edd1119901d4e0a1e139f5bf555c769b28b1a2fe2235051f6a902660",
+    "archive_path": "D:\\UIT\\KLTN\\Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\benchmark_full_v1.0.zip",
+    "archive_sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+    "archive_size_bytes": 80230995,
+    "cache_metadata": {
+      "lines": [
+        "f90517b7058fdcfea89af114c069fbf973f42bc7",
+        "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+        "1788622778.5628414"
+      ],
+      "note": "Cache line semantics were not inferred by the pipeline.",
+      "path": "D:\\UIT\\KLTN\\Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\.cache\\huggingface\\download\\benchmark_full_v1.0.zip.metadata",
+      "status": "observed_uninterpreted"
+    },
+    "dataset_version_observed": "v1.0",
+    "extracted_root": "D:\\UIT\\KLTN\\Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\benchmark_full_v1.0\\benchmark_full_v1.0",
+    "ground_truth_path": "D:\\UIT\\KLTN\\Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\benchmark_full_v1.0\\benchmark_full_v1.0\\ground_truth.json",
+    "ground_truth_sha256": "46009af2edd1119901d4e0a1e139f5bf555c769b28b1a2fe2235051f6a902660",
+    "license_status": "unresolved_no_local_license_supplied"
+  },
+  "parameters": {
+    "context_budget": null,
+    "max_findings_per_rule_per_file": 100,
+    "max_text_bytes": 16777216,
+    "near_duplicate_threshold": 0.85,
+    "python_ast_version": "python_ast_3_12_v1",
+    "seed": 42,
+    "shingle_size": 5,
+    "static_analysis": true,
+    "static_ruleset_version": "p1_static_v1",
+    "tokenizer_requested": "unicode_wordpunct_v1",
+    "tokenizer_resolved": "unicode_wordpunct_v1"
+  },
+  "pipeline": {
+    "name": "skilltrustbench-eda",
+    "version": "0.1.0"
+  }
+}

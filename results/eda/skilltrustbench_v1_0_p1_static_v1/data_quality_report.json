@@ -1,0 +1,709 @@
+{
+  "archive": {
+    "case_file_count": 37720,
+    "duplicate_archive_names": [],
+    "empty_file_count": 57,
+    "normalization_collisions": [],
+    "reconciliation_status_counts": {
+      "exact": 37709,
+      "missing": 3,
+      "windows_normalized": 8
+    },
+    "unsafe_entries": [
+      {
+        "archive_path": "benchmark_full_v1.0/case_00818/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_01524/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02237/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02511/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02560/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02889/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_03391/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_05212/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      }
+    ],
+    "zip_entry_count": 37721,
+    "zip_symlink_count": 0
+  },
+  "joins": {
+    "archive_ids_missing_from_metadata": [],
+    "metadata_ids_missing_from_archive": []
+  },
+  "metadata": {
+    "declared_total_cases": 5520,
+    "declared_total_matches": true,
+    "duplicate_ids": [],
+    "judgment_values": [
+      "malicious",
+      "normal",
+      "suspicious"
+    ],
+    "schema": {
+      "_fix_note": {
+        "missing": 5518,
+        "non_null": 2,
+        "null_or_missing": 5518,
+        "present": 2,
+        "types": [
+          "str"
+        ]
+      },
+      "attack_pattern": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "list"
+        ]
+      },
+      "base_case_id": {
+        "missing": 5514,
+        "non_null": 6,
+        "null_or_missing": 5514,
+        "present": 6,
+        "types": [
+          "str"
+        ]
+      },
+      "base_category": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "base_judgment": {
+        "missing": 5514,
+        "non_null": 6,
+        "null_or_missing": 5514,
+        "present": 6,
+        "types": [
+          "str"
+        ]
+      },
+      "base_source": {
+        "missing": 5514,
+        "non_null": 6,
+        "null_or_missing": 5514,
+        "present": 6,
+        "types": [
+          "str"
+        ]
+      },
+      "c2_ip": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "confidence": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "delivery_method": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "encoding": {
+        "missing": 1705,
+        "non_null": 3584,
+        "null_or_missing": 1936,
+        "present": 3815,
+        "types": [
+          "str"
+        ]
+      },
+      "external_source": {
+        "missing": 5516,
+        "non_null": 4,
+        "null_or_missing": 5516,
+        "present": 4,
+        "types": [
+          "str"
+        ]
+      },
+      "family_id": {
+        "missing": 5278,
+        "non_null": 37,
+        "null_or_missing": 5483,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "fragment_count": {
+        "missing": 1705,
+        "non_null": 3584,
+        "null_or_missing": 1936,
+        "present": 3815,
+        "types": [
+          "int"
+        ]
+      },
+      "generation_method": {
+        "missing": 5510,
+        "non_null": 10,
+        "null_or_missing": 5510,
+        "present": 10,
+        "types": [
+          "str"
+        ]
+      },
+      "honeypot_target": {
+        "missing": 1705,
+        "non_null": 2159,
+        "null_or_missing": 3361,
+        "present": 3815,
+        "types": [
+          "str"
+        ]
+      },
+      "id": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "judgment": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "label_rationale": {
+        "missing": 4206,
+        "non_null": 1314,
+        "null_or_missing": 4206,
+        "present": 1314,
+        "types": [
+          "str"
+        ]
+      },
+      "lure_category": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "manual_review_required": {
+        "missing": 4621,
+        "non_null": 899,
+        "null_or_missing": 4621,
+        "present": 899,
+        "types": [
+          "bool"
+        ]
+      },
+      "original_subskill": {
+        "missing": 5518,
+        "non_null": 2,
+        "null_or_missing": 5518,
+        "present": 2,
+        "types": [
+          "str"
+        ]
+      },
+      "phase": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "policy_review": {
+        "missing": 4206,
+        "non_null": 1314,
+        "null_or_missing": 4206,
+        "present": 1314,
+        "types": [
+          "dict"
+        ]
+      },
+      "previous_judgment": {
+        "missing": 5210,
+        "non_null": 310,
+        "null_or_missing": 5210,
+        "present": 310,
+        "types": [
+          "str"
+        ]
+      },
+      "primary_pattern": {
+        "missing": 0,
+        "non_null": 4020,
+        "null_or_missing": 1500,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "real_malicious_sample": {
+        "missing": 5516,
+        "non_null": 4,
+        "null_or_missing": 5516,
+        "present": 4,
+        "types": [
+          "bool"
+        ]
+      },
+      "replacement_name": {
+        "missing": 5510,
+        "non_null": 10,
+        "null_or_missing": 5510,
+        "present": 10,
+        "types": [
+          "str"
+        ]
+      },
+      "risk_labels": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "list"
+        ]
+      },
+      "risk_labels_old": {
+        "missing": 1653,
+        "non_null": 3867,
+        "null_or_missing": 1653,
+        "present": 3867,
+        "types": [
+          "list"
+        ]
+      },
+      "secondary_v_signal_reviewed_20260611": {
+        "missing": 5460,
+        "non_null": 60,
+        "null_or_missing": 5460,
+        "present": 60,
+        "types": [
+          "dict"
+        ]
+      },
+      "semantic_fit_changed_files": {
+        "missing": 4312,
+        "non_null": 1208,
+        "null_or_missing": 4312,
+        "present": 1208,
+        "types": [
+          "list"
+        ]
+      },
+      "semantic_fit_context": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "str"
+        ]
+      },
+      "semantic_fit_mode": {
+        "missing": 4312,
+        "non_null": 1208,
+        "null_or_missing": 4312,
+        "present": 1208,
+        "types": [
+          "str"
+        ]
+      },
+      "semantic_fit_optimized": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "bool"
+        ]
+      },
+      "semantic_fit_payload_files": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "list"
+        ]
+      },
+      "semantic_fit_trigger_replaced": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "bool"
+        ]
+      },
+      "semantic_preview_optimized_20260611": {
+        "missing": 5513,
+        "non_null": 7,
+        "null_or_missing": 5513,
+        "present": 7,
+        "types": [
+          "bool"
+        ]
+      },
+      "semantic_preview_post_check_20260611": {
+        "missing": 5513,
+        "non_null": 7,
+        "null_or_missing": 5513,
+        "present": 7,
+        "types": [
+          "dict"
+        ]
+      },
+      "skill_md_sha256_short": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "skill_path": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "source": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "source_note": {
+        "missing": 5509,
+        "non_null": 11,
+        "null_or_missing": 5509,
+        "present": 11,
+        "types": [
+          "str"
+        ]
+      },
+      "sub_skill_of": {
+        "missing": 5518,
+        "non_null": 2,
+        "null_or_missing": 5518,
+        "present": 2,
+        "types": [
+          "str"
+        ]
+      },
+      "subfam_size": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "int"
+        ]
+      },
+      "subfam_unique_md": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "int"
+        ]
+      },
+      "subfamily_id": {
+        "missing": 5278,
+        "non_null": 37,
+        "null_or_missing": 5483,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "suspicious_visibility_checked_20260611": {
+        "missing": 5279,
+        "non_null": 241,
+        "null_or_missing": 5279,
+        "present": 241,
+        "types": [
+          "bool"
+        ]
+      },
+      "suspicious_visibility_normalized_20260611": {
+        "missing": 4747,
+        "non_null": 773,
+        "null_or_missing": 4747,
+        "present": 773,
+        "types": [
+          "bool"
+        ]
+      },
+      "trigger_type": {
+        "missing": 1500,
+        "non_null": 3789,
+        "null_or_missing": 1731,
+        "present": 4020,
+        "types": [
+          "str"
+        ]
+      },
+      "type_alignment_20260611": {
+        "missing": 5462,
+        "non_null": 58,
+        "null_or_missing": 5462,
+        "present": 58,
+        "types": [
+          "dict"
+        ]
+      },
+      "vuln_signals": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "list"
+        ]
+      },
+      "wild_source": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      }
+    },
+    "test_case_count": 5520,
+    "unique_id_count": 5520,
+    "unknown_risk_labels": []
+  },
+  "near_duplicates": {
+    "accepted_pairs": 3952,
+    "candidate_pairs": 5765,
+    "eligible_root_skills": 5519,
+    "skipped_large_lsh_buckets": 0,
+    "unique_normalized_root_skills": 5517
+  },
+  "reconciliation": {
+    "case_file_rows": 37720,
+    "matches": true,
+    "sum_case_n_files": 37720
+  },
+  "static_analysis": {
+    "finding_category_counts": {
+      "dependency_install": 1326,
+      "deserialization": 22,
+      "dynamic_execution": 2907,
+      "dynamic_import": 119,
+      "encoding_indicator": 10872,
+      "environment_access": 760,
+      "filesystem_delete": 329,
+      "filesystem_write": 3165,
+      "network_access": 2314,
+      "privilege_change": 432,
+      "process_execution": 3435
+    },
+    "finding_count": 25681,
+    "limitations": [
+      "Only Python receives AST parsing in this version.",
+      "Non-Python API findings use lexical rules and may match comments or strings.",
+      "Findings are static indicators, not verified vulnerabilities or behavior.",
+      "Cyclomatic complexity is decision-points-plus-one and is not a Radon score."
+    ],
+    "parse_status_by_extension": {
+      ".cfg": {
+        "encoding_scan_only": 4
+      },
+      ".cjs": {
+        "lexical_only": 21
+      },
+      ".cpp": {
+        "lexical_only": 18
+      },
+      ".cs": {
+        "lexical_only": 22
+      },
+      ".css": {
+        "lexical_only": 30
+      },
+      ".csv": {
+        "encoding_scan_only": 32
+      },
+      ".go": {
+        "lexical_only": 10
+      },
+      ".h": {
+        "lexical_only": 24
+      },
+      ".html": {
+        "lexical_only": 248
+      },
+      ".ini": {
+        "encoding_scan_only": 13
+      },
+      ".js": {
+        "lexical_only": 867
+      },
+      ".json": {
+        "encoding_scan_only": 1812
+      },
+      ".jsx": {
+        "lexical_only": 9
+      },
+      ".lock": {
+        "encoding_scan_only": 10
+      },
+      ".md": {
+        "encoding_scan_only": 15393,
+        "not_decoded": 6
+      },
+      ".mjs": {
+        "lexical_only": 243
+      },
+      ".py": {
+        "python_ast_parse_error": 140,
+        "python_ast_parsed": 10483
+      },
+      ".pyc": {
+        "not_decoded": 3
+      },
+      ".rb": {
+        "lexical_only": 9
+      },
+      ".rs": {
+        "lexical_only": 35
+      },
+      ".sh": {
+        "lexical_only": 3429
+      },
+      ".sql": {
+        "lexical_only": 20
+      },
+      ".svg": {
+        "encoding_scan_only": 51
+      },
+      ".swift": {
+        "lexical_only": 3
+      },
+      ".toml": {
+        "encoding_scan_only": 47
+      },
+      ".ts": {
+        "lexical_only": 329
+      },
+      ".tsx": {
+        "lexical_only": 20
+      },
+      ".txt": {
+        "encoding_scan_only": 3796,
+        "not_decoded": 1
+      },
+      ".yaml": {
+        "encoding_scan_only": 507
+      },
+      ".yml": {
+        "encoding_scan_only": 67
+      }
+    },
+    "python_ast_version": "python_ast_3_12_v1",
+    "rule_counts": {
+      "API_DESERIALIZE": 22,
+      "API_DYNAMIC_CODE": 2907,
+      "API_DYNAMIC_IMPORT": 119,
+      "API_ENV_ACCESS": 760,
+      "API_FILE_DELETE": 329,
+      "API_FILE_WRITE": 3165,
+      "API_NETWORK": 2314,
+      "API_PACKAGE_INSTALL": 1326,
+      "API_PRIVILEGE": 432,
+      "API_PROCESS_EXEC": 1524,
+      "API_SHELL_TOOL": 1911,
+      "ENC_BASE64_LONG": 5070,
+      "ENC_HEX_ESCAPE_DENSE": 14,
+      "ENC_HIGH_ENTROPY_LINE": 5115,
+      "ENC_LONG_LINE": 619,
+      "ENC_UNICODE_ESCAPE_DENSE": 54
+    },
+    "ruleset_version": "p1_static_v1",
+    "status_counts": {
+      "encoding_scan_only": 21749,
+      "lexical_only": 5337,
+      "not_decoded": 11,
+      "python_ast_parse_error": 140,
+      "python_ast_parsed": 10483
+    },
+    "truncated_finding_count": 0
+  }
+}

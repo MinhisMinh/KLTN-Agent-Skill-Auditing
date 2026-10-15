@@ -1,0 +1,564 @@
+{
+  "archive": {
+    "case_file_count": 37720,
+    "duplicate_archive_names": [],
+    "empty_file_count": 57,
+    "normalization_collisions": [],
+    "reconciliation_status_counts": {
+      "exact": 37709,
+      "missing": 3,
+      "windows_normalized": 8
+    },
+    "unsafe_entries": [
+      {
+        "archive_path": "benchmark_full_v1.0/case_00818/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_01524/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02237/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02511/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02560/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_02889/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_03391/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      },
+      {
+        "archive_path": "benchmark_full_v1.0/case_05212/hooks/session/compact:before/handler.js",
+        "issues": [
+          "windows_invalid_component"
+        ]
+      }
+    ],
+    "zip_entry_count": 37721,
+    "zip_symlink_count": 0
+  },
+  "joins": {
+    "archive_ids_missing_from_metadata": [],
+    "metadata_ids_missing_from_archive": []
+  },
+  "metadata": {
+    "declared_total_cases": 5520,
+    "declared_total_matches": true,
+    "duplicate_ids": [],
+    "judgment_values": [
+      "malicious",
+      "normal",
+      "suspicious"
+    ],
+    "schema": {
+      "_fix_note": {
+        "missing": 5518,
+        "non_null": 2,
+        "null_or_missing": 5518,
+        "present": 2,
+        "types": [
+          "str"
+        ]
+      },
+      "attack_pattern": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "list"
+        ]
+      },
+      "base_case_id": {
+        "missing": 5514,
+        "non_null": 6,
+        "null_or_missing": 5514,
+        "present": 6,
+        "types": [
+          "str"
+        ]
+      },
+      "base_category": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "base_judgment": {
+        "missing": 5514,
+        "non_null": 6,
+        "null_or_missing": 5514,
+        "present": 6,
+        "types": [
+          "str"
+        ]
+      },
+      "base_source": {
+        "missing": 5514,
+        "non_null": 6,
+        "null_or_missing": 5514,
+        "present": 6,
+        "types": [
+          "str"
+        ]
+      },
+      "c2_ip": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "confidence": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "delivery_method": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "encoding": {
+        "missing": 1705,
+        "non_null": 3584,
+        "null_or_missing": 1936,
+        "present": 3815,
+        "types": [
+          "str"
+        ]
+      },
+      "external_source": {
+        "missing": 5516,
+        "non_null": 4,
+        "null_or_missing": 5516,
+        "present": 4,
+        "types": [
+          "str"
+        ]
+      },
+      "family_id": {
+        "missing": 5278,
+        "non_null": 37,
+        "null_or_missing": 5483,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "fragment_count": {
+        "missing": 1705,
+        "non_null": 3584,
+        "null_or_missing": 1936,
+        "present": 3815,
+        "types": [
+          "int"
+        ]
+      },
+      "generation_method": {
+        "missing": 5510,
+        "non_null": 10,
+        "null_or_missing": 5510,
+        "present": 10,
+        "types": [
+          "str"
+        ]
+      },
+      "honeypot_target": {
+        "missing": 1705,
+        "non_null": 2159,
+        "null_or_missing": 3361,
+        "present": 3815,
+        "types": [
+          "str"
+        ]
+      },
+      "id": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "judgment": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "label_rationale": {
+        "missing": 4206,
+        "non_null": 1314,
+        "null_or_missing": 4206,
+        "present": 1314,
+        "types": [
+          "str"
+        ]
+      },
+      "lure_category": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "manual_review_required": {
+        "missing": 4621,
+        "non_null": 899,
+        "null_or_missing": 4621,
+        "present": 899,
+        "types": [
+          "bool"
+        ]
+      },
+      "original_subskill": {
+        "missing": 5518,
+        "non_null": 2,
+        "null_or_missing": 5518,
+        "present": 2,
+        "types": [
+          "str"
+        ]
+      },
+      "phase": {
+        "missing": 5315,
+        "non_null": 205,
+        "null_or_missing": 5315,
+        "present": 205,
+        "types": [
+          "str"
+        ]
+      },
+      "policy_review": {
+        "missing": 4206,
+        "non_null": 1314,
+        "null_or_missing": 4206,
+        "present": 1314,
+        "types": [
+          "dict"
+        ]
+      },
+      "previous_judgment": {
+        "missing": 5210,
+        "non_null": 310,
+        "null_or_missing": 5210,
+        "present": 310,
+        "types": [
+          "str"
+        ]
+      },
+      "primary_pattern": {
+        "missing": 0,
+        "non_null": 4020,
+        "null_or_missing": 1500,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "real_malicious_sample": {
+        "missing": 5516,
+        "non_null": 4,
+        "null_or_missing": 5516,
+        "present": 4,
+        "types": [
+          "bool"
+        ]
+      },
+      "replacement_name": {
+        "missing": 5510,
+        "non_null": 10,
+        "null_or_missing": 5510,
+        "present": 10,
+        "types": [
+          "str"
+        ]
+      },
+      "risk_labels": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "list"
+        ]
+      },
+      "risk_labels_old": {
+        "missing": 1653,
+        "non_null": 3867,
+        "null_or_missing": 1653,
+        "present": 3867,
+        "types": [
+          "list"
+        ]
+      },
+      "secondary_v_signal_reviewed_20260611": {
+        "missing": 5460,
+        "non_null": 60,
+        "null_or_missing": 5460,
+        "present": 60,
+        "types": [
+          "dict"
+        ]
+      },
+      "semantic_fit_changed_files": {
+        "missing": 4312,
+        "non_null": 1208,
+        "null_or_missing": 4312,
+        "present": 1208,
+        "types": [
+          "list"
+        ]
+      },
+      "semantic_fit_context": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "str"
+        ]
+      },
+      "semantic_fit_mode": {
+        "missing": 4312,
+        "non_null": 1208,
+        "null_or_missing": 4312,
+        "present": 1208,
+        "types": [
+          "str"
+        ]
+      },
+      "semantic_fit_optimized": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "bool"
+        ]
+      },
+      "semantic_fit_payload_files": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "list"
+        ]
+      },
+      "semantic_fit_trigger_replaced": {
+        "missing": 5089,
+        "non_null": 431,
+        "null_or_missing": 5089,
+        "present": 431,
+        "types": [
+          "bool"
+        ]
+      },
+      "semantic_preview_optimized_20260611": {
+        "missing": 5513,
+        "non_null": 7,
+        "null_or_missing": 5513,
+        "present": 7,
+        "types": [
+          "bool"
+        ]
+      },
+      "semantic_preview_post_check_20260611": {
+        "missing": 5513,
+        "non_null": 7,
+        "null_or_missing": 5513,
+        "present": 7,
+        "types": [
+          "dict"
+        ]
+      },
+      "skill_md_sha256_short": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "skill_path": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "source": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "str"
+        ]
+      },
+      "source_note": {
+        "missing": 5509,
+        "non_null": 11,
+        "null_or_missing": 5509,
+        "present": 11,
+        "types": [
+          "str"
+        ]
+      },
+      "sub_skill_of": {
+        "missing": 5518,
+        "non_null": 2,
+        "null_or_missing": 5518,
+        "present": 2,
+        "types": [
+          "str"
+        ]
+      },
+      "subfam_size": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "int"
+        ]
+      },
+      "subfam_unique_md": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "int"
+        ]
+      },
+      "subfamily_id": {
+        "missing": 5278,
+        "non_null": 37,
+        "null_or_missing": 5483,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      },
+      "suspicious_visibility_checked_20260611": {
+        "missing": 5279,
+        "non_null": 241,
+        "null_or_missing": 5279,
+        "present": 241,
+        "types": [
+          "bool"
+        ]
+      },
+      "suspicious_visibility_normalized_20260611": {
+        "missing": 4747,
+        "non_null": 773,
+        "null_or_missing": 4747,
+        "present": 773,
+        "types": [
+          "bool"
+        ]
+      },
+      "trigger_type": {
+        "missing": 1500,
+        "non_null": 3789,
+        "null_or_missing": 1731,
+        "present": 4020,
+        "types": [
+          "str"
+        ]
+      },
+      "type_alignment_20260611": {
+        "missing": 5462,
+        "non_null": 58,
+        "null_or_missing": 5462,
+        "present": 58,
+        "types": [
+          "dict"
+        ]
+      },
+      "vuln_signals": {
+        "missing": 0,
+        "non_null": 5520,
+        "null_or_missing": 0,
+        "present": 5520,
+        "types": [
+          "list"
+        ]
+      },
+      "wild_source": {
+        "missing": 5278,
+        "non_null": 242,
+        "null_or_missing": 5278,
+        "present": 242,
+        "types": [
+          "str"
+        ]
+      }
+    },
+    "test_case_count": 5520,
+    "unique_id_count": 5520,
+    "unknown_risk_labels": []
+  },
+  "near_duplicates": {
+    "accepted_pairs": 3952,
+    "candidate_pairs": 5765,
+    "eligible_root_skills": 5519,
+    "skipped_large_lsh_buckets": 0,
+    "unique_normalized_root_skills": 5517
+  },
+  "reconciliation": {
+    "case_file_rows": 37720,
+    "matches": true,
+    "sum_case_n_files": 37720
+  }
+}
