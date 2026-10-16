@@ -1,0 +1,22 @@
+{
+  "case_count": 5520,
+  "case_rows_unique": true,
+  "category_finding_total": 25681,
+  "category_finding_total_matches": true,
+  "declared_rule_count": 17,
+  "file_count": 37720,
+  "finding_count": 25681,
+  "finding_ids_unique": true,
+  "rule_finding_total": 25681,
+  "rule_finding_total_matches": true,
+  "size_thresholds": {
+    "definition": "quartiles_among_cases_with_positive_total_code_lines",
+    "positive_case_count": 5140,
+    "q1_max_code_lines": 99,
+    "q2_max_code_lines": 219,
+    "q3_max_code_lines": 417
+  },
+  "source_strata": 9,
+  "static_findings_truncated": 0,
+  "zero_finding_rule_count": 1
+}

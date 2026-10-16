@@ -1,7 +1,7 @@
 # SkillTrustBench EDA Methodology and Execution Plan
 
-**Updated:** 2026-10-15  
-**Status:** P0 and P1 static-analysis pipelines implemented and executed locally. Treat numerical outputs as OBSERVED for the recorded archive hash, not as externally validated benchmark claims.
+**Updated:** 2026-10-16
+**Status:** P0, P1 and P1.5 Checkpoints 2–3 implemented and executed locally. Treat numerical outputs as OBSERVED for the recorded input hashes, not as externally validated benchmark claims.
 
 ## A. Purpose
 Characterize the benchmark at CASE and FILE levels; quantify data quality, size, heterogeneity, security patterns, possible biases and auditing difficulty proxies. Use results to choose parsers, static-analysis views, context budgets and evaluation strata for the KLTN.
@@ -166,4 +166,15 @@ OBSERVED for this run:
 - A whole-source holdout preserving all three judgments in train, validation and test is feasible for this revision. Its source assignment and case counts are recorded in `split_validation.json`.
 - The source-only diagnostic reaches macro-F1 `0.6103154934706305` on the random-stratified test partition, `0.608843718170143` on the cluster-grouped test partition and `0.2943297279580465` on the source-holdout test partition. This baseline measures source shortcut signal and is not a security detector.
 
-Evidence and denominators are in `dataset_bias_report.md`, `split_validation.json` and the CSV tables under the P1.5 output directory. Modules B–D and the integrated readiness conclusions remain unexecuted pending later checkpoints.
+Evidence and denominators are in `dataset_bias_report.md`, `split_validation.json` and the CSV tables under the Checkpoint 2 output directory. Module B is recorded separately below; Modules C–D and the integrated readiness conclusions remain unexecuted pending later checkpoints.
+
+## Q. P1.5 Checkpoint 3: static security signal validation
+The recorded Module B run is under `results/eda/skilltrustbench_v1_0_p15_security_v1/`. It reads the immutable P1 derived artifacts, validates case/file/finding joins, and rechecks all 11 recorded input hashes after analysis.
+
+OBSERVED for this run:
+- 25,681 findings reconcile at both rule and category levels across 37,720 files and 5,520 cases; no P1 finding was truncated.
+- Matcher-eligible case denominators differ by method: 5,137 cases for rules available to both Python AST and non-Python lexical analysis, 4,370 for Python-AST-only rules, and 2,497 for lexical-only rules. Encoding scans have 5,520 eligible cases but no code-LOC rate because they include non-code text.
+- Eligible-case prevalence is 28.304% for `API_FILE_WRITE`, 27.565% for `API_DYNAMIC_CODE`, 20.459% for `API_PROCESS_EXEC`, and 19.661% for `API_NETWORK`. `API_PERSISTENCE` has zero findings among its eligible cases.
+- Strong judgment associations occur for several rules, led by `API_DYNAMIC_CODE` with Cramer's V 0.579577. The tables stratify by source, joint source/judgment and positive-code-line quartiles (99, 219 and 417 lines) to expose confounding rather than treating label association as detector performance.
+
+These signals indicate matched static patterns. AST names do not establish data flow or intent; lexical matches can occur in comments and strings; encoding patterns can be benign. False-positive rates require evidence review or later controlled validation.

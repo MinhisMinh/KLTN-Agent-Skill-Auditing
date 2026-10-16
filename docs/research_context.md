@@ -1,6 +1,6 @@
 # Research Context — AI Agent Skill Auditing
 
-**Updated:** 2026-10-15  
+**Updated:** 2026-10-16
 **Status:** Working research brief; thesis proposal is authoritative; dataset details require local verification.
 
 ## 1. Research identity
@@ -26,7 +26,7 @@ The proposal sets out:
 
 ## 4. Current immediate task: SkillTrustBench EDA
 Selected benchmark: `https://matrix.tencent.com/skilltrustbench/dataset`.
-The P0 EDA pipeline has been implemented and executed against the locally hashed `benchmark_full_v1.0.zip`. Recorded artifacts are under `results/eda/skilltrustbench_v1_0_unicode_wordpunct_v1/`. A separate P1 run under `results/eda/skilltrustbench_v1_0_p1_static_v1/` adds Python AST metrics, static API/privilege indicators, encoding indicators and label/source relationship tables. Difficulty profiles, source-to-sink behavior and model-context token counts remain unvalidated.
+The P0 EDA pipeline has been implemented and executed against the locally hashed `benchmark_full_v1.0.zip`. Recorded artifacts are under `results/eda/skilltrustbench_v1_0_unicode_wordpunct_v1/`. A separate P1 run under `results/eda/skilltrustbench_v1_0_p1_static_v1/` adds Python AST metrics, static API/privilege indicators, encoding indicators and label/source relationship tables. P1.5 Checkpoint 2 quantifies source bias and duplicate-cluster leakage under `results/eda/skilltrustbench_v1_0_p15_insights_v1/`; Checkpoint 3 validates static-signal denominators and associations under `results/eda/skilltrustbench_v1_0_p15_security_v1/`. Context/parser coverage, label-quality integration, source-to-sink behavior and model-context token counts remain unvalidated.
 Do not present website/repository release counts as measured local counts. Freeze dataset version/revision and check schema, labels and available metadata against actual downloaded files.
 
 ### Research questions proposed for the EDA

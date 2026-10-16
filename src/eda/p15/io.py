@@ -53,6 +53,25 @@ def validate_case_rows(rows: list[dict[str, Any]], labels: tuple[str, ...] | Non
             raise ValueError(f"Unknown judgment labels: {', '.join(unknown)}")
 
 
+def validate_finding_joins(
+    files: list[dict[str, Any]], findings: list[dict[str, Any]]
+) -> None:
+    file_keys = [(str(row["case_id"]), str(row["archive_path"])) for row in files]
+    if len(file_keys) != len(set(file_keys)):
+        raise ValueError("file_features.parquet contains duplicate (case_id, archive_path) keys")
+    finding_ids = [str(row["finding_id"]) for row in findings]
+    if len(finding_ids) != len(set(finding_ids)):
+        raise ValueError("security_features.parquet contains duplicate finding_id values")
+    known = set(file_keys)
+    for row in findings:
+        key = (str(row["case_id"]), str(row["archive_path"]))
+        if key not in known:
+            raise ValueError(
+                "security_features.parquet has an orphan file key: "
+                f"({key[0]}, {key[1]})"
+            )
+
+
 def load_inputs(input_dir: Path, labels: tuple[str, ...]) -> dict[str, Any]:
     schemas: dict[str, list[str]] = {}
     hashes: dict[str, str] = {}
@@ -88,6 +107,9 @@ def load_inputs(input_dir: Path, labels: tuple[str, ...]) -> dict[str, Any]:
         orphaned = sorted({row[key] for row in data[name]} - case_ids)
         if orphaned:
             raise ValueError(f"{name} has orphan case IDs; first: {orphaned[0]}")
+    validate_finding_joins(
+        data["file_features.parquet"], data["security_features.parquet"]
+    )
     leakage_ids = [row["case_id"] for row in data["leakage_clusters.parquet"]]
     if len(leakage_ids) != len(set(leakage_ids)) or set(leakage_ids) != case_ids:
         raise ValueError("leakage_clusters.parquet must contain exactly one row per case")

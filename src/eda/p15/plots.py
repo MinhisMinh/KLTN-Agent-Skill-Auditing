@@ -59,3 +59,48 @@ def create_module_a_figures(
     generated.append(str(path))
     return generated
 
+
+def create_module_b_figure(
+    output_dir: Path,
+    analysis_rows: list[dict[str, Any]],
+    labels: tuple[str, ...],
+) -> str:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    figure_dir = output_dir / "figures"
+    figure_dir.mkdir(parents=True, exist_ok=True)
+    rows = [
+        row for row in analysis_rows
+        if row["signal_scope"] == "category" and row["stratum_type"] == "judgment"
+    ]
+    categories = sorted({str(row["signal_id"]) for row in rows})
+    lookup = {
+        (str(row["signal_id"]), str(row["stratum_value"])): row["case_prevalence_eligible"]
+        for row in rows
+    }
+    width = 0.8 / len(labels)
+    x_positions = list(range(len(categories)))
+    fig, ax = plt.subplots(figsize=(max(10, 0.8 * len(categories)), 5.5))
+    for index, label in enumerate(labels):
+        offset = (index - (len(labels) - 1) / 2) * width
+        values = [lookup.get((category, label)) for category in categories]
+        ax.bar(
+            [x + offset for x in x_positions],
+            [100 * value if value is not None else 0 for value in values],
+            width=width,
+            label=label,
+        )
+    ax.set_xticks(x_positions, categories, rotation=45, ha="right")
+    ax.set_ylabel("Eligible cases with ≥1 finding (%)")
+    ax.set_xlabel("Static finding category")
+    ax.set_title("Static indicator prevalence by benchmark judgment")
+    ax.legend(title="Judgment")
+    fig.tight_layout()
+    path = figure_dir / "security_prevalence_by_judgment.png"
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+    return str(path)
+

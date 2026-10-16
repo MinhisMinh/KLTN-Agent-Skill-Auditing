@@ -1,7 +1,7 @@
 # P1.5 Insight Validation Methodology
 
-**Updated:** 2026-10-15  
-**Status:** Checkpoint 2 implementation; Module A only. Checkpoints 3–5 are not executed.
+**Updated:** 2026-10-16
+**Status:** Checkpoints 2 and 3 implemented and executed. Modules A and B only; Checkpoints 4–5 are not executed.
 
 ## Inputs and boundary
 
@@ -55,3 +55,25 @@ The run at `results/eda/skilltrustbench_v1_0_p15_insights_v1/` completed with 5,
 - Source-only diagnostic macro-F1: `0.6103154934706305` for random stratified, `0.608843718170143` for cluster grouped and `0.2943297279580465` for source holdout.
 
 These are OBSERVED descriptive results for the P1 input hashes recorded in `p15_manifest.json`. They do not establish detector accuracy, vulnerability prevalence or causal source effects.
+
+## Checkpoint 3: static security signal validation
+
+The Module B run is stored separately at `results/eda/skilltrustbench_v1_0_p15_security_v1/`; it does not overwrite the Checkpoint 2 directory. It joins findings to files on `(case_id, archive_path)` and to cases on `case_id`. Exactly one file row is required per file key, every finding must join to a file, and finding IDs must be unique.
+
+Matcher-specific eligibility is defined from the P1 implementation:
+
+- Python AST rules: files with `static_analysis_status=python_ast_parsed`.
+- Non-Python lexical rules: files with `static_analysis_status=lexical_only`.
+- Encoding rules: all decoded files, including documentation and supported code.
+
+API finding rates per 1,000 lines use known `code_lines` from matcher-eligible files. Encoding-rule LOC rates are not applicable because those rules also scan Markdown and other non-code text. Case prevalence is reported with both all-case and matcher-eligible case denominators. Unsupported, missing and zero denominators remain distinct.
+
+OBSERVED for the recorded run:
+
+- All 25,681 P1 static findings join to 37,720 file rows and 5,520 cases. Rule-level and category-level totals reconcile exactly, finding IDs are unique, and P1 reports zero truncated findings.
+- Seventeen declared P1 rules were evaluated; `API_PERSISTENCE` has zero observed findings among 2,497 eligible cases.
+- Among eligible cases, `API_FILE_WRITE` occurs in 1,454 of 5,137 cases (28.304%), `API_DYNAMIC_CODE` in 1,416 of 5,137 (27.565%), and `API_NETWORK` in 1,010 of 5,137 (19.661%). These are indicators, not confirmed misuse.
+- Encoding indicators occur in 1,895 of 5,520 cases (34.330%). `ENC_HIGH_ENTROPY_LINE` occurs in 1,717 cases and `ENC_BASE64_LONG` in 1,351. These heuristics can reflect benign generated, minified, compressed or embedded data.
+- The largest rule-level judgment-presence associations are `API_DYNAMIC_CODE` (Cramer's V `0.5795767885555962`), `ENC_BASE64_LONG` (`0.5180407629980784`), `ENC_HIGH_ENTROPY_LINE` (`0.38179098535819994`) and `API_PROCESS_EXEC` (`0.3263537720206821`). Source composition and code size are material confounders, so the output includes source, joint source/judgment and code-size strata.
+
+Checkpoint 3 produces descriptive comparisons only. It does not estimate false-positive rates, train a detector, establish causality or validate runtime behavior.

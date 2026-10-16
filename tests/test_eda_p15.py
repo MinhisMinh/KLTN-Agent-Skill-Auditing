@@ -13,7 +13,13 @@ from eda.p15.bias import (
     summarize_leakage_clusters,
 )
 from eda.p15.config import P15Config
-from eda.p15.io import validate_case_rows
+from eda.p15.io import validate_case_rows, validate_finding_joins
+from eda.p15.security import (
+    RULE_SPECS,
+    analyze_security_signals,
+    security_by_size,
+    security_by_source,
+)
 from eda.p15.splits import (
     assign_cluster_grouped_split,
     assign_random_stratified_split,
@@ -148,6 +154,83 @@ class ValidationTests(unittest.TestCase):
             config = P15Config(input_dir=input_dir, output_dir=output_dir).resolved()
             with self.assertRaisesRegex(ValueError, "existing output directory"):
                 config.validate_paths(require_inputs=False)
+
+    def test_orphan_finding_file_join_is_rejected(self) -> None:
+        files = [{"case_id": "c1", "archive_path": "c1/main.py"}]
+        findings = [{"finding_id": "f1", "case_id": "c1", "archive_path": "c1/missing.py"}]
+        with self.assertRaisesRegex(ValueError, "orphan file key"):
+            validate_finding_joins(files, findings)
+
+
+def synthetic_security_inputs() -> tuple[
+    list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]
+]:
+    cases = [
+        {"case_id": "c1", "judgment": "normal", "source": "source_a", "total_code_lines": 100},
+        {"case_id": "c2", "judgment": "malicious", "source": "source_b", "total_code_lines": 0},
+        {"case_id": "c3", "judgment": "suspicious", "source": "source_a", "total_code_lines": 50},
+    ]
+    files = [
+        {"case_id": "c1", "archive_path": "c1/main.py", "static_analysis_status": "python_ast_parsed", "code_lines": 100},
+        {"case_id": "c2", "archive_path": "c2/SKILL.md", "static_analysis_status": "encoding_scan_only", "code_lines": None},
+        {"case_id": "c3", "archive_path": "c3/main.js", "static_analysis_status": "lexical_only", "code_lines": 50},
+    ]
+    findings = [
+        {"finding_id": "f1", "case_id": "c1", "archive_path": "c1/main.py", "rule_id": "API_NETWORK", "category": "network_access", "matcher": "python_ast_call"},
+        {"finding_id": "f2", "case_id": "c3", "archive_path": "c3/main.js", "rule_id": "API_NETWORK", "category": "network_access", "matcher": "lexical_regex_v1"},
+        {"finding_id": "f3", "case_id": "c2", "archive_path": "c2/SKILL.md", "rule_id": "ENC_LONG_LINE", "category": "encoding_indicator", "matcher": "lexical_encoding_v1"},
+    ]
+    return cases, files, findings
+
+
+class SecuritySignalTests(unittest.TestCase):
+    def test_rule_analysis_keeps_zero_rules_and_eligible_denominators(self) -> None:
+        cases, files, findings = synthetic_security_inputs()
+        rows = analyze_security_signals(cases, files, findings, LABELS, confidence=0.95)
+        network = next(
+            row for row in rows
+            if row["signal_scope"] == "rule" and row["signal_id"] == "API_NETWORK"
+            and row["stratum_type"] == "overall"
+        )
+        self.assertEqual(network["finding_count"], 2)
+        self.assertEqual(network["eligible_case_count"], 2)
+        self.assertEqual(network["eligible_code_lines"], 150)
+        self.assertAlmostEqual(network["findings_per_1000_eligible_code_lines"], 2 / 150 * 1000)
+        persistence = next(
+            row for row in rows
+            if row["signal_scope"] == "rule" and row["signal_id"] == "API_PERSISTENCE"
+            and row["stratum_type"] == "overall"
+        )
+        self.assertEqual(persistence["finding_count"], 0)
+        self.assertEqual(persistence["eligible_case_count"], 1)
+        self.assertEqual(persistence["case_prevalence_eligible"], 0.0)
+
+    def test_encoding_signal_has_no_code_loc_rate(self) -> None:
+        cases, files, findings = synthetic_security_inputs()
+        rows = analyze_security_signals(cases, files, findings, LABELS, confidence=0.95)
+        encoding = next(
+            row for row in rows
+            if row["signal_scope"] == "rule" and row["signal_id"] == "ENC_LONG_LINE"
+            and row["stratum_type"] == "overall"
+        )
+        self.assertEqual(encoding["eligible_case_count"], 3)
+        self.assertIsNone(encoding["eligible_code_lines"])
+        self.assertIsNone(encoding["findings_per_1000_eligible_code_lines"])
+        self.assertEqual(encoding["loc_denominator_status"], "not_applicable_non_code_scanner")
+
+    def test_source_and_size_strata_keep_empty_cells(self) -> None:
+        cases, files, findings = synthetic_security_inputs()
+        source_rows = security_by_source(cases, files, findings, RULE_SPECS, confidence=0.95)
+        empty = next(
+            row for row in source_rows
+            if row["signal_id"] == "API_NETWORK" and row["source"] == "source_b"
+        )
+        self.assertEqual(empty["finding_count"], 0)
+        self.assertEqual(empty["eligible_case_count"], 0)
+        self.assertIsNone(empty["case_prevalence_eligible"])
+        size_rows, thresholds = security_by_size(cases, files, findings, RULE_SPECS, confidence=0.95)
+        self.assertIn("no_code", {row["code_size_stratum"] for row in size_rows})
+        self.assertEqual(thresholds["positive_case_count"], 2)
 
 
 if __name__ == "__main__":

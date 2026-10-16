@@ -1,6 +1,6 @@
 # Research Decision Log
 
-**Updated:** 2026-10-15. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
+**Updated:** 2026-10-16. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
 
 ## DEC-2026-001 — Use SkillTrustBench as the initial evaluation dataset
 - **Status:** Proposed (dataset selected in discussion; formal revision/approval TBD)
@@ -85,6 +85,17 @@
 - **Decision and rationale:** Use the leakage-cluster grouped split as the proposed primary evaluation protocol because it prevents known exact, family and accepted near-duplicate relationships from crossing partitions. Retain the random split as a leakage-sensitive diagnostic and the feasible source holdout as a stronger source-shift stress test.
 - **Consequences:** The primary split has zero known crossing components but does not preserve every source in every partition. Connected components can contain transitive weak links, so results should include split composition and sensitivity to the clustering method. Source-only scores remain shortcut diagnostics, not detector performance.
 - **Evidence:** `docs/p15_methodology.md`; `results/eda/skilltrustbench_v1_0_p15_insights_v1/dataset_bias_report.md`; `split_validation.json`; `tables/split_manifest.csv`; `tables/source_only_baseline_metrics.csv`.
+
+## DEC-2026-011 — Evaluate static indicators with matcher-specific denominators
+- **Date:** 2026-10-16
+- **Status:** Proposed; implemented as a Checkpoint 3 descriptive protocol
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** P1 applies Python AST rules, non-Python lexical rules and decoded-text encoding rules to different file populations. An all-file denominator would misstate rule coverage and prevalence.
+- **Options considered:** Use all cases/files for every rate; report only raw finding counts; use matcher-eligible cases and code lines while retaining all-case prevalence for comparison.
+- **Decision and rationale:** Report both all-case and matcher-eligible case prevalence. Use known `code_lines` from matcher-eligible files for API rates per 1,000 lines. Mark encoding LOC rates not applicable because encoding scans include non-code text. Stratify by judgment, source, joint source/judgment and case code size.
+- **Consequences:** Rates across rules with different eligibility populations must be compared with their denominators. Zero findings remain distinct from unsupported analysis. Static associations cannot be reported as verified vulnerabilities, false-positive rates or deployable detector performance.
+- **Evidence:** `docs/p15_methodology.md`; `results/eda/skilltrustbench_v1_0_p15_security_v1/security_signal_report.md`; `security_validation.json`; `tables/security_signal_analysis.csv`; `tables/security_signal_by_source_judgment.csv`.
 
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
