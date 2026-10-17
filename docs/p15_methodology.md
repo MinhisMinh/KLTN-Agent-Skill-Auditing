@@ -1,7 +1,7 @@
 # P1.5 Insight Validation Methodology
 
-**Updated:** 2026-10-16
-**Status:** Checkpoints 2 and 3 implemented and executed. Modules A and B only; Checkpoints 4–5 are not executed.
+**Updated:** 2026-10-17
+**Status:** Checkpoints 2–5 implemented and executed. The integrated P1.5 artifact set is complete for the approved descriptive scope.
 
 ## Inputs and boundary
 
@@ -77,3 +77,25 @@ OBSERVED for the recorded run:
 - The largest rule-level judgment-presence associations are `API_DYNAMIC_CODE` (Cramer's V `0.5795767885555962`), `ENC_BASE64_LONG` (`0.5180407629980784`), `ENC_HIGH_ENTROPY_LINE` (`0.38179098535819994`) and `API_PROCESS_EXEC` (`0.3263537720206821`). Source composition and code size are material confounders, so the output includes source, joint source/judgment and code-size strata.
 
 Checkpoint 3 produces descriptive comparisons only. It does not estimate false-positive rates, train a detector, establish causality or validate runtime behavior.
+
+## Checkpoint 4: context, parser coverage, and label quality
+
+The successful Modules C/D run is under `results/eda/skilltrustbench_v1_0_p15_context_labels_v2/`. A partial `v1` directory records a failed figure-generation attempt caused by a Matplotlib argument-version mismatch; it has no completed manifest or run log and is excluded from integration.
+
+Context budgets are hypothetical thresholds applied to `unicode_wordpunct_v1` counts. Overflow means the recorded count is strictly greater than the threshold. These results must not be called model-context overflow rates.
+
+OBSERVED for the successful run:
+
+- Total case-token proxy: median 4,647.5, p95 27,415.6, p99 62,681.7 and maximum 3,211,537 across 5,520 cases.
+- Cases above proxy budgets: 1,438 (26.051%) above 8,192; 516 (9.348%) above 16,384; 183 (3.315%) above 32,768; and 47 (0.851%) above 65,536.
+- Python AST parsing succeeds for 10,483 of 10,623 `.py` files (98.682%). There are 140 parse-error files, 1,106 cases without Python files, and 1,150 cases without a successfully parsed Python file.
+- Core case labels and taxonomy fields are complete. `primary_pattern` is available for 4,020 cases, `manual_review_required` for 899, `previous_judgment` for 310 and `label_rationale` for 1,314.
+- All 899 non-null `manual_review_required` values occur on suspicious cases and are true; all 310 available `previous_judgment` values describe suspicious-to-malicious transitions. These fields encode conditional annotation workflow and must not be predictor inputs.
+
+The ground-truth JSON is parsed as untrusted data only after its SHA-256 is matched to the P1 manifest. No benchmark skill package is imported or executed.
+
+## Checkpoint 5: integration and readiness
+
+The integrated artifact set is under `results/eda/skilltrustbench_v1_0_p15_complete_v1/`. Checkpoint 5 copies selected Checkpoint 2–4 artifacts byte-for-byte, verifies every source and destination hash, and records provenance manifests and run logs.
+
+The integrated assessment is PROPOSED: this frozen local revision is conditionally ready for leakage-aware static baseline experiments. It is not ready for final detector-performance, generalization, deployment or behavioral-security claims. Semantic capability alignment, non-Python structural parsing, source-to-sink analysis, reviewed false-positive measurement, model-token context accounting and ablation experiments remain future work.

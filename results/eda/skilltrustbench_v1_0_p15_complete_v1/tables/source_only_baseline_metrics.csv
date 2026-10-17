@@ -1,0 +1,13 @@
+partition_policy,metric_scope,evaluation_split,judgment,true_positive,false_positive,false_negative,support,predicted_count,precision,recall,f1,macro_f1,accuracy,evaluation_case_count
+random_stratified,class,test,normal,240,1,6,246,241,0.995850622406639,0.975609756097561,0.9856262833675564,,,827
+random_stratified,class,test,suspicious,0,0,152,152,0,,0.0,0.0,,,827
+random_stratified,class,test,malicious,429,157,0,429,586,0.7320819112627986,1.0,0.845320197044335,,,827
+random_stratified,overall,test,,,,,,,,,,0.6103154934706305,0.8089480048367593,827
+leakage_cluster_grouped,class,test,normal,386,3,5,391,389,0.9922879177377892,0.9872122762148338,0.9897435897435897,,,1287
+leakage_cluster_grouped,class,test,suspicious,0,0,250,250,0,,0.0,0.0,,,1287
+leakage_cluster_grouped,class,test,malicious,646,252,0,646,898,0.7193763919821826,1.0,0.8367875647668394,,,1287
+leakage_cluster_grouped,overall,test,,,,,,,,,,0.608843718170143,0.8018648018648019,1287
+source_holdout,class,test,normal,0,0,118,118,0,,0.0,0.0,,,568
+source_holdout,class,test,suspicious,0,0,1,1,0,,0.0,0.0,,,568
+source_holdout,class,test,malicious,449,119,0,449,568,0.7904929577464789,1.0,0.8829891838741396,,,568
+source_holdout,overall,test,,,,,,,,,,0.2943297279580465,0.7904929577464789,568

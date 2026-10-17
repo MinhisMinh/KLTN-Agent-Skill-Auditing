@@ -1,6 +1,6 @@
 # Research Decision Log
 
-**Updated:** 2026-10-16. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
+**Updated:** 2026-10-17. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
 
 ## DEC-2026-001 — Use SkillTrustBench as the initial evaluation dataset
 - **Status:** Proposed (dataset selected in discussion; formal revision/approval TBD)
@@ -96,6 +96,28 @@
 - **Decision and rationale:** Report both all-case and matcher-eligible case prevalence. Use known `code_lines` from matcher-eligible files for API rates per 1,000 lines. Mark encoding LOC rates not applicable because encoding scans include non-code text. Stratify by judgment, source, joint source/judgment and case code size.
 - **Consequences:** Rates across rules with different eligibility populations must be compared with their denominators. Zero findings remain distinct from unsupported analysis. Static associations cannot be reported as verified vulnerabilities, false-positive rates or deployable detector performance.
 - **Evidence:** `docs/p15_methodology.md`; `results/eda/skilltrustbench_v1_0_p15_security_v1/security_signal_report.md`; `security_validation.json`; `tables/security_signal_analysis.csv`; `tables/security_signal_by_source_judgment.csv`.
+
+## DEC-2026-012 — Treat current token budgets as offline lexical proxies
+- **Date:** 2026-10-17
+- **Status:** Proposed; implemented as a Checkpoint 4 descriptive protocol
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** P0/P1 token counts use `unicode_wordpunct_v1`, while no model tokenizer, prompt reserve or output reserve has been selected.
+- **Options considered:** Omit budget analysis; present lexical counts as model-context usage; analyze configurable proxy thresholds with an explicit interpretation boundary.
+- **Decision and rationale:** Report strict-greater-than overflow proportions at 8,192, 16,384, 32,768 and 65,536 as offline-tokenizer proxies only. Require a separate model-tokenizer run before model-context or cost claims.
+- **Consequences:** Current results can guide context-selection experiments but cannot establish whether a particular model request would overflow.
+- **Evidence:** `results/eda/skilltrustbench_v1_0_p15_context_labels_v2/context_coverage_label_report.md`; `tables/context_budget_analysis.csv`; `p15_manifest.json`.
+
+## DEC-2026-013 — Exclude conditional review metadata from predictor inputs
+- **Date:** 2026-10-17
+- **Status:** Proposed; implemented as a P1.5 interpretation boundary
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** `manual_review_required`, `previous_judgment`, `label_rationale` and family/review fields are populated for selected subsets and can encode annotation workflow or post-hoc label information.
+- **Options considered:** Use every metadata field as a feature; drop optional metadata entirely; retain it for audit sampling and label-quality analysis while excluding it from predictors.
+- **Decision and rationale:** Exclude review, rationale, previous-label and related post-hoc fields from deployable predictor inputs. Preserve them for annotation-quality analysis, sampling and provenance.
+- **Consequences:** Evaluation avoids direct label-process leakage while retaining evidence about conditional annotation coverage.
+- **Evidence:** `results/eda/skilltrustbench_v1_0_p15_context_labels_v2/tables/label_quality.csv`; `context_coverage_label_report.md`; `results/eda/skilltrustbench_v1_0_p15_complete_v1/eda_insights.md`.
 
 ## Decision entry template
 ### DEC-YYYY-NNN — Title

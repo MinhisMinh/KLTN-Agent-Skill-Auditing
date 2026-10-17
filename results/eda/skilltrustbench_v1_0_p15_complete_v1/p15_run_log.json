@@ -1,0 +1,24 @@
+{
+  "all_checkpoints_executed": true,
+  "argv": [
+    "--checkpoint",
+    "5",
+    "--config",
+    "p15_config_checkpoint5.json"
+  ],
+  "checkpoint": 5,
+  "counts": {
+    "copied_artifacts": 32,
+    "integrated_files_before_run_log": 37,
+    "required_outputs": 18
+  },
+  "duration_seconds": 2.946350799999891,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]"
+  },
+  "input_artifacts_unchanged": true,
+  "source_checkpoint_artifacts_unchanged": true,
+  "status": "completed",
+  "working_directory": "D:\\UIT\\KLTN"
+}

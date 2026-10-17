@@ -17,6 +17,10 @@ class P15Config:
     confidence_level: float = 0.95
     labels: tuple[str, ...] = ("normal", "suspicious", "malicious")
     largest_clusters_limit: int = 50
+    context_budgets: tuple[int, ...] = (8192, 16384, 32768, 65536)
+    checkpoint2_dir: Path | None = None
+    checkpoint3_dir: Path | None = None
+    checkpoint4_dir: Path | None = None
 
     @classmethod
     def from_json(cls, path: Path) -> "P15Config":
@@ -25,11 +29,13 @@ class P15Config:
         unknown = sorted(set(raw) - known)
         if unknown:
             raise ValueError(f"Unknown P1.5 configuration keys: {', '.join(unknown)}")
-        for name in ("input_dir", "output_dir"):
+        for name in ("input_dir", "output_dir", "checkpoint2_dir", "checkpoint3_dir", "checkpoint4_dir"):
             if name in raw:
-                raw[name] = Path(raw[name])
+                raw[name] = Path(raw[name]) if raw[name] is not None else None
         if "labels" in raw:
             raw["labels"] = tuple(raw["labels"])
+        if "context_budgets" in raw:
+            raw["context_budgets"] = tuple(int(value) for value in raw["context_budgets"])
         return cls(**raw)
 
     def resolved(self) -> "P15Config":
@@ -43,6 +49,10 @@ class P15Config:
             confidence_level=self.confidence_level,
             labels=self.labels,
             largest_clusters_limit=self.largest_clusters_limit,
+            context_budgets=self.context_budgets,
+            checkpoint2_dir=self.checkpoint2_dir.expanduser().resolve() if self.checkpoint2_dir else None,
+            checkpoint3_dir=self.checkpoint3_dir.expanduser().resolve() if self.checkpoint3_dir else None,
+            checkpoint4_dir=self.checkpoint4_dir.expanduser().resolve() if self.checkpoint4_dir else None,
         )
 
     @property
@@ -68,4 +78,10 @@ class P15Config:
             raise ValueError("labels must be non-empty and unique")
         if self.largest_clusters_limit <= 0:
             raise ValueError("largest_clusters_limit must be positive")
+        if (
+            not self.context_budgets
+            or any(value <= 0 for value in self.context_budgets)
+            or tuple(sorted(set(self.context_budgets))) != self.context_budgets
+        ):
+            raise ValueError("context_budgets must be positive, unique and increasing")
 

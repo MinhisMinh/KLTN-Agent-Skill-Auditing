@@ -175,3 +175,90 @@ def security_signal_report(
     ])
     return "\n".join(lines)
 
+
+def context_coverage_label_report(
+    tokenizer: str,
+    budget_rows: list[dict[str, Any]],
+    distribution_rows: list[dict[str, Any]],
+    parser_rows: list[dict[str, Any]],
+    quality_rows: list[dict[str, Any]],
+    cooccurrence_rows: list[dict[str, Any]],
+) -> str:
+    budgets = [
+        row for row in budget_rows
+        if row["group_type"] == "overall" and row["metric"] == "total_tokens"
+    ]
+    distributions = {
+        row["metric"]: row for row in distribution_rows if row["group_type"] == "overall"
+    }
+    python = next(
+        row for row in parser_rows
+        if row["analysis_type"] == "python_ast_summary" and row["group_type"] == "overall"
+    )
+    case_ast = next(
+        row for row in parser_rows
+        if row["analysis_type"] == "case_ast_coverage" and row["group_type"] == "overall"
+    )
+    availability = {
+        row["field"]: row for row in quality_rows
+        if row["analysis_type"] == "field_availability" and row["group_type"] == "overall"
+    }
+    top_pairs = sorted(
+        cooccurrence_rows,
+        key=lambda row: (-row["cooccurring_case_count"], row["label_a"], row["label_b"]),
+    )[:8]
+    lines = [
+        "# SkillTrustBench P1.5 Checkpoint 4 — Context, Parser Coverage, and Label Quality",
+        "",
+        "> Scope: Modules C and D descriptive analysis. Token counts use an offline lexical tokenizer proxy; benchmark metadata is not independent behavioral verification.",
+        "",
+        "## Context proxy",
+        "",
+        f"- **VERIFIED tokenizer:** `{tokenizer}`. These counts are not model-token counts and the budgets are hypothetical proxies.",
+        f"- **OBSERVED total tokens:** median {distributions['total_tokens']['median']:.1f}, p95 {distributions['total_tokens']['p95']:.1f}, p99 {distributions['total_tokens']['p99']:.1f}, maximum {distributions['total_tokens']['max']} across {distributions['total_tokens']['observed_count']} cases.",
+        f"- **OBSERVED root SKILL.md tokens:** median {distributions['root_skill_md_tokens']['median']:.1f}, p95 {distributions['root_skill_md_tokens']['p95']:.1f}, maximum {distributions['root_skill_md_tokens']['max']}; missing cases={distributions['root_skill_md_tokens']['missing_count']}.",
+        "",
+        "| Proxy budget | Cases above budget | Eligible cases | Proportion |",
+        "|---:|---:|---:|---:|",
+    ]
+    for row in budgets:
+        lines.append(
+            f"| {row['budget_tokens']:,} | {row['overflow_case_count']} | {row['eligible_case_count']} | {100 * row['overflow_proportion']:.3f}% |"
+        )
+    lines.extend([
+        "",
+        "## Parser and analysis coverage",
+        "",
+        f"- **OBSERVED Python AST:** {python['success_file_count']} of {python['eligible_file_count']} `.py` files parsed successfully ({100 * python['success_rate']:.3f}%); parse errors={python['error_file_count']}.",
+        f"- **OBSERVED case coverage:** {case_ast['cases_without_python_files']} cases have no Python file; {case_ast['cases_without_successful_ast']} have no successfully parsed Python file; {case_ast['cases_with_parse_error']} contain at least one Python parse error.",
+        "- **LIMITATION:** Non-Python code receives lexical analysis only. A case without a successful Python AST can still contain code in another language.",
+        "",
+        "## Label and review metadata",
+        "",
+        f"- **OBSERVED:** `risk_labels`, `attack_pattern`, `judgment`, `source`, and `base_category` are available for {availability['risk_labels']['available_case_count']} of {availability['risk_labels']['denominator_case_count']} cases.",
+        f"- **OBSERVED conditional fields:** `primary_pattern` is non-null for {availability['primary_pattern']['available_case_count']} cases; `manual_review_required` for {availability['manual_review_required']['available_case_count']}; `previous_judgment` for {availability['previous_judgment']['available_case_count']}; and `label_rationale` for {availability['label_rationale']['available_case_count']}.",
+        "- **INTERPRETATION:** Optional review fields are conditionally populated and must not be treated as uniformly missing at random or as deployable predictor inputs.",
+        "",
+        "### Most frequent risk-label pairs",
+        "",
+        "| Label A | Label B | Co-occurring cases | Jaccard | Lift |",
+        "|---|---|---:|---:|---:|",
+    ])
+    for row in top_pairs:
+        lines.append(
+            f"| `{row['label_a']}` | `{row['label_b']}` | {row['cooccurring_case_count']} | {row['jaccard']:.6f} | {row['lift']:.6f} |"
+        )
+    lines.extend([
+        "",
+        "## Evidence and limitations",
+        "",
+        "- `tables/context_budget_analysis.csv`: proxy-budget results by judgment, source and base category with Wilson intervals.",
+        "- `tables/context_distribution.csv`: token summary statistics and missing counts.",
+        "- `tables/parser_coverage.csv`: eligible-file and case-level parser/analysis coverage.",
+        "- `tables/label_quality.csv`: field availability, review patterns, transitions and multi-label summaries.",
+        "- `tables/risk_label_cooccurrence.csv`: case-level Jaccard and lift without duplicating multi-label cases.",
+        "- No OWASP mapping, detector score, false-positive rate or causal claim is produced.",
+        "",
+    ])
+    return "\n".join(lines)
+

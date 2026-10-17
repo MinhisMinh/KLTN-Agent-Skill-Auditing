@@ -104,3 +104,75 @@ def create_module_b_figure(
     plt.close(fig)
     return str(path)
 
+
+def create_module_c_d_figures(
+    output_dir: Path,
+    cases: list[dict[str, Any]],
+    cooccurrence_rows: list[dict[str, Any]],
+    labels: tuple[str, ...],
+) -> list[str]:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    figure_dir = output_dir / "figures"
+    figure_dir.mkdir(parents=True, exist_ok=True)
+    generated: list[str] = []
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    for axis, metric, title in zip(
+        axes,
+        ("total_tokens", "root_skill_md_tokens"),
+        ("Total case tokens", "Root SKILL.md tokens"),
+    ):
+        values = [
+            [int(row[metric]) for row in cases if row.get("judgment") == label and row.get(metric) is not None]
+            for label in labels
+        ]
+        axis.boxplot(values, labels=labels, showfliers=False)
+        axis.set_yscale("log")
+        axis.set_ylabel("Offline lexical tokens (log scale)")
+        axis.set_title(title)
+        axis.tick_params(axis="x", rotation=20)
+    fig.suptitle("Token proxy distributions by benchmark judgment")
+    fig.tight_layout()
+    path = figure_dir / "token_distribution_by_judgment.png"
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+    generated.append(str(path))
+
+    risk_labels = sorted(
+        {str(row["label_a"]) for row in cooccurrence_rows}
+        | {str(row["label_b"]) for row in cooccurrence_rows}
+    )
+    counts = {
+        (str(row["label_a"]), str(row["label_b"])): int(row["cooccurring_case_count"])
+        for row in cooccurrence_rows
+    }
+    matrix = []
+    for label_a in risk_labels:
+        matrix.append([
+            counts.get((min(label_a, label_b), max(label_a, label_b)), 0)
+            if label_a != label_b else 0
+            for label_b in risk_labels
+        ])
+    fig, ax = plt.subplots(figsize=(8, 7))
+    image = ax.imshow(matrix, cmap="Purples", aspect="equal")
+    ax.set_xticks(range(len(risk_labels)), labels=risk_labels, rotation=45, ha="right")
+    ax.set_yticks(range(len(risk_labels)), labels=risk_labels)
+    ax.set_xlabel("Risk label")
+    ax.set_ylabel("Risk label")
+    ax.set_title("Risk-label case co-occurrence")
+    for row_index, row in enumerate(matrix):
+        for column_index, value in enumerate(row):
+            if row_index != column_index:
+                ax.text(column_index, row_index, str(value), ha="center", va="center", fontsize=7)
+    fig.colorbar(image, ax=ax, label="Cases")
+    fig.tight_layout()
+    path = figure_dir / "risk_label_cooccurrence.png"
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+    generated.append(str(path))
+    return generated
+

@@ -1,0 +1,15 @@
+{
+  "all_required_non_manifest_log_artifacts_present": true,
+  "checkpoint4_source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2",
+  "copied_artifact_count": 32,
+  "copied_hashes_verified": true,
+  "missing_required_before_manifest_and_log": [],
+  "partial_checkpoint4_v1_excluded": true,
+  "required_final_artifacts_declared": 18,
+  "source_checkpoint_input_hashes_match": true,
+  "source_checkpoint_statuses": {
+    "2": "completed",
+    "3": "completed",
+    "4": "completed"
+  }
+}

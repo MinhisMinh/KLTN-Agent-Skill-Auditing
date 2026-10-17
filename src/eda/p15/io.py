@@ -130,3 +130,21 @@ def assert_hashes_unchanged(input_dir: Path, original_hashes: dict[str, str]) ->
     if changed:
         raise RuntimeError(f"P1 artifacts changed during P1.5: {', '.join(sorted(changed))}")
 
+
+def load_verified_ground_truth(dataset_manifest: dict[str, Any]) -> tuple[Path, str, dict[str, Any]]:
+    inputs = dataset_manifest.get("inputs", {})
+    path_value = inputs.get("ground_truth_path")
+    expected_hash = inputs.get("ground_truth_sha256")
+    if not path_value or not expected_hash:
+        raise ValueError("P1 dataset manifest lacks ground-truth path or SHA-256")
+    path = Path(path_value).expanduser().resolve()
+    if not path.is_file():
+        raise ValueError(f"Ground-truth file does not exist: {path}")
+    actual_hash = sha256_file(path)
+    if actual_hash != expected_hash:
+        raise ValueError("Ground-truth SHA-256 does not match the P1 dataset manifest")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("test_cases"), list):
+        raise ValueError("Ground truth must be an object containing a test_cases list")
+    return path, actual_hash, payload
+

@@ -1,0 +1,202 @@
+{
+  "copied_artifacts": [
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\dataset_bias_report.md",
+      "sha256": "1f26799131d5985c36b176491b3ec2a3cbc3aa37aa65a2abfd881a69613321d9",
+      "size_bytes": 4804,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\dataset_bias_report.md"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\split_validation.json",
+      "sha256": "28337c4f0b1d324232591e08908ede48f9ba117aed5624ba34560ee74fbaa64a",
+      "size_bytes": 24766,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\split_validation.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\source_label_analysis.csv",
+      "sha256": "eb04f7fe5b644c0f51e3d4f8af77d60f598282f86696546174d1f006b7c9894a",
+      "size_bytes": 3023,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\source_label_analysis.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\source_association_statistics.csv",
+      "sha256": "cf461a8d448f96aa172a822567fc956c829f12643ca67c98cb3983026e8df3e0",
+      "size_bytes": 415,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\source_association_statistics.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\source_only_baseline_metrics.csv",
+      "sha256": "5513515be0ff39f546424c2149763a8ec1d758f338c9443a84fab3ac4a73067e",
+      "size_bytes": 1268,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\source_only_baseline_metrics.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\duplicate_cluster_summary.csv",
+      "sha256": "211165030999f8b5ba052a4f7fcd41fbd742fecef5af54c1f72932634011e3fa",
+      "size_bytes": 395205,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\duplicate_cluster_summary.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\mixed_label_clusters.csv",
+      "sha256": "3a694a25f1cfad3e6a63c9ddb2201933e2e61138c4fce8e42d4d7cb377fa222b",
+      "size_bytes": 183188,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\mixed_label_clusters.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\split_manifest.csv",
+      "sha256": "de2b5c105e5897f3d66f958aa7454029bcdee7c29459638205bca5847325edc5",
+      "size_bytes": 391568,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\split_manifest.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\figures\\source_judgment_heatmap.png",
+      "sha256": "b793906cdd5d6013dfc957d2f86a2eba3e9bb4543dacffa997020c94b9850b13",
+      "size_bytes": 86543,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\figures\\source_judgment_heatmap.png"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\figures\\duplicate_cluster_sizes.png",
+      "sha256": "f587e858762198d69c94d644db8efa7b1c696e7857860febf30901ca15bd181c",
+      "size_bytes": 35985,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\figures\\duplicate_cluster_sizes.png"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\security_signal_report.md",
+      "sha256": "c7f41c99bb34270edeefce1556052027ea15d233dc8d3a0ecc4061d2f339f2de",
+      "size_bytes": 3508,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\security_signal_report.md"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\security_validation.json",
+      "sha256": "7aefc455e6773f035556d53900fea278c722d6a6f6cdabc2031a6e4529c67f3f",
+      "size_bytes": 640,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\security_validation.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\security_signal_analysis.csv",
+      "sha256": "b5e213a614658feaae10defe8ae8649a3be1b8ed6b2961f7a754eea25781480d",
+      "size_bytes": 46945,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\tables\\security_signal_analysis.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\security_signal_by_source.csv",
+      "sha256": "ebe3b0a8b3f638cd0e9e0e659881edef08cdeaf8773b97559979131e30e5bc63",
+      "size_bytes": 86906,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\tables\\security_signal_by_source.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\security_signal_by_source_judgment.csv",
+      "sha256": "c443b1e69f85d1eca4fbfbf0d518bdbc6cf777821cf186d95862f648106049eb",
+      "size_bytes": 250897,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\tables\\security_signal_by_source_judgment.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\security_signal_by_code_size.csv",
+      "sha256": "437c8e16d370ecbf9f48b32d283ca07d8f0a8f002d42213e636cc613c7664af0",
+      "size_bytes": 59581,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\tables\\security_signal_by_code_size.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\figures\\security_prevalence_by_judgment.png",
+      "sha256": "a4439a4c17d4134e95d90ae672c471cdf37d61168d5df5f9ac860397441d5472",
+      "size_bytes": 111927,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\figures\\security_prevalence_by_judgment.png"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\context_coverage_label_report.md",
+      "sha256": "f20fbadfc081b2e3f380b6aa9b021b601c55d4d38dc745c7d96e117da1701916",
+      "size_bytes": 2921,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\context_coverage_label_report.md"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\context_label_validation.json",
+      "sha256": "5943be47be690806842d9c949df1b064469881435c9e248894c3779c12fa1107",
+      "size_bytes": 945,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\context_label_validation.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\context_budget_analysis.csv",
+      "sha256": "12af10ac6ef804a559086ec0068677af6e4c01f318a21938230925dc54b766eb",
+      "size_bytes": 47614,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\tables\\context_budget_analysis.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\context_distribution.csv",
+      "sha256": "8e6f86d3f32523074aa08674c2be10936b0cbe49d96c541025e1842e21710a9d",
+      "size_bytes": 9756,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\tables\\context_distribution.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\parser_coverage.csv",
+      "sha256": "1571cda9fa961904da5d5ea5798a7d642205143c60f3ec30aca944a0eb628ed4",
+      "size_bytes": 6555,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\tables\\parser_coverage.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\label_quality.csv",
+      "sha256": "e3e0a005143b3cbda94ef23733eccc9827db104c43a664cbe32b9c28f86367bd",
+      "size_bytes": 34492,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\tables\\label_quality.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\tables\\risk_label_cooccurrence.csv",
+      "sha256": "497fdedc275b59ceb4989149820a8cdca7ce76fb3f05b56dc21f7e07a3b751f3",
+      "size_bytes": 2188,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\tables\\risk_label_cooccurrence.csv"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\figures\\token_distribution_by_judgment.png",
+      "sha256": "c50e5128cfbab365d2228a4f308899653669af40025061cc3ad9927bf17c647a",
+      "size_bytes": 62065,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\figures\\token_distribution_by_judgment.png"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\figures\\risk_label_cooccurrence.png",
+      "sha256": "50b8feb33b5f340c9e9a6217ac294d92746448c26adf860e28a74b79052e2311",
+      "size_bytes": 85034,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\figures\\risk_label_cooccurrence.png"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\provenance\\checkpoint2_p15_manifest.json",
+      "sha256": "522e1e57a203f564993027826847851327cf2428ddc32007e8412784fd12f6da",
+      "size_bytes": 5338,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\p15_manifest.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\provenance\\checkpoint2_p15_run_log.json",
+      "sha256": "6998850c7741ef0926a174bd3aa63c1e77473b99f533ee552778a8f42342cd1f",
+      "size_bytes": 864,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\p15_run_log.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\provenance\\checkpoint3_p15_manifest.json",
+      "sha256": "bacc75717de43facd322ea37e6d067ec78426d32d942c222dabf6221042776c4",
+      "size_bytes": 5931,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\p15_manifest.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\provenance\\checkpoint3_p15_run_log.json",
+      "sha256": "685303e7665b4d0723e6d5a239748896fbbe4bdecc69b1db40f1dbf8556d3e87",
+      "size_bytes": 869,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1\\p15_run_log.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\provenance\\checkpoint4_p15_manifest.json",
+      "sha256": "c334bcc59b6b609db0785a707c6f3f9806a80eff9ee9c942ddc3ef7b50bc630b",
+      "size_bytes": 5677,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\p15_manifest.json"
+    },
+    {
+      "destination": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_complete_v1\\provenance\\checkpoint4_p15_run_log.json",
+      "sha256": "d0fc08d3f7b319984be4b5b0e22f89f540c6f32949b922620f9c7d31a1eb3908",
+      "size_bytes": 997,
+      "source": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2\\p15_run_log.json"
+    }
+  ],
+  "copy_policy": "byte_identical_hash_verified_copy",
+  "source_checkpoints": {
+    "2": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1",
+    "3": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_security_v1",
+    "4": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_context_labels_v2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "case_count": 5520,
+  "cases_without_python_files": 1106,
+  "cases_without_successful_ast": 1150,
+  "context_budget_rows": 216,
+  "context_budgets": [
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "context_distribution_rows": 54,
+  "file_count": 37720,
+  "ground_truth_hash_matches_manifest": true,
+  "ground_truth_path": "D:\\UIT\\KLTN\\Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\benchmark_full_v1.0\\benchmark_full_v1.0\\ground_truth.json",
+  "ground_truth_sha256": "46009af2edd1119901d4e0a1e139f5bf555c769b28b1a2fe2235051f6a902660",
+  "label_link_count": 21097,
+  "label_quality_rows": 280,
+  "metadata_case_count": 5520,
+  "metadata_case_count_matches": true,
+  "parser_rows": 68,
+  "python_counts_reconcile": true,
+  "python_file_count": 10623,
+  "python_parse_error_count": 140,
+  "python_parse_success_count": 10483,
+  "risk_cooccurrence_rows": 36,
+  "tokenizer": "unicode_wordpunct_v1"
+}

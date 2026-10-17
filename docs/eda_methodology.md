@@ -1,7 +1,7 @@
 # SkillTrustBench EDA Methodology and Execution Plan
 
-**Updated:** 2026-10-16
-**Status:** P0, P1 and P1.5 Checkpoints 2–3 implemented and executed locally. Treat numerical outputs as OBSERVED for the recorded input hashes, not as externally validated benchmark claims.
+**Updated:** 2026-10-17
+**Status:** P0, P1 and P1.5 Checkpoints 2–5 implemented and executed locally. Treat numerical outputs as OBSERVED for the recorded input hashes, not as externally validated benchmark claims.
 
 ## A. Purpose
 Characterize the benchmark at CASE and FILE levels; quantify data quality, size, heterogeneity, security patterns, possible biases and auditing difficulty proxies. Use results to choose parsers, static-analysis views, context budgets and evaluation strata for the KLTN.
@@ -178,3 +178,15 @@ OBSERVED for this run:
 - Strong judgment associations occur for several rules, led by `API_DYNAMIC_CODE` with Cramer's V 0.579577. The tables stratify by source, joint source/judgment and positive-code-line quartiles (99, 219 and 417 lines) to expose confounding rather than treating label association as detector performance.
 
 These signals indicate matched static patterns. AST names do not establish data flow or intent; lexical matches can occur in comments and strings; encoding patterns can be benign. False-positive rates require evidence review or later controlled validation.
+
+## R. P1.5 Checkpoint 4: context, coverage, and labels
+The successful run is under `results/eda/skilltrustbench_v1_0_p15_context_labels_v2/`. It uses `unicode_wordpunct_v1` proxy counts at 8,192, 16,384, 32,768 and 65,536 tokens; no model-context claim is made.
+
+OBSERVED: 26.051%, 9.348%, 3.315% and 0.851% of 5,520 cases respectively exceed those proxy thresholds. Python AST success is 98.682% among 10,623 `.py` files. However, 1,150 cases lack a successfully parsed Python file, and all non-Python code remains lexical-only. Review metadata is conditionally populated: `manual_review_required` appears only for 899 suspicious cases and `previous_judgment` only for 310 suspicious-to-malicious transitions.
+
+Implications: context selection must be evaluated under a chosen model tokenizer; Code AST View availability must be explicit per case; review/rationale/family metadata must be excluded from predictors; risk-label co-occurrence must retain the case denominator.
+
+## S. P1.5 Checkpoint 5: benchmark readiness
+The integrated evidence directory is `results/eda/skilltrustbench_v1_0_p15_complete_v1/`. It contains the required reports, tables and figures plus byte-identical provenance copies from Checkpoints 2–4.
+
+PROPOSED readiness conclusion: the frozen benchmark is conditionally ready for leakage-aware static baseline experiments using the cluster-grouped split. It is not ready for final performance or deployment claims because Semantic View, non-Python ASTs, source-to-sink flow, reviewed false-positive estimates, model-token accounting and controlled ablations are not implemented.

@@ -20,6 +20,10 @@ from eda.p15.security import (
     security_by_size,
     security_by_source,
 )
+from eda.p15.context import context_budget_rows, context_distribution_rows
+from eda.p15.labels import label_quality_rows, risk_label_cooccurrence
+from eda.p15.integration import verified_copy
+from eda.p15.parser_coverage import parser_coverage_rows
 from eda.p15.splits import (
     assign_cluster_grouped_split,
     assign_random_stratified_split,
@@ -231,6 +235,102 @@ class SecuritySignalTests(unittest.TestCase):
         size_rows, thresholds = security_by_size(cases, files, findings, RULE_SPECS, confidence=0.95)
         self.assertIn("no_code", {row["code_size_stratum"] for row in size_rows})
         self.assertEqual(thresholds["positive_case_count"], 2)
+
+
+class ContextTests(unittest.TestCase):
+    def test_proxy_budget_uses_nonmissing_denominator_and_strict_overflow(self) -> None:
+        cases = [
+            {"case_id": "c1", "judgment": "normal", "source": "a", "base_category": "x", "total_tokens": 100, "root_skill_md_tokens": 10},
+            {"case_id": "c2", "judgment": "malicious", "source": "b", "base_category": "y", "total_tokens": 101, "root_skill_md_tokens": None},
+        ]
+        rows = context_budget_rows(cases, (100,), LABELS, confidence=0.95, tokenizer="toy_proxy")
+        total = next(row for row in rows if row["metric"] == "total_tokens" and row["group_type"] == "overall")
+        self.assertEqual(total["eligible_case_count"], 2)
+        self.assertEqual(total["overflow_case_count"], 1)
+        self.assertEqual(total["overflow_proportion"], 0.5)
+        root = next(row for row in rows if row["metric"] == "root_skill_md_tokens" and row["group_type"] == "overall")
+        self.assertEqual(root["eligible_case_count"], 1)
+        self.assertEqual(root["missing_case_count"], 1)
+        self.assertEqual(root["overflow_case_count"], 0)
+
+    def test_distribution_reports_all_missing_group(self) -> None:
+        cases = [
+            {"case_id": "c1", "judgment": "normal", "source": "a", "base_category": "x", "total_tokens": 10, "root_skill_md_tokens": None}
+        ]
+        rows = context_distribution_rows(cases, LABELS, tokenizer="toy_proxy")
+        root = next(row for row in rows if row["metric"] == "root_skill_md_tokens" and row["group_type"] == "overall")
+        self.assertEqual(root["observed_count"], 0)
+        self.assertEqual(root["missing_count"], 1)
+        self.assertIsNone(root["median"])
+
+
+class ParserCoverageTests(unittest.TestCase):
+    def test_python_denominator_and_case_coverage(self) -> None:
+        cases = [
+            {"case_id": "c1", "judgment": "normal", "source": "a"},
+            {"case_id": "c2", "judgment": "malicious", "source": "a"},
+            {"case_id": "c3", "judgment": "suspicious", "source": "b"},
+        ]
+        files = [
+            {"case_id": "c1", "extension": ".py", "static_analysis_status": "python_ast_parsed", "ast_parse_error_type": None},
+            {"case_id": "c2", "extension": ".py", "static_analysis_status": "python_ast_parse_error", "ast_parse_error_type": "SyntaxError"},
+            {"case_id": "c3", "extension": ".js", "static_analysis_status": "lexical_only", "ast_parse_error_type": None},
+        ]
+        rows = parser_coverage_rows(cases, files, LABELS)
+        overall = next(row for row in rows if row["analysis_type"] == "python_ast_summary" and row["group_type"] == "overall")
+        self.assertEqual(overall["eligible_file_count"], 2)
+        self.assertEqual(overall["success_file_count"], 1)
+        self.assertEqual(overall["error_file_count"], 1)
+        self.assertEqual(overall["success_rate"], 0.5)
+        case_row = next(row for row in rows if row["analysis_type"] == "case_ast_coverage" and row["group_type"] == "overall")
+        self.assertEqual(case_row["cases_without_python_files"], 1)
+        self.assertEqual(case_row["cases_without_successful_ast"], 2)
+
+
+class LabelQualityTests(unittest.TestCase):
+    def test_review_availability_and_multilabel_denominators(self) -> None:
+        cases = [
+            {"case_id": "c1", "judgment": "normal", "source": "a", "risk_labels": ["T1", "T2"]},
+            {"case_id": "c2", "judgment": "malicious", "source": "b", "risk_labels": ["T1"]},
+            {"case_id": "c3", "judgment": "suspicious", "source": "a", "risk_labels": []},
+        ]
+        metadata = [
+            {"id": "c1", "judgment": "normal", "manual_review_required": True, "label_rationale": "reviewed"},
+            {"id": "c2", "judgment": "malicious", "manual_review_required": False, "previous_judgment": "suspicious"},
+            {"id": "c3", "judgment": "suspicious"},
+        ]
+        links = [
+            {"case_id": "c1", "label_type": "risk_labels", "label": "T1"},
+            {"case_id": "c1", "label_type": "risk_labels", "label": "T2"},
+            {"case_id": "c2", "label_type": "risk_labels", "label": "T1"},
+        ]
+        rows = label_quality_rows(cases, metadata, links, LABELS)
+        availability = next(row for row in rows if row["analysis_type"] == "field_availability" and row["field"] == "manual_review_required" and row["group_type"] == "overall")
+        self.assertEqual(availability["available_case_count"], 2)
+        self.assertEqual(availability["denominator_case_count"], 3)
+        pairs = risk_label_cooccurrence(cases, links)
+        pair = next(row for row in pairs if row["label_a"] == "T1" and row["label_b"] == "T2")
+        self.assertEqual(pair["cooccurring_case_count"], 1)
+        self.assertEqual(pair["case_denominator"], 3)
+        self.assertAlmostEqual(pair["jaccard"], 0.5)
+        self.assertAlmostEqual(pair["lift"], 1.5)
+
+
+class IntegrationTests(unittest.TestCase):
+    def test_verified_copy_checks_expected_hash(self) -> None:
+        import hashlib
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.txt"
+            destination = root / "nested" / "copied.txt"
+            source.write_text("evidence", encoding="utf-8")
+            expected = hashlib.sha256(source.read_bytes()).hexdigest()
+            result = verified_copy(source, destination, expected)
+            self.assertEqual(result["sha256"], expected)
+            self.assertEqual(destination.read_text(encoding="utf-8"), "evidence")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                verified_copy(source, root / "bad.txt", "0" * 64)
 
 
 if __name__ == "__main__":
