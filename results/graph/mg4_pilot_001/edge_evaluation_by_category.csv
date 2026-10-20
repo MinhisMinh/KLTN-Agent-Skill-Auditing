@@ -1,0 +1,2 @@
+candidate_type,population_candidate_count,reviewed_candidate_count,binary_eligible_count,confirmed_risk_count,benign_or_authorized_count,uncertain_or_excluded_count,precision,recall,f1,recall_status
+UNRESOLVED_HIGH_IMPACT_OPERATION,19,0,0,0,0,0,,,,not_estimable_candidate_only_review

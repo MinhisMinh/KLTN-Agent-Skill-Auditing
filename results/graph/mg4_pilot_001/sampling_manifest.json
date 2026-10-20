@@ -1,0 +1,31 @@
+{
+  "family_aware": true,
+  "population_distribution": {
+    "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 8,
+    "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 11
+  },
+  "population_size": 19,
+  "requested_sample_size": 19,
+  "sample_distribution": {
+    "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 8,
+    "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 11
+  },
+  "sample_minus_population_fraction": {
+    "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 0.0,
+    "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 0.0
+  },
+  "sample_size": 19,
+  "sampling_mode": "stratified",
+  "seed": 42,
+  "split_manifest": {
+    "columns_used": [
+      "case_id",
+      "cluster_grouped_split",
+      "leakage_cluster_id"
+    ],
+    "crossing_group_count": 0,
+    "path": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\split_manifest.csv",
+    "row_count": 5520,
+    "sha256": "de2b5c105e5897f3d66f958aa7454029bcdee7c29459638205bca5847325edc5"
+  }
+}

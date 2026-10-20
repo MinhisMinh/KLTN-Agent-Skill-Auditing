@@ -18,6 +18,8 @@ from .mg2c_validation import validate_mg2c_directory
 from .mg2_integration import build_mg2_integration, validate_mg2_integration
 from .mg3_builder import build_mg3_candidates
 from .mg3_validation import validate_mg3_directory
+from .mg4_builder import adjudicate_mg4, evaluate_mg4, export_mg4_dataset, prepare_mg4
+from .mg4_validation import validate_mg4_directory
 from .validation import validate_graph_directory
 
 
@@ -106,6 +108,53 @@ def build_parser() -> argparse.ArgumentParser:
     validate_mg3.add_argument("--mg3-dir", type=Path, required=True)
     validate_mg3.add_argument("--mg2-integration-dir", type=Path)
     validate_mg3.add_argument("--policy-file", type=Path)
+    prepare_mg4_parser = subparsers.add_parser(
+        "prepare-mg4", help="prepare a deterministic MG4 human-review queue"
+    )
+    prepare_mg4_parser.add_argument("--mg3-dir", type=Path, required=True)
+    prepare_mg4_parser.add_argument("--output-dir", type=Path, required=True)
+    prepare_mg4_parser.add_argument("--sample-size", type=int)
+    prepare_mg4_parser.add_argument("--seed", type=int, default=42)
+    prepare_mg4_parser.add_argument(
+        "--sampling-mode", choices=("random", "stratified"), default="stratified"
+    )
+    prepare_mg4_parser.add_argument("--split-manifest", type=Path)
+    prepare_mg4_parser.add_argument("--family-aware", action="store_true")
+    prepare_mg4_parser.add_argument("--mg2-integration-dir", type=Path)
+    prepare_mg4_parser.add_argument("--policy-file", type=Path)
+    validate_mg4_parser = subparsers.add_parser(
+        "validate-mg4", help="validate an MG4 queue, adjudication, evaluation, or dataset"
+    )
+    validate_mg4_parser.add_argument("--mg4-dir", type=Path, required=True)
+    validate_mg4_parser.add_argument("--mg3-dir", type=Path)
+    validate_mg4_parser.add_argument("--mg2-integration-dir", type=Path)
+    validate_mg4_parser.add_argument("--policy-file", type=Path)
+    adjudicate = subparsers.add_parser(
+        "adjudicate-mg4", help="validate independent reviews and export adjudicated MG4 labels"
+    )
+    adjudicate.add_argument("--mg4-dir", type=Path, required=True)
+    adjudicate.add_argument("--mg3-dir", type=Path, required=True)
+    adjudicate.add_argument("--annotation-file", type=Path, action="append", required=True)
+    adjudicate.add_argument("--output-dir", type=Path, required=True)
+    adjudicate.add_argument("--mg2-integration-dir", type=Path)
+    adjudicate.add_argument("--policy-file", type=Path)
+    evaluate = subparsers.add_parser(
+        "evaluate-mg4", help="evaluate MG3 candidate quality against reviewed MG4 labels"
+    )
+    evaluate.add_argument("--mg3-dir", type=Path, required=True)
+    evaluate.add_argument("--adjudication-dir", type=Path, required=True)
+    evaluate.add_argument("--output-dir", type=Path, required=True)
+    evaluate.add_argument("--reference-file", type=Path)
+    evaluate.add_argument("--reference-complete", action="store_true")
+    evaluate.add_argument("--seed", type=int, default=42)
+    evaluate.add_argument("--bootstrap-repetitions", type=int, default=1000)
+    export = subparsers.add_parser(
+        "export-mg4-dataset", help="export only binary-eligible adjudicated edges"
+    )
+    export.add_argument("--mg3-dir", type=Path, required=True)
+    export.add_argument("--adjudication-dir", type=Path, required=True)
+    export.add_argument("--split-manifest", type=Path, required=True)
+    export.add_argument("--output-dir", type=Path, required=True)
     return parser
 
 
@@ -183,6 +232,51 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "validate-mg3":
         result = validate_mg3_directory(
             args.mg3_dir, args.mg2_integration_dir, args.policy_file
+        )
+    elif args.command == "prepare-mg4":
+        result = prepare_mg4(
+            mg3_dir=args.mg3_dir,
+            output_dir=args.output_dir,
+            sample_size=args.sample_size,
+            seed=args.seed,
+            sampling_mode=args.sampling_mode,
+            split_manifest=args.split_manifest,
+            family_aware=args.family_aware,
+            mg2_integration_dir=args.mg2_integration_dir,
+            policy_file=args.policy_file,
+        )
+    elif args.command == "validate-mg4":
+        result = validate_mg4_directory(
+            args.mg4_dir,
+            mg3_dir=args.mg3_dir,
+            mg2_integration_dir=args.mg2_integration_dir,
+            policy_file=args.policy_file,
+        )
+    elif args.command == "adjudicate-mg4":
+        result = adjudicate_mg4(
+            mg4_dir=args.mg4_dir,
+            mg3_dir=args.mg3_dir,
+            annotation_files=args.annotation_file,
+            output_dir=args.output_dir,
+            mg2_integration_dir=args.mg2_integration_dir,
+            policy_file=args.policy_file,
+        )
+    elif args.command == "evaluate-mg4":
+        result = evaluate_mg4(
+            mg3_dir=args.mg3_dir,
+            adjudication_dir=args.adjudication_dir,
+            output_dir=args.output_dir,
+            reference_file=args.reference_file,
+            reference_complete=args.reference_complete,
+            seed=args.seed,
+            bootstrap_repetitions=args.bootstrap_repetitions,
+        )
+    elif args.command == "export-mg4-dataset":
+        result = export_mg4_dataset(
+            mg3_dir=args.mg3_dir,
+            adjudication_dir=args.adjudication_dir,
+            split_manifest=args.split_manifest,
+            output_dir=args.output_dir,
         )
     else:
         result = validate_graph_directory(args.graph_dir)

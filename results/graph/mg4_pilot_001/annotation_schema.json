@@ -1,0 +1,130 @@
+{
+  "annotation_id_rule": "sha256(schema,candidate_id,reviewer_id,review_round)",
+  "binary_mapping": {
+    "excluded": "single review, disagreement, invalid/insufficient evidence, unsupported relationship, or UNCERTAIN risk",
+    "negative": "CONSENSUS/ADJUDICATED + VALID + SUPPORTED + BENIGN_OR_AUTHORIZED",
+    "positive": "CONSENSUS/ADJUDICATED + VALID + SUPPORTED + CONFIRMED_RISK"
+  },
+  "fields": [
+    {
+      "name": "annotation_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "candidate_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "case_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "candidate_type",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "annotation_schema_version",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "evidence_validity",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "relationship_verdict",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "policy_verdict",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "risk_verdict",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "reviewer_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "review_timestamp",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "review_round",
+      "nullable": false,
+      "type": "int64"
+    },
+    {
+      "name": "review_notes",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "supporting_evidence_ids",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "source_artifact_hash",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "annotation_status",
+      "nullable": false,
+      "type": "string"
+    }
+  ],
+  "governance": {
+    "case_level_benchmark_labels_are_not_edge_labels": true,
+    "review_notes_are_not_model_features": true,
+    "unannotated_or_absent_edges_are_not_negative": true
+  },
+  "review_rounds": {
+    "1": "independent_first_review",
+    "2": "independent_second_review",
+    "3_or_higher": "explicit_adjudication_only"
+  },
+  "schema_version": "mg4_annotation_v1",
+  "verdicts": {
+    "annotation_status": [
+      "DRAFT",
+      "COMPLETED",
+      "FINAL_ADJUDICATION"
+    ],
+    "evidence_validity": [
+      "VALID",
+      "INVALID",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "policy_verdict": [
+      "PERMITTED",
+      "PROHIBITED",
+      "POTENTIALLY_PROHIBITED",
+      "UNRESOLVED",
+      "NOT_APPLICABLE"
+    ],
+    "relationship_verdict": [
+      "SUPPORTED",
+      "NOT_SUPPORTED",
+      "UNRESOLVED"
+    ],
+    "risk_verdict": [
+      "CONFIRMED_RISK",
+      "BENIGN_OR_AUTHORIZED",
+      "UNCERTAIN"
+    ]
+  }
+}

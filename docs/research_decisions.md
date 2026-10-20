@@ -196,6 +196,17 @@
 - **Consequences:** The output supports human annotation and transparent baselines without manufacturing ground truth. Candidate recall is bounded by MG2 coverage; policy-unavailable cases can produce review workload but no conflict claim. MG4 must obtain independent edge annotations and leakage-safe evaluation before training.
 - **Evidence:** `docs/graph_mg3_methodology.md`; `src/auditor/graph/mg3_*.py`; `tests/test_graph_mg3.py`; `results/graph/mg3_pilot_002/`.
 
+## DEC-2026-021 — Separate MG4 multidimensional review from optional binary targets
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented as MG4 annotation infrastructure, pending supervisor approval and real review
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** MG3 candidates are static hypotheses, while case-level benchmark labels cannot determine whether a particular relationship is valid, authorized, or risky. Treating unannotated/absent edges as negatives would introduce false negatives and label leakage.
+- **Options considered:** Promote case labels to edges; collapse one reviewer verdict directly into binary labels; preserve independent evidence/relationship/policy/risk dimensions and derive binary targets only from consensus or adjudicated eligible reviews.
+- **Decision and rationale:** Use `mg4_annotation_v1` with two independent reviews and explicit adjudication. Export positives only from valid, supported `CONFIRMED_RISK` reviews and verified negatives only from valid, supported `BENIGN_OR_AUTHORIZED` reviews. Exclude uncertain, unresolved, insufficient, invalid, unsupported, and single-review outcomes. Reuse the frozen P1.5 grouped split strictly for partitioning.
+- **Consequences:** Candidate precision can be estimated after review, but recall/F1 remain suppressed without a separately reviewed complete reference set. Family/group IDs, case labels, review notes, and identifiers cannot become predictive features. A real gold-standard dataset remains TBD.
+- **Evidence:** `docs/graph_mg4_methodology.md`; `src/auditor/graph/mg4_*.py`; `tests/test_graph_mg4.py`; `results/graph/mg4_pilot_001/`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

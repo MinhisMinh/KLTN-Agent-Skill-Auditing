@@ -1,0 +1,28 @@
+{
+  "analysis_status_counts": {
+    "PARTIAL": 107,
+    "SUPPORTED": 3,
+    "UNRESOLVED": 6748
+  },
+  "candidate_count": 6858,
+  "candidate_type_counts": {
+    "INPUT_TO_PROCESS_EXEC_CANDIDATE": 2,
+    "SOURCE_TO_SINK_CANDIDATE": 108,
+    "UNRESOLVED_HIGH_IMPACT_OPERATION": 6748
+  },
+  "complete_endpoint_candidate_count": 6858,
+  "complete_span_candidate_count": 110,
+  "cross_case_reference_count": 0,
+  "duplicate_candidate_id_count": 0,
+  "duplicate_evidence_id_count": 0,
+  "duplicate_semantic_candidate_count": 0,
+  "errors": [],
+  "evidence_row_count": 13826,
+  "forbidden_field_occurrence_count": 0,
+  "invalid_candidate_count": 0,
+  "invalid_evidence_count": 0,
+  "orphan_evidence_count": 0,
+  "requires_human_review_count": 6858,
+  "schema_version": "mg3_risk_candidates_v1",
+  "status": "valid"
+}
