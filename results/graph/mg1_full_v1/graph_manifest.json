@@ -1,0 +1,85 @@
+{
+  "ast_parse_status_counts": {
+    "parse_error": 140,
+    "parsed": 10483
+  },
+  "ast_schema_version": "mg1_python_ast_v1",
+  "contains_behavioral_edges": false,
+  "contains_predicted_risk_edges": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "errors": [],
+  "expected_graph_counts": {
+    "APICapability": 8419,
+    "ASTEntity": 901558,
+    "AST_CONTAINS_ENTITY": 891075,
+    "FILE_HAS_AST_ROOT": 10483,
+    "FILE_HAS_FINDING": 25681,
+    "FINDING_MATCHES_CAPABILITY": 14809,
+    "File": 37720,
+    "SKILL_CONTAINS_FILE": 37720,
+    "Skill": 5520,
+    "StaticFinding": 25681
+  },
+  "generated_at_utc": "2026-10-20T01:09:19.261827+00:00",
+  "input_directories": {
+    "mg0_graph": "D:\\UIT\\KLTN\\results\\graph\\mg0_full_v1",
+    "p1_artifacts": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1"
+  },
+  "run_options": {
+    "case_selection": "inherited_from_mg0",
+    "language": "python",
+    "max_entities_per_file": 10000,
+    "max_source_bytes": 16777216,
+    "parser_version": "python_ast_3_12_mg1_v1",
+    "retained_ast_kinds": [
+      "AsyncFor",
+      "AsyncFunctionDef",
+      "AsyncWith",
+      "Call",
+      "ClassDef",
+      "For",
+      "FunctionDef",
+      "If",
+      "Import",
+      "ImportFrom",
+      "Lambda",
+      "Match",
+      "Try",
+      "TryStar",
+      "While",
+      "With"
+    ],
+    "selected_case_count": 5520
+  },
+  "schema_version": "mg1_graph_v1",
+  "source_artifacts": {
+    "canonical_archive": {
+      "sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+      "size_bytes": 80230995
+    },
+    "mg0_graph_edges": {
+      "sha256": "e81ccdb30f9463c34ed4d1eab3f0e05b89b9bff7cc208306f86e06cb60a6f6ae"
+    },
+    "mg0_graph_nodes": {
+      "sha256": "868797d2ee4afcb98c8f8812e41220543f6481c84f41b732ed7a521fad670c37"
+    },
+    "mg0_manifest": {
+      "sha256": "607617d4f611dfb92b30e2e38a570a21befc6c74c9b0b8db1d5fe64818c2cdd7"
+    },
+    "p1_dataset_manifest": {
+      "sha256": "9dcd71118e14b5d4b3afb09bd437183df3a718104a4e462e4dee14cf33506f37"
+    },
+    "p1_file_features": {
+      "sha256": "61dc12c41078fab0a815f2f78ce6748806bb9c195fa5861b39420ccda41b6cc8"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg1",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}
