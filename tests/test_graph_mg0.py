@@ -116,6 +116,63 @@ def read_graph(output: Path) -> tuple[list[dict[str, object]], list[dict[str, ob
 
 
 class GraphMG0Tests(unittest.TestCase):
+    def test_multiline_finding_allows_end_column_before_start_column(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            p1 = write_inputs(
+                root,
+                [case("c1")],
+                [file("c1", "main.py")],
+                [
+                    finding(
+                        "f1",
+                        "c1",
+                        "main.py",
+                        line_start=38,
+                        line_end=41,
+                        column_start=10,
+                        column_end=5,
+                    )
+                ],
+            )
+            output = root / "graph"
+            build_graph(p1, output, protected_dataset_root=root / "protected")
+            nodes, _ = read_graph(output)
+            finding_node = next(
+                row for row in nodes if row["node_type"] == NodeType.STATIC_FINDING.value
+            )
+            attrs = json.loads(finding_node["attributes_json"])
+            self.assertEqual(
+                (
+                    attrs["line_start"],
+                    attrs["line_end"],
+                    attrs["column_start"],
+                    attrs["column_end"],
+                ),
+                (38, 41, 10, 5),
+            )
+
+    def test_same_line_finding_rejects_end_column_before_start_column(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            p1 = write_inputs(
+                root,
+                [case("c1")],
+                [file("c1", "main.py")],
+                [
+                    finding(
+                        "f1",
+                        "c1",
+                        "main.py",
+                        line_start=38,
+                        column_start=10,
+                        column_end=5,
+                    )
+                ],
+            )
+            with self.assertRaisesRegex(P1SchemaError, "invalid column span"):
+                build_graph(p1, root / "graph", protected_dataset_root=root / "protected")
+
     def test_exact_topology_endpoints_and_line_spans(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

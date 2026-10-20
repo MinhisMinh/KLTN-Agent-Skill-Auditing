@@ -123,7 +123,8 @@ def _validate_finding_rows(
             or not isinstance(column_end, int)
             or isinstance(column_end, bool)
             or column_start < 0
-            or column_end < column_start
+            or column_end < 0
+            or (end == start and column_end < column_start)
         ):
             raise P1SchemaError(f"finding {finding_id} has an invalid column span")
         metric = row.get("metric_value")
