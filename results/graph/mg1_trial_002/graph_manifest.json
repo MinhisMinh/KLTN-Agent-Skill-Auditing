@@ -1,0 +1,84 @@
+{
+  "ast_parse_status_counts": {
+    "parsed": 18
+  },
+  "ast_schema_version": "mg1_python_ast_v1",
+  "contains_behavioral_edges": false,
+  "contains_predicted_risk_edges": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "errors": [],
+  "expected_graph_counts": {
+    "APICapability": 23,
+    "ASTEntity": 2011,
+    "AST_CONTAINS_ENTITY": 1993,
+    "FILE_HAS_AST_ROOT": 18,
+    "FILE_HAS_FINDING": 56,
+    "FINDING_MATCHES_CAPABILITY": 43,
+    "File": 59,
+    "SKILL_CONTAINS_FILE": 59,
+    "Skill": 10,
+    "StaticFinding": 56
+  },
+  "generated_at_utc": "2026-10-20T00:16:18.381925+00:00",
+  "input_directories": {
+    "mg0_graph": "D:\\UIT\\KLTN\\results\\graph\\mg0_trial_001",
+    "p1_artifacts": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1"
+  },
+  "run_options": {
+    "case_selection": "inherited_from_mg0",
+    "language": "python",
+    "max_entities_per_file": 10000,
+    "max_source_bytes": 16777216,
+    "parser_version": "python_ast_3_12_mg1_v1",
+    "retained_ast_kinds": [
+      "AsyncFor",
+      "AsyncFunctionDef",
+      "AsyncWith",
+      "Call",
+      "ClassDef",
+      "For",
+      "FunctionDef",
+      "If",
+      "Import",
+      "ImportFrom",
+      "Lambda",
+      "Match",
+      "Try",
+      "TryStar",
+      "While",
+      "With"
+    ],
+    "selected_case_count": 10
+  },
+  "schema_version": "mg1_graph_v1",
+  "source_artifacts": {
+    "canonical_archive": {
+      "sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+      "size_bytes": 80230995
+    },
+    "mg0_graph_edges": {
+      "sha256": "fb3317aaa49b748cd4a1481f3f63a9584d56169730057d734d29a8f176cf8d23"
+    },
+    "mg0_graph_nodes": {
+      "sha256": "8de096040ee2fb51fee9473ead54d72ad5fcca40ea661d6c13cb1e3d4e5b5521"
+    },
+    "mg0_manifest": {
+      "sha256": "197f5de8e8dda708562f26efc3d240e143f49c96f053d2299f93ee6975b990da"
+    },
+    "p1_dataset_manifest": {
+      "sha256": "9dcd71118e14b5d4b3afb09bd437183df3a718104a4e462e4dee14cf33506f37"
+    },
+    "p1_file_features": {
+      "sha256": "61dc12c41078fab0a815f2f78ce6748806bb9c195fa5861b39420ccda41b6cc8"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg1",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}

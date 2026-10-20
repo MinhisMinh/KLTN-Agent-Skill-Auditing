@@ -1,0 +1,46 @@
+{
+  "contains_predicted_risk_edges": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "errors": [],
+  "expected_graph_counts": {
+    "APICapability": 23,
+    "FILE_HAS_FINDING": 56,
+    "FINDING_MATCHES_CAPABILITY": 43,
+    "File": 59,
+    "SKILL_CONTAINS_FILE": 59,
+    "Skill": 10,
+    "StaticFinding": 56
+  },
+  "generated_at_utc": "2026-10-19T23:37:58.559380+00:00",
+  "input_directory": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1",
+  "run_options": {
+    "capability_identity": "case_id+category+symbol",
+    "case_selection": "sorted_case_id_prefix",
+    "limit_cases": 10,
+    "selected_case_count": 10
+  },
+  "schema_version": "mg0_graph_v1",
+  "source_artifacts": {
+    "case_features.parquet": {
+      "row_count": 5520,
+      "sha256": "27beb42cbea138e21acd2f6c3a910e28b1acc9739021a16d85f48294eea5e265"
+    },
+    "file_features.parquet": {
+      "row_count": 37720,
+      "sha256": "61dc12c41078fab0a815f2f78ce6748806bb9c195fa5861b39420ccda41b6cc8"
+    },
+    "security_features.parquet": {
+      "row_count": 25681,
+      "sha256": "3e62e89857f3111e5a8914bfffb63f2cb7502437950f9c4a6db90e85aac40fbf"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg0",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}

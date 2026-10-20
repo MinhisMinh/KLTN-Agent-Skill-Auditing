@@ -119,6 +119,28 @@
 - **Consequences:** Evaluation avoids direct label-process leakage while retaining evidence about conditional annotation coverage.
 - **Evidence:** `results/eda/skilltrustbench_v1_0_p15_context_labels_v2/tables/label_quality.csv`; `context_coverage_label_report.md`; `results/eda/skilltrustbench_v1_0_p15_complete_v1/eda_insights.md`.
 
+## DEC-2026-014 — Scope MG0 evidence graphs per case and direct evidence only
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented for the MG0 trial
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Risk-edge research needs a graph representation, while P1 currently provides file ownership and static indicator evidence but no validated call graph, data flow, policy conflict, runtime behavior, or risk-edge labels.
+- **Options considered:** Create global capability nodes across cases; infer behavioral/risk edges from case labels; create independent per-case graphs containing only directly traceable P1 relationships.
+- **Decision and rationale:** Scope every node and edge to one `case_id`; create only Skill containment, file/finding ownership, and non-encoding finding/capability-match edges. Use `(case_id, category, symbol)` for capability identity and exclude benchmark labels, provenance, review metadata and split assignments from graph features.
+- **Consequences:** MG0 prevents graph connections across evaluation partitions and preserves evidence provenance, but it cannot represent calls, data flow, reachability, policy conflicts, runtime behavior or risk. Those relations require later evidence-producing stages.
+- **Evidence:** `docs/graph_mg0_methodology.md`; `src/auditor/graph/`; `tests/test_graph_mg0.py`.
+
+## DEC-2026-015 — Reparse hashed Python bytes for direct MG1 structure
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented for the MG1 trial
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** P1 records aggregate Python AST metrics and selected static findings, but it does not retain per-entity AST structure needed for graph research.
+- **Options considered:** Infer entities from aggregate counts; modify or overwrite P1; reparse selected canonical Python bytes into a separate graph output after archive and file-hash verification.
+- **Decision and rationale:** Preserve P1 and MG0, verify the canonical archive and file bytes against P1, then parse inert UTF-8 Python text with the standard-library AST. Retain declarations, imports, syntactic call sites and control structures with only file-root and nearest-retained-ancestor containment edges.
+- **Consequences:** MG1 gains reproducible Python structure without executing Skills or deriving risk edges. It remains Python-only, identifiers are unresolved evidence metadata, and no call/data-flow/runtime meaning may be inferred from containment.
+- **Evidence:** `docs/graph_mg1_methodology.md`; `src/auditor/graph/mg1_ast.py`; `tests/test_graph_mg1.py`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

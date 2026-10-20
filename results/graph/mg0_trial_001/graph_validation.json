@@ -1,0 +1,34 @@
+{
+  "cross_case_edge_count": 0,
+  "duplicate_edge_id_count": 0,
+  "duplicate_node_id_count": 0,
+  "edge_count": 158,
+  "edge_counts_by_type": {
+    "FILE_HAS_FINDING": 56,
+    "FINDING_MATCHES_CAPABILITY": 43,
+    "SKILL_CONTAINS_FILE": 59
+  },
+  "errors": [],
+  "findings_join_coverage": {
+    "file_has_finding_edge_count": 56,
+    "finding_node_count": 56,
+    "fully_covered": true
+  },
+  "forbidden_field_occurrence_count": 0,
+  "malformed_attributes_count": 0,
+  "node_count": 148,
+  "node_counts_by_type": {
+    "APICapability": 23,
+    "File": 59,
+    "Skill": 10,
+    "StaticFinding": 56
+  },
+  "orphan_endpoint_count": 0,
+  "schema_version": "mg0_graph_v1",
+  "status": "valid",
+  "topology_error_count": 0,
+  "unexpected_status": {
+    "count": 0,
+    "values": []
+  }
+}
