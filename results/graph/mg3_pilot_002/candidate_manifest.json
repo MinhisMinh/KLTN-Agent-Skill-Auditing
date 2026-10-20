@@ -1,0 +1,111 @@
+{
+  "artifact_counts": {
+    "analysis_statuses": {
+      "UNRESOLVED": 19
+    },
+    "candidate_evidence_rows": 38,
+    "candidate_types": {
+      "UNRESOLVED_HIGH_IMPACT_OPERATION": 19
+    },
+    "candidates": 19
+  },
+  "contains_candidate_relationships": true,
+  "contains_ground_truth_risk_edges": false,
+  "contains_human_confirmed_labels": false,
+  "contains_runtime_behavior": false,
+  "cooccurrence_implies_dataflow": false,
+  "coverage_summary": {
+    "complete_endpoint_fraction": 1.0,
+    "complete_source_sink_span_fraction": 0.0,
+    "missing_assessment_operation_count": 0,
+    "missing_flow_endpoint_count": 0,
+    "requires_human_review_fraction": 1.0,
+    "unsupported_flow_status_count": 0,
+    "upstream_unsupported_construct_count": 203
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "generated_at_utc": "2026-10-20T08:19:58.135293+00:00",
+  "input_directories": {
+    "mg2_integration": "D:\\UIT\\KLTN\\results\\graph\\mg2_integration_pilot_001"
+  },
+  "input_interface_version": "mg3_input_interface_v1",
+  "output_artifacts": {
+    "candidate_coverage.csv": {
+      "sha256": "ff486dfff9b9568c931e5f9ead32c616f61283271db344d981524de8478d73ee",
+      "size_bytes": 1341
+    },
+    "candidate_evidence.parquet": {
+      "sha256": "246f33b0addac1c99756e132cf45c206cbed2cda2fa2a41e045f09e85152b34a",
+      "size_bytes": 10619
+    },
+    "risk_edge_candidates.parquet": {
+      "sha256": "a995592c94df5f1a4f9b400c61a12b0d16b887a7e1ae727e9611794c7bd6682a",
+      "size_bytes": 11618
+    }
+  },
+  "performance": {
+    "memory_measurement_limitation": "Python allocator only; excludes some native PyArrow allocations.",
+    "python_tracemalloc_current_bytes": 212059,
+    "python_tracemalloc_peak_bytes": 1281548,
+    "runtime_seconds": 20.433418
+  },
+  "policy_binding": {
+    "sha256": null,
+    "status": "not_provided"
+  },
+  "policy_conflict_implies_malicious_intent": false,
+  "run_options": {
+    "candidate_generation": "transparent_rule_based",
+    "case_selection": "all_mg2_cases",
+    "limit_cases": null,
+    "selected_case_count": 10,
+    "selected_case_ids": [
+      "case_00000",
+      "case_00001",
+      "case_00002",
+      "case_00003",
+      "case_00004",
+      "case_00005",
+      "case_00006",
+      "case_00007",
+      "case_00008",
+      "case_00009"
+    ]
+  },
+  "schema_version": "mg3_risk_candidates_v1",
+  "source_artifacts": {
+    "mg2_integration_manifest": {
+      "sha256": "4c3bb3f61ae920b226f2f7ad80b89cb1ab74e82143ef9d7a9eae717ec63aa263"
+    },
+    "mg2_integration_validation": {
+      "sha256": "aff45ef337cb911e18a663d2bc5f952ae5b1228867d9665f40f965557e001de7"
+    },
+    "mg3_input_contract": {
+      "sha256": "b758baa92fa480bf560d479038134d4094029e6f11c631925e991cf10d30331d"
+    }
+  },
+  "source_tables": {
+    "dataflow_candidates": {
+      "row_count": 0,
+      "sha256": "5f6b25bede77ea69920e2e972d4525838933dbb4af111aa7395c94ab766ed932"
+    },
+    "operations": {
+      "row_count": 27,
+      "sha256": "52aedd6eb5955b69a146de2f517bc9d0dff1c4683bc1e5e04d3c5a1e3118dba0"
+    },
+    "policy_assessments": {
+      "row_count": 27,
+      "sha256": "493ca1297461883de79d3f0cb145f632eac1c563f4df583c976ca9bea47747ef"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg3",
+    "version": "0.1.0"
+  },
+  "uses_probability_scores": false,
+  "validation_status": "valid"
+}

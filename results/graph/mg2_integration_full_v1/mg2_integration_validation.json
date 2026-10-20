@@ -1,0 +1,108 @@
+{
+  "assessment_count": 13564,
+  "assessment_state_counts": {
+    "UNRESOLVED": 13564
+  },
+  "cross_case_edge_count": 0,
+  "delta_edge_count": 27238,
+  "delta_node_count": 27128,
+  "duplicate_delta_edge_id_count": 0,
+  "duplicate_delta_node_id_count": 0,
+  "errors": [],
+  "flow_count": 110,
+  "flow_status_counts": {
+    "POSSIBLE_BUT_UNRESOLVED": 107,
+    "STATICALLY_SUPPORTED": 3
+  },
+  "operation_count": 13564,
+  "operation_counts_by_type": {
+    "DYNAMIC_EXEC": 2636,
+    "ENV_READ": 2258,
+    "FILE_READ": 3707,
+    "FILE_WRITE": 2728,
+    "NETWORK_RECEIVE": 851,
+    "NETWORK_SEND": 30,
+    "PROCESS_EXEC": 1354
+  },
+  "schema_version": "mg2_integration_v1",
+  "selected_case_count": 5520,
+  "stage_validation": {
+    "mg2a": {
+      "analysis_status_counts": {
+        "APPROXIMATE_CATEGORY": 876,
+        "POSSIBLE_BUT_UNRESOLVED": 5,
+        "STATICALLY_RESOLVED": 12683
+      },
+      "cross_case_edge_count": 0,
+      "delta_edge_count": 13564,
+      "delta_node_count": 13564,
+      "duplicate_edge_id_count": 0,
+      "duplicate_node_id_count": 0,
+      "duplicate_operation_id_count": 0,
+      "errors": [],
+      "forbidden_field_occurrence_count": 0,
+      "invalid_edge_count": 0,
+      "invalid_operation_count": 0,
+      "operation_count": 13564,
+      "operation_counts_by_type": {
+        "DYNAMIC_EXEC": 2636,
+        "ENV_READ": 2258,
+        "FILE_READ": 3707,
+        "FILE_WRITE": 2728,
+        "NETWORK_RECEIVE": 851,
+        "NETWORK_SEND": 30,
+        "PROCESS_EXEC": 1354
+      },
+      "resolution_status_counts": {
+        "RESOLVED": 13559,
+        "SHADOWED": 5
+      },
+      "schema_version": "mg2a_operations_v1",
+      "status": "valid"
+    },
+    "mg2b": {
+      "cross_case_flow_count": 0,
+      "delta_edge_count": 110,
+      "duplicate_edge_id_count": 0,
+      "duplicate_flow_id_count": 0,
+      "errors": [],
+      "flow_count": 110,
+      "flow_kind_counts": {
+        "LOCAL_DEF_USE": 110
+      },
+      "flow_status_counts": {
+        "POSSIBLE_BUT_UNRESOLVED": 107,
+        "STATICALLY_SUPPORTED": 3
+      },
+      "forbidden_field_occurrence_count": 0,
+      "invalid_edge_count": 0,
+      "invalid_flow_count": 0,
+      "schema_version": "mg2b_dataflow_v1",
+      "status": "valid"
+    },
+    "mg2c": {
+      "assessment_count": 13564,
+      "assessment_state_counts": {
+        "UNRESOLVED": 13564
+      },
+      "cross_case_edge_count": 0,
+      "delta_edge_count": 13564,
+      "delta_node_count": 13564,
+      "duplicate_assessment_id_count": 0,
+      "duplicate_edge_id_count": 0,
+      "duplicate_node_id_count": 0,
+      "errors": [],
+      "forbidden_field_occurrence_count": 0,
+      "invalid_assessment_count": 0,
+      "invalid_edge_count": 0,
+      "invalid_node_count": 0,
+      "schema_version": "mg2c_assessment_v1",
+      "status": "valid",
+      "target_status_counts": {
+        "NOT_EVALUATED": 13564
+      }
+    }
+  },
+  "status": "valid",
+  "unsupported_construct_count": 101098
+}

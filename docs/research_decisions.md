@@ -185,6 +185,17 @@
 - **Consequences:** MG3 receives an auditable, storage-efficient interface and cannot silently combine incompatible runs. The contract remains location-specific and consumers must retain upstream artifacts. Moving artifacts requires a separately regenerated integration bundle; risk inference remains outside MG2.
 - **Evidence:** `docs/graph_mg2_integration.md`; `docs/graph_mg2_evaluation_plan.md`; `src/auditor/graph/mg2_integration.py`; `tests/test_graph_mg2_integration.py`; `results/graph/mg2_integration_pilot_001/`.
 
+## DEC-2026-020 — Keep MG3 as a transparent unreviewed-candidate layer
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented for the MG3 pilot
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Later graph learning needs reviewable security-relevant relationships, but MG2 contains static evidence rather than edge-level malicious ground truth. Promoting co-occurrence, policy conflicts, or unresolved operations directly to positive labels would conflate hypotheses with verified behavior or intent.
+- **Options considered:** Label all high-impact/co-occurring operations as risk edges; train a GNN immediately from case labels; emit only deterministic candidates whose MG2 prerequisites and uncertainty remain auditable.
+- **Decision and rationale:** MG3 emits versioned `UNREVIEWED` candidates only from supported/partial MG2B flows, prohibited/potential MG2C assessments, or unresolved high-impact operations. It uses no probability scores, deduplicates semantic endpoints, normalizes evidence, and regenerates candidates during validation.
+- **Consequences:** The output supports human annotation and transparent baselines without manufacturing ground truth. Candidate recall is bounded by MG2 coverage; policy-unavailable cases can produce review workload but no conflict claim. MG4 must obtain independent edge annotations and leakage-safe evaluation before training.
+- **Evidence:** `docs/graph_mg3_methodology.md`; `src/auditor/graph/mg3_*.py`; `tests/test_graph_mg3.py`; `results/graph/mg3_pilot_002/`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

@@ -1,0 +1,11 @@
+case_id,operation_count,flow_count,policy_assessment_count,policy_unavailable_operation_count,unsupported_operation_type_count,unsupported_flow_status_count,missing_flow_endpoint_count,missing_assessment_operation_count,upstream_unsupported_construct_count,upstream_budget_exceeded_file_count,upstream_not_observed_scope_count,candidate_count,source_to_sink_candidate_count,sensitive_read_to_network_candidate_count,input_to_process_exec_candidate_count,input_to_dynamic_exec_candidate_count,policy_conflict_candidate_count,unresolved_high_impact_operation_count,supported_candidate_count,partial_candidate_count,unresolved_candidate_count,complete_endpoint_candidate_count,complete_span_candidate_count,requires_human_review_count
+case_00000,1,0,1,1,0,0,0,0,121,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+case_00001,2,0,2,2,0,0,0,0,2,0,3,2,0,0,0,0,0,2,0,0,2,2,0,2
+case_00002,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+case_00003,4,0,4,4,0,0,0,0,12,0,6,3,0,0,0,0,0,3,0,0,3,3,0,3
+case_00004,3,0,3,3,0,0,0,0,1,0,2,2,0,0,0,0,0,2,0,0,2,2,0,2
+case_00005,11,0,11,11,0,0,0,0,58,0,23,8,0,0,0,0,0,8,0,0,8,8,0,8
+case_00006,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+case_00007,2,0,2,2,0,0,0,0,6,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+case_00008,2,0,2,2,0,0,0,0,2,0,3,2,0,0,0,0,0,2,0,0,2,2,0,2
+case_00009,2,0,2,2,0,0,0,0,1,0,2,2,0,0,0,0,0,2,0,0,2,2,0,2

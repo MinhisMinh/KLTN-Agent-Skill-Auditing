@@ -16,6 +16,8 @@ from .mg2_policy import load_policy
 from .mg2c_builder import build_mg2c_assessments
 from .mg2c_validation import validate_mg2c_directory
 from .mg2_integration import build_mg2_integration, validate_mg2_integration
+from .mg3_builder import build_mg3_candidates
+from .mg3_validation import validate_mg3_directory
 from .validation import validate_graph_directory
 
 
@@ -91,6 +93,19 @@ def build_parser() -> argparse.ArgumentParser:
     validate_mg2.add_argument("--mg2b-dir", type=Path)
     validate_mg2.add_argument("--mg2c-dir", type=Path)
     validate_mg2.add_argument("--policy-file", type=Path)
+    mg3 = subparsers.add_parser(
+        "build-mg3", help="generate evidence-grounded MG3 risk-edge candidates from validated MG2"
+    )
+    mg3.add_argument("--mg2-integration-dir", type=Path, required=True)
+    mg3.add_argument("--output-dir", type=Path, required=True)
+    mg3.add_argument("--limit-cases", type=int)
+    mg3.add_argument("--policy-file", type=Path)
+    validate_mg3 = subparsers.add_parser(
+        "validate-mg3", help="validate MG3 candidates, evidence, provenance, and source compatibility"
+    )
+    validate_mg3.add_argument("--mg3-dir", type=Path, required=True)
+    validate_mg3.add_argument("--mg2-integration-dir", type=Path)
+    validate_mg3.add_argument("--policy-file", type=Path)
     return parser
 
 
@@ -157,6 +172,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             mg2b_dir=args.mg2b_dir,
             mg2c_dir=args.mg2c_dir,
             policy_file=args.policy_file,
+        )
+    elif args.command == "build-mg3":
+        result = build_mg3_candidates(
+            mg2_integration_dir=args.mg2_integration_dir,
+            output_dir=args.output_dir,
+            limit_cases=args.limit_cases,
+            policy_file=args.policy_file,
+        )
+    elif args.command == "validate-mg3":
+        result = validate_mg3_directory(
+            args.mg3_dir, args.mg2_integration_dir, args.policy_file
         )
     else:
         result = validate_graph_directory(args.graph_dir)

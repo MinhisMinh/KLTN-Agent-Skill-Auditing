@@ -1,0 +1,615 @@
+{
+  "graph_contract": {
+    "all_edges_are_case_local": true,
+    "base_graph_is_referenced_not_copied": true,
+    "edge_types_added_by_mg2": [
+      "AST_REPRESENTS_OPERATION",
+      "STATIC_DATA_DEPENDENCY",
+      "POLICY_ASSESSES_OPERATION"
+    ],
+    "node_types_added_by_mg2": [
+      "Operation",
+      "PolicyAssessment"
+    ]
+  },
+  "interface_version": "mg3_input_interface_v1",
+  "interpretation_constraints": [
+    "Operations are static code evidence, not runtime observations.",
+    "Dataflow edges are conservative intraprocedural def-use evidence only.",
+    "A missing flow is not evidence that no runtime flow exists.",
+    "Policy assessments are task-policy compatibility evidence, not malicious-intent labels.",
+    "UNRESOLVED, POSSIBLE_BUT_UNRESOLVED, and NOT_OBSERVED states must remain distinct.",
+    "MG3 must not reinterpret any MG2 edge as a predicted risk edge without a separate labeled method."
+  ],
+  "join_contracts": [
+    {
+      "cardinality": "many-to-one",
+      "from": "operations.ast_entity_id",
+      "to": "mg1_ast_nodes.node_id"
+    },
+    {
+      "cardinality": "one-to-one",
+      "from": "operation_nodes.node_id",
+      "to": "operations.operation_id"
+    },
+    {
+      "cardinality": "many-to-one",
+      "from": "dataflow_candidates.source_operation_id",
+      "to": "operations.operation_id"
+    },
+    {
+      "cardinality": "many-to-one",
+      "from": "dataflow_candidates.sink_operation_id",
+      "to": "operations.operation_id"
+    },
+    {
+      "cardinality": "one-to-one",
+      "from": "policy_assessments.operation_id",
+      "to": "operations.operation_id"
+    }
+  ],
+  "policy_binding": {
+    "sha256": null,
+    "status": "not_provided"
+  },
+  "selected_case_count": 5520,
+  "source_schema_versions": {
+    "mg2a": "mg2a_operations_v1",
+    "mg2b": "mg2b_dataflow_v1",
+    "mg2c": "mg2c_assessment_v1"
+  },
+  "tables": {
+    "dataflow_candidates": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_full_v1\\dataflow_candidates.parquet",
+      "primary_key": [
+        "flow_id"
+      ],
+      "role": "mg2b",
+      "row_count": 110,
+      "schema": [
+        {
+          "name": "flow_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "source_operation_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "sink_operation_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "flow_status",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "flow_kind",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "supporting_ast_entity_ids",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "supporting_evidence_refs",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "source_span",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "sink_span",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "analysis_method",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "limitations",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "schema_version",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "caa6bce12789ff010c6ffc727be24111063325c4f771c02e1754a5eb71b5a855",
+      "size_bytes": 33781
+    },
+    "dataflow_edges": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_full_v1\\dataflow_edges.parquet",
+      "primary_key": [
+        "edge_id"
+      ],
+      "role": "mg2b_delta",
+      "row_count": 110,
+      "schema": [
+        {
+          "name": "edge_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "source_node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "target_node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "edge_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_ref",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "provenance_level",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "attributes_json",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "29ea30704fa0d2b1b372b6d9672ee4288e22026c011468e782b001d9df0bdc3e",
+      "size_bytes": 23239
+    },
+    "mg1_ast_nodes": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_full_v1\\graph_nodes.parquet",
+      "primary_key": [
+        "node_id"
+      ],
+      "role": "external_base",
+      "row_count": 978898,
+      "schema": [
+        {
+          "name": "node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "node_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "relative_path",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "attributes_json",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_ref",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "sha256": "8261235f380dfb4d8661fac462ffee487a76eaf76e9d396d65b12565b429f170",
+      "size_bytes": 58489067
+    },
+    "operation_edges": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_full_v1\\operation_edges.parquet",
+      "primary_key": [
+        "edge_id"
+      ],
+      "role": "mg2a_delta",
+      "row_count": 13564,
+      "schema": [
+        {
+          "name": "edge_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "source_node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "target_node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "edge_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_ref",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "provenance_level",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "attributes_json",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "a904ab3f8623c5f126a3d789a2f7826d684f1d431869fb2aabbee70265016141",
+      "size_bytes": 1569355
+    },
+    "operation_nodes": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_full_v1\\operation_nodes.parquet",
+      "primary_key": [
+        "node_id"
+      ],
+      "role": "mg2a_delta",
+      "row_count": 13564,
+      "schema": [
+        {
+          "name": "node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "node_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "relative_path",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "attributes_json",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_ref",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "sha256": "82ac03f9c799514d762ce7bfb5f475cd55d4a4d9048676a576e5813b128bc7ca",
+      "size_bytes": 778923
+    },
+    "operations": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_full_v1\\operations.parquet",
+      "primary_key": [
+        "operation_id"
+      ],
+      "role": "mg2a",
+      "row_count": 13564,
+      "schema": [
+        {
+          "name": "operation_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "relative_path",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "ast_entity_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "operation_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "callee_symbol",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "resolved_api_symbol",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "resolution_status",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "line_start",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "line_end",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "column_start",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "column_end",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "argument_summary",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_ref",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "catalog_version",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "analysis_status",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "2601e1b717e4a97ce262073dc88a1ca6485e16e1787f67ea844eb3cfbbd85ae3",
+      "size_bytes": 1185864
+    },
+    "policy_assessment_edges": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2c_full_no_policy_v1\\policy_assessment_edges.parquet",
+      "primary_key": [
+        "edge_id"
+      ],
+      "role": "mg2c_delta",
+      "row_count": 13564,
+      "schema": [
+        {
+          "name": "edge_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "source_node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "target_node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "edge_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_ref",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "provenance_level",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "attributes_json",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "16ce2d5df545d6f0ec76dc4dac6ef0b392c1087762005502ecc8b700fda80274",
+      "size_bytes": 2420846
+    },
+    "policy_assessment_nodes": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2c_full_no_policy_v1\\policy_assessment_nodes.parquet",
+      "primary_key": [
+        "node_id"
+      ],
+      "role": "mg2c_delta",
+      "row_count": 13564,
+      "schema": [
+        {
+          "name": "node_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "node_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "relative_path",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "attributes_json",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_ref",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "sha256": "33501a89420ee428e90fee56ebda9843c4957670c0ab7393f804908b8b59c19f",
+      "size_bytes": 1513701
+    },
+    "policy_assessments": {
+      "format": "parquet",
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2c_full_no_policy_v1\\policy_assessments.parquet",
+      "primary_key": [
+        "assessment_id"
+      ],
+      "role": "mg2c",
+      "row_count": 13564,
+      "schema": [
+        {
+          "name": "assessment_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "case_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "operation_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "task_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "policy_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "policy_version",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "assessment_state",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "operation_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "normalized_target",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "target_status",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "matched_rule_refs",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "decision_reason",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "evidence_refs",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "analysis_method",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "limitations",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "schema_version",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "d6baa6ff7167ee8264e48050d356fd3745ea306c8f00f40725fe6c1b0939b57a",
+      "size_bytes": 1096822
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "artifact_counts": {
+    "operation_edges": 13564,
+    "operation_nodes": 13564,
+    "operations": 13564
+  },
+  "catalog_version": "mg2a_python_api_catalog_v1",
+  "contains_behavioral_dataflow_edges": false,
+  "contains_predicted_risk_edges": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "errors": [],
+  "generated_at_utc": "2026-10-20T08:21:49.853392+00:00",
+  "input_directories": {
+    "mg1_graph": "D:\\UIT\\KLTN\\results\\graph\\mg1_full_v1",
+    "p1_artifacts": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1"
+  },
+  "network_categories_are_approximate": true,
+  "output_artifacts": {
+    "operation_coverage.csv": {
+      "sha256": "e4da10f74befc21fd7e6e660d6f1edb0a821fd2457cd0b083f1dcdcd5375955f",
+      "size_bytes": 194111
+    },
+    "operation_edges.parquet": {
+      "sha256": "a904ab3f8623c5f126a3d789a2f7826d684f1d431869fb2aabbee70265016141",
+      "size_bytes": 1569355
+    },
+    "operation_nodes.parquet": {
+      "sha256": "82ac03f9c799514d762ce7bfb5f475cd55d4a4d9048676a576e5813b128bc7ca",
+      "size_bytes": 778923
+    },
+    "operations.parquet": {
+      "sha256": "2601e1b717e4a97ce262073dc88a1ca6485e16e1787f67ea844eb3cfbbd85ae3",
+      "size_bytes": 1185864
+    }
+  },
+  "run_options": {
+    "case_selection": "all_mg1_cases",
+    "limit_cases": null,
+    "max_source_bytes": 16777216,
+    "selected_case_count": 5520,
+    "source_handling": "read_only_zip_bytes"
+  },
+  "schema_version": "mg2a_operations_v1",
+  "source_artifacts": {
+    "canonical_archive": {
+      "sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+      "size_bytes": 80230995
+    },
+    "mg1_graph_nodes": {
+      "sha256": "8261235f380dfb4d8661fac462ffee487a76eaf76e9d396d65b12565b429f170"
+    },
+    "mg1_manifest": {
+      "sha256": "ab3ed28f6c58814ab324be80cd61ebf1ab275b92f687fa456ea64c9610643a76"
+    },
+    "p1_file_features": {
+      "sha256": "61dc12c41078fab0a815f2f78ce6748806bb9c195fa5861b39420ccda41b6cc8"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg2a",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}
