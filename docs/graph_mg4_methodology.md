@@ -76,13 +76,13 @@ Queue preparation writes compact CSV/JSON artifacts: annotation queue/template/s
 ```powershell
 python -m auditor.graph prepare-mg4 `
   --mg3-dir results/graph/mg3_pilot_002 `
-  --output-dir results/graph/mg4_pilot_001 `
+  --output-dir results/graph/mg4_pilot_002 `
   --sample-size 19 --seed 42 --sampling-mode stratified `
   --split-manifest results/eda/skilltrustbench_v1_0_p15_insights_v1/tables/split_manifest.csv `
   --family-aware
 
 python -m auditor.graph validate-mg4 `
-  --mg4-dir results/graph/mg4_pilot_001 `
+  --mg4-dir results/graph/mg4_pilot_002 `
   --mg3-dir results/graph/mg3_pilot_002 `
   --mg2-integration-dir results/graph/mg2_integration_pilot_001
 ```
@@ -91,7 +91,7 @@ The remaining commands are `adjudicate-mg4`, `evaluate-mg4`, and `export-mg4-dat
 
 ## OBSERVED pilot preparation
 
-`results/graph/mg4_pilot_001/` was generated from the validated 19-candidate MG3 pilot with seed 42, stratified mode, family-aware ordering, and the frozen P1.5 grouped split. The queue contains all 19 candidates from six cases: 7 candidates inherit `train`, 12 inherit `test`, and none inherit `validation`. This imbalance is preserved rather than replacing the approved split.
+`results/graph/mg4_pilot_002/` was generated from the validated 19-candidate MG3 pilot with seed 42, stratified mode, family-aware ordering, and the frozen P1.5 grouped split. The queue contains all 19 candidates from six cases: 7 candidates inherit `train`, 12 inherit `test`, and none inherit `validation`. This imbalance is preserved rather than replacing the approved split.
 
 All 19 candidates are `UNRESOLVED_HIGH_IMPACT_OPERATION` with `UNRESOLVED` analysis, an unresolved policy state, and `PARTIAL_SPAN` evidence. The size proxy yields 11 small and 8 medium candidates; no large case is present. Because the sample equals the pilot population, sample-minus-population fractions are zero. These are queue-composition observations, not annotation quality or detector performance.
 

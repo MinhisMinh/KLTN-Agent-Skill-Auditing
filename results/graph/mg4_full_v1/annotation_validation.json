@@ -1,0 +1,9 @@
+{
+  "adjudicated_label_count": 0,
+  "contains_fabricated_labels": false,
+  "ground_truth_status": "not_available_pending_independent_human_review",
+  "queue_count": 6858,
+  "real_annotation_count": 0,
+  "status": "valid",
+  "template_count": 6858
+}

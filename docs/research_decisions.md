@@ -205,7 +205,7 @@
 - **Options considered:** Promote case labels to edges; collapse one reviewer verdict directly into binary labels; preserve independent evidence/relationship/policy/risk dimensions and derive binary targets only from consensus or adjudicated eligible reviews.
 - **Decision and rationale:** Use `mg4_annotation_v1` with two independent reviews and explicit adjudication. Export positives only from valid, supported `CONFIRMED_RISK` reviews and verified negatives only from valid, supported `BENIGN_OR_AUTHORIZED` reviews. Exclude uncertain, unresolved, insufficient, invalid, unsupported, and single-review outcomes. Reuse the frozen P1.5 grouped split strictly for partitioning.
 - **Consequences:** Candidate precision can be estimated after review, but recall/F1 remain suppressed without a separately reviewed complete reference set. Family/group IDs, case labels, review notes, and identifiers cannot become predictive features. A real gold-standard dataset remains TBD.
-- **Evidence:** `docs/graph_mg4_methodology.md`; `src/auditor/graph/mg4_*.py`; `tests/test_graph_mg4.py`; `results/graph/mg4_pilot_001/`.
+- **Evidence:** `docs/graph_mg4_methodology.md`; `src/auditor/graph/mg4_*.py`; `tests/test_graph_mg4.py`; `results/graph/mg4_pilot_002/`.
 
 ## Decision entry template
 ### DEC-YYYY-NNN — Title

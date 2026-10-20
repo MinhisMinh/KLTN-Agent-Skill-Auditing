@@ -1,0 +1,28 @@
+{
+  "agreement_status": "insufficient_independent_reviews",
+  "benign_or_authorized_count": 0,
+  "binary_eligible_count": 0,
+  "candidate_coverage": 0.0,
+  "confirmed_risk_count": 0,
+  "confusion_matrix": {
+    "false_negative_reference": null,
+    "false_positive_reviewed": 0,
+    "scope_note": "All MG3 candidates are predicted edges; true negatives are not established.",
+    "true_negative": null,
+    "true_positive_reviewed": 0
+  },
+  "evidence_validity_rate": null,
+  "f1": null,
+  "population_candidate_count": 6858,
+  "precision": null,
+  "precision_ci_95": null,
+  "precision_status": "not_estimable_no_reviewed_candidates",
+  "recall": null,
+  "recall_status": "not_estimable_candidate_only_review",
+  "reference_complete": false,
+  "reviewed_candidate_count": 0,
+  "schema_version": "mg4_evaluation_v1",
+  "status": "unavailable_no_real_annotations",
+  "uncertain_or_unresolved_rate": null,
+  "unresolved_adjudication_rate": null
+}

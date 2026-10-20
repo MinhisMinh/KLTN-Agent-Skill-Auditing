@@ -1,0 +1,125 @@
+{
+  "artifact_kind": "annotation_queue",
+  "contains_adjudicated_ground_truth": false,
+  "contains_benchmark_labels": false,
+  "contains_raw_source_snippets": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "generated_at_utc": "2026-10-20T09:28:37.956509+00:00",
+  "input_directories": {
+    "mg3": "D:\\UIT\\KLTN\\results\\graph\\mg3_full_v1"
+  },
+  "output_artifacts": {
+    "annotation_queue.csv": {
+      "sha256": "096f9bbda2b6440148fdd8ad732479c4c213726eb5d21dde29ca08d4957caade",
+      "size_bytes": 12654153
+    },
+    "annotation_schema.json": {
+      "sha256": "db41a400ee5f9f6c05cf88814adae765f309bec49a233406214dfd101fa28c6e",
+      "size_bytes": 2984
+    },
+    "annotation_template.csv": {
+      "sha256": "b7b91031b45d4bd7c62135078c75c3e48dd792982db96001bae10bcb5849179b",
+      "size_bytes": 2372996
+    },
+    "annotation_validation.json": {
+      "sha256": "eb3027e64ff8aa18cfd2e385c4312e9ecd3d0596c9813927ab2ab47e0e28b257",
+      "size_bytes": 258
+    },
+    "edge_dataset_manifest.json": {
+      "sha256": "95b37a0438050f4df51c15d2410abcd5d27dc211ce0504335483994ed568d90f",
+      "size_bytes": 656
+    },
+    "edge_evaluation.json": {
+      "sha256": "4c385872a68a6dde617a09583cc31a11e49e2c7c7f1e132d095211d58be27ece",
+      "size_bytes": 973
+    },
+    "edge_evaluation_by_category.csv": {
+      "sha256": "3c4eab12407461d45724ccdf68dada25f519875bf23d7ae87ba7c652fa2c597b",
+      "size_bytes": 451
+    },
+    "sampling_manifest.json": {
+      "sha256": "4c206eeca13d98363f8b8677e969df40eb01ac0de5e1c3a67d66c24c174b450a",
+      "size_bytes": 3240
+    }
+  },
+  "real_annotation_count": 0,
+  "review_required": true,
+  "sampling": {
+    "family_aware": true,
+    "population_distribution": {
+      "INPUT_TO_PROCESS_EXEC_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 2,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|LARGE_GE_50": 24,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 74,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 7,
+      "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 2,
+      "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 1,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|LARGE_GE_50": 391,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 2343,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 4014
+    },
+    "population_size": 6858,
+    "requested_sample_size": 6858,
+    "sample_distribution": {
+      "INPUT_TO_PROCESS_EXEC_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 2,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|LARGE_GE_50": 24,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 74,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 7,
+      "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 2,
+      "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 1,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|LARGE_GE_50": 391,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 2343,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 4014
+    },
+    "sample_minus_population_fraction": {
+      "INPUT_TO_PROCESS_EXEC_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 0.0,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|LARGE_GE_50": 0.0,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 0.0,
+      "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 0.0,
+      "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 0.0,
+      "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 0.0,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|LARGE_GE_50": 0.0,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 0.0,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 0.0
+    },
+    "sample_size": 6858,
+    "sampling_mode": "stratified",
+    "seed": 42,
+    "split_manifest": {
+      "columns_used": [
+        "case_id",
+        "cluster_grouped_split",
+        "leakage_cluster_id"
+      ],
+      "crossing_group_count": 0,
+      "path": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\split_manifest.csv",
+      "row_count": 5520,
+      "sha256": "de2b5c105e5897f3d66f958aa7454029bcdee7c29459638205bca5847325edc5"
+    }
+  },
+  "schema_version": "mg4_annotation_v1",
+  "source_artifacts": {
+    "candidate_coverage": {
+      "row_count": 5520,
+      "sha256": "ee55ed05834f117f58de9b5ed4ac2faafb4b9f802c6aff3a91de9a22b24d477c"
+    },
+    "candidate_evidence": {
+      "row_count": 13826,
+      "sha256": "88591cd070c7aba537a9a841c82bc2f6f151ee1944d307d25b084794823475c7"
+    },
+    "candidate_manifest": {
+      "sha256": "a6e9292e65ad48a481d5150f20fe2d29c9aad003480f74363a22babf302a14eb"
+    },
+    "risk_edge_candidates": {
+      "row_count": 6858,
+      "sha256": "2f49706bc94560ca9c7e9134a4bb384caef4cd7241a360ab96ecbc0fef9491e1"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg4",
+    "version": "0.1.0"
+  }
+}

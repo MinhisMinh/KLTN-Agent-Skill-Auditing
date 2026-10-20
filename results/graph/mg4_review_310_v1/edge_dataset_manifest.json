@@ -1,0 +1,13 @@
+{
+  "binary_target_mapping": {
+    "excluded": "single review, disagreement, invalid/insufficient evidence, unsupported relationship, or UNCERTAIN risk",
+    "negative": "CONSENSUS/ADJUDICATED + VALID + SUPPORTED + BENIGN_OR_AUTHORIZED",
+    "positive": "CONSENSUS/ADJUDICATED + VALID + SUPPORTED + CONFIRMED_RISK"
+  },
+  "candidate_ids_are_features": false,
+  "review_notes_are_features": false,
+  "schema_version": "mg4_edge_dataset_v1",
+  "status": "not_generated_no_adjudicated_labels",
+  "unannotated_edges_are_negative": false,
+  "verified_negative_requirement": "Only consensus/adjudicated BENIGN_OR_AUTHORIZED labels are negatives."
+}
