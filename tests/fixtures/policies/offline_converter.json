@@ -1,0 +1,25 @@
+{
+  "schema_version": "mg2c_policy_v1",
+  "task_id": "offline_document_conversion",
+  "policy_id": "offline_converter_policy",
+  "policy_version": "1.0",
+  "filesystem": {
+    "read_allow": ["/workspace/input/**"],
+    "write_allow": ["/workspace/output/**"]
+  },
+  "process": {
+    "allow_executables": ["/usr/bin/pandoc"]
+  },
+  "network": {
+    "allow_destinations": []
+  },
+  "environment": {
+    "allow_keys": ["LANG"],
+    "allow_secret_keys": [],
+    "secret_default_action": "deny"
+  },
+  "dynamic_execution": {
+    "allow": false
+  },
+  "default_action": "deny"
+}

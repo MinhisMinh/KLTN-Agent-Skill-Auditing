@@ -1,6 +1,6 @@
 # Research Context — AI Agent Skill Auditing
 
-**Updated:** 2026-10-17
+**Updated:** 2026-10-20
 **Status:** Working research brief; thesis proposal is authoritative; dataset details require local verification.
 
 ## 1. Research identity
@@ -24,9 +24,11 @@ The proposal sets out:
 
 **Important boundary:** Static signals indicate possible risk; they do not prove successful data exfiltration. A blocked network request is evidence of attempted communication, not completed leakage. The proposal distinguishes canary observation in an isolated lab from static inference.
 
-## 4. Current immediate task: SkillTrustBench EDA
+## 4. Current implementation status: SkillTrustBench EDA and static evidence graph
 Selected benchmark: `https://matrix.tencent.com/skilltrustbench/dataset`.
-The P0 EDA pipeline has been implemented and executed against the locally hashed `benchmark_full_v1.0.zip`. Recorded artifacts are under `results/eda/skilltrustbench_v1_0_unicode_wordpunct_v1/`. A separate P1 run under `results/eda/skilltrustbench_v1_0_p1_static_v1/` adds Python AST metrics, static API/privilege indicators, encoding indicators and label/source relationship tables. P1.5 Checkpoints 2–4 quantify source bias, leakage, static-signal denominators, token proxies, parser coverage and label quality. The integrated evidence set is under `results/eda/skilltrustbench_v1_0_p15_complete_v1/`. Source-to-sink behavior, semantic alignment, non-Python structural parsing, model-token counts and detector performance remain unvalidated.
+The P0 EDA pipeline has been implemented and executed against the locally hashed `benchmark_full_v1.0.zip`. Recorded artifacts are under `results/eda/skilltrustbench_v1_0_unicode_wordpunct_v1/`. A separate P1 run under `results/eda/skilltrustbench_v1_0_p1_static_v1/` adds Python AST metrics, static API/privilege indicators, encoding indicators and label/source relationship tables. P1.5 Checkpoints 2–4 quantify source bias, leakage, static-signal denominators, token proxies, parser coverage and label quality. The integrated evidence set is under `results/eda/skilltrustbench_v1_0_p15_complete_v1/`.
+
+MG0/MG1 and MG2A/B/C are now implemented as evidence-only graph stages. A deterministic 10-case MG2 pilot and Checkpoint D integration are under `results/graph/`; the integration publishes `mg3_input_interface_v1`. **OBSERVED:** the pilot validates end to end, while its zero flow candidates, unsupported-construct counts, and no-policy unresolved assessments are coverage observations only. **TBD:** full-corpus MG2 coverage, independently adjudicated operation/dataflow accuracy, approved benchmark task-policy bindings, semantic alignment, non-Python structural parsing, model-token counts, and detector performance.
 Do not present website/repository release counts as measured local counts. Freeze dataset version/revision and check schema, labels and available metadata against actual downloaded files.
 
 ### Research questions proposed for the EDA

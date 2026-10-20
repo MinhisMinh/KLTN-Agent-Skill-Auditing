@@ -1,0 +1,67 @@
+{
+  "artifact_counts": {
+    "dataflow_candidates": 0,
+    "dataflow_edges": 0
+  },
+  "contains_malicious_labels": false,
+  "contains_predicted_risk_edges": false,
+  "contains_runtime_behavior": false,
+  "contains_static_dataflow_edges": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "errors": [],
+  "generated_at_utc": "2026-10-20T02:43:19.063880+00:00",
+  "input_directories": {
+    "mg2a_operations": "D:\\UIT\\KLTN\\results\\graph\\mg2a_pilot_003",
+    "p1_artifacts": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1"
+  },
+  "not_observed_is_proof_of_safety": false,
+  "output_artifacts": {
+    "dataflow_candidates.parquet": {
+      "sha256": "5f6b25bede77ea69920e2e972d4525838933dbb4af111aa7395c94ab766ed932",
+      "size_bytes": 2437
+    },
+    "dataflow_coverage.csv": {
+      "sha256": "01846ea658ce8188679562fb331fa9f1c461fdb11dcf724a636a689c9f7b1e9c",
+      "size_bytes": 666
+    },
+    "dataflow_edges.parquet": {
+      "sha256": "9edd851f14e2b751ba6453390679dd41c7dcffcaf2d834423c768dfb65f359b6",
+      "size_bytes": 1552
+    }
+  },
+  "run_options": {
+    "analysis_scope": "python_intraprocedural_per_file",
+    "case_selection": "inherited_from_mg2a",
+    "max_flows_per_file": 10000,
+    "max_source_bytes": 16777216,
+    "max_statements_per_scope": 10000,
+    "selected_case_count": 10
+  },
+  "schema_version": "mg2b_dataflow_v1",
+  "source_artifacts": {
+    "canonical_archive": {
+      "sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+      "size_bytes": 80230995
+    },
+    "mg2a_manifest": {
+      "sha256": "6e7ed67baf9c54aea9221c68c3b2f2b8d5e4fd82df78fcfd833ea02f2105c55f"
+    },
+    "mg2a_operations": {
+      "row_count": 27,
+      "sha256": "52aedd6eb5955b69a146de2f517bc9d0dff1c4683bc1e5e04d3c5a1e3118dba0"
+    },
+    "p1_file_features": {
+      "sha256": "61dc12c41078fab0a815f2f78ce6748806bb9c195fa5861b39420ccda41b6cc8"
+    }
+  },
+  "supports_static_dataflow_edges": true,
+  "tool": {
+    "name": "kltn-auditor-mg2b",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}

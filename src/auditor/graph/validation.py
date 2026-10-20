@@ -142,12 +142,28 @@ def validate_graph_rows(
             NodeType.AST_ENTITY.value,
             ProvenanceLevel.STATIC_STRUCTURE.value,
         ),
+        EdgeType.AST_REPRESENTS_OPERATION.value: (
+            NodeType.AST_ENTITY.value,
+            NodeType.OPERATION.value,
+            ProvenanceLevel.STATIC_OPERATION.value,
+        ),
+        EdgeType.STATIC_DATA_DEPENDENCY.value: (
+            NodeType.OPERATION.value,
+            NodeType.OPERATION.value,
+            ProvenanceLevel.STATIC_DATAFLOW.value,
+        ),
+        EdgeType.POLICY_ASSESSES_OPERATION.value: (
+            NodeType.POLICY_ASSESSMENT.value,
+            NodeType.OPERATION.value,
+            ProvenanceLevel.POLICY_ASSESSMENT.value,
+        ),
     }
     containment_by_target: Counter[str] = Counter()
     finding_owner_by_target: Counter[str] = Counter()
     capability_match_by_target: Counter[str] = Counter()
     ast_root_by_target: Counter[str] = Counter()
     ast_parent_by_target: Counter[str] = Counter()
+    operation_owner_by_target: Counter[str] = Counter()
     topology_error_count = 0
     for edge in edges:
         source = node_by_id.get(str(edge["source_node_id"]))
@@ -188,6 +204,13 @@ def validate_graph_rows(
             ast_parent_by_target[str(target["node_id"])] += 1
             if source.get("relative_path") != target.get("relative_path"):
                 topology_error_count += 1
+        elif edge["edge_type"] == EdgeType.AST_REPRESENTS_OPERATION.value:
+            operation_owner_by_target[str(target["node_id"])] += 1
+            if source.get("relative_path") != target.get("relative_path"):
+                topology_error_count += 1
+        elif edge["edge_type"] == EdgeType.STATIC_DATA_DEPENDENCY.value:
+            if source.get("relative_path") != target.get("relative_path"):
+                topology_error_count += 1
     file_ids = {
         str(row["node_id"]) for row in nodes if row["node_type"] == NodeType.FILE.value
     }
@@ -206,6 +229,11 @@ def validate_graph_rows(
         for row in nodes
         if row["node_type"] == NodeType.AST_ENTITY.value
     }
+    operation_ids = {
+        str(row["node_id"])
+        for row in nodes
+        if row["node_type"] == NodeType.OPERATION.value
+    }
     topology_error_count += sum(containment_by_target[node_id] != 1 for node_id in file_ids)
     topology_error_count += sum(finding_owner_by_target[node_id] != 1 for node_id in finding_ids)
     topology_error_count += sum(capability_match_by_target[node_id] < 1 for node_id in capability_ids)
@@ -217,6 +245,7 @@ def validate_graph_rows(
         else:
             topology_error_count += ast_root_by_target[node_id] != 0
             topology_error_count += ast_parent_by_target[node_id] != 1
+    topology_error_count += sum(operation_owner_by_target[node_id] != 1 for node_id in operation_ids)
     if topology_error_count:
         errors.append(f"edge topology/provenance errors: {topology_error_count}")
 
@@ -246,6 +275,17 @@ def validate_graph_rows(
             "FILE_HAS_AST_ROOT": edge_type_counts[EdgeType.FILE_HAS_AST_ROOT.value],
             "AST_CONTAINS_ENTITY": edge_type_counts[
                 EdgeType.AST_CONTAINS_ENTITY.value
+            ],
+            "Operation": node_type_counts[NodeType.OPERATION.value],
+            "AST_REPRESENTS_OPERATION": edge_type_counts[
+                EdgeType.AST_REPRESENTS_OPERATION.value
+            ],
+            "STATIC_DATA_DEPENDENCY": edge_type_counts[
+                EdgeType.STATIC_DATA_DEPENDENCY.value
+            ],
+            "PolicyAssessment": node_type_counts[NodeType.POLICY_ASSESSMENT.value],
+            "POLICY_ASSESSES_OPERATION": edge_type_counts[
+                EdgeType.POLICY_ASSESSES_OPERATION.value
             ],
         }
         for key, expected in expected_counts.items():

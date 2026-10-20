@@ -141,6 +141,50 @@
 - **Consequences:** MG1 gains reproducible Python structure without executing Skills or deriving risk edges. It remains Python-only, identifiers are unresolved evidence metadata, and no call/data-flow/runtime meaning may be inferred from containment.
 - **Evidence:** `docs/graph_mg1_methodology.md`; `src/auditor/graph/mg1_ast.py`; `tests/test_graph_mg1.py`.
 
+## DEC-2026-016 — Represent MG2A as a compact, uncertainty-preserving operation delta
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented for the MG2A pilot
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** MG1 is approximately one million nodes and edges. MG2A needs scope-aware operation evidence without duplicating MG1 or claiming runtime behavior.
+- **Options considered:** Copy complete MG1 into every stage; emit operations without graph provenance; emit compact operation-node and AST-to-operation edge deltas referencing immutable MG1 IDs.
+- **Decision and rationale:** Emit `operations.parquet` plus compact `Operation` node and `AST_REPRESENTS_OPERATION` edge deltas. Use a reviewed, versioned catalog and preserve shadowed, unbound, dynamic, and approximate-network states.
+- **Consequences:** Storage is proportional to detected operations, MG1 IDs remain stable, and later MG2B/MG2C stages can join by operation and AST IDs. Consumers must retain MG1 and must not interpret a candidate as execution, dataflow, policy conflict, or maliciousness.
+- **Evidence:** `docs/graph_mg2a_methodology.md`; `src/auditor/graph/mg2_*.py`; `tests/test_graph_mg2a.py`.
+
+## DEC-2026-017 — Limit MG2B v1 to conservative intraprocedural def-use evidence
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented for the MG2B pilot
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Source/sink API co-occurrence does not establish dataflow, while unrestricted whole-program analysis would add unsupported relationships and unbounded cost.
+- **Options considered:** Link all co-occurring source/sink operations; implement whole-program alias/call-graph analysis immediately; begin with per-file lexical-scope def-use and explicit uncertainty.
+- **Decision and rationale:** Emit `STATIC_DATA_DEPENDENCY` only when a supported expression/variable path connects MG2A operations within one file and scope. Reassignment kills prior definitions; branch, loop, unknown-return, and projection uncertainty is retained; unsupported constructs are counted.
+- **Consequences:** MG2B provides traceable conservative candidates and stable evidence paths, but cannot establish runtime execution, cross-function/cross-file flows, successful transfer, policy conflict, or malicious intent. `NOT_OBSERVED` is not safety evidence.
+- **Evidence:** `docs/graph_mg2b_methodology.md`; `src/auditor/graph/mg2_dataflow.py`; `src/auditor/graph/mg2b_builder.py`; `tests/test_graph_mg2b.py`.
+
+## DEC-2026-018 — Require independently supplied policy for MG2C conflicts
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented for the MG2C pilot
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Skill documentation and benchmark annotations are untrusted or post-hoc data and cannot establish the authorized task/permission boundary.
+- **Options considered:** Infer policy from Skill documentation or labels; apply one illustrative policy to every benchmark case; require an explicit trusted policy and preserve a no-policy unresolved state.
+- **Decision and rationale:** MG2C evaluates policy conflicts only when a versioned policy is explicitly supplied. Without one, emit `UNRESOLVED`/`NOT_EVALUATED` assessments rather than violations. Use lexical path and local URL normalization without host filesystem or network access.
+- **Consequences:** Policy experiments are reproducible and avoid circular label leakage, but benchmark-wide policy-conflict rates remain TBD until researchers approve task-policy bindings. A conflict remains a static authorization mismatch, not malicious intent or runtime proof.
+- **Evidence:** `docs/graph_mg2c_methodology.md`; `src/auditor/graph/mg2_policy.py`; `src/auditor/graph/mg2c_builder.py`; `tests/test_graph_mg2c.py`.
+
+## DEC-2026-019 — Publish MG2 as immutable deltas through a hashed MG3 interface
+- **Date:** 2026-10-20
+- **Status:** Proposed; implemented for the MG2 integration pilot
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** MG3 needs a stable input boundary across MG1 and MG2A/B/C without duplicating the approximately 144 MB MG1 pilot dependency or accepting mismatched stage outputs.
+- **Options considered:** Materialize a new combined graph; pass unverified stage directories informally; publish a versioned contract containing exact schemas, joins, hashes, interpretation constraints, and compact joined coverage.
+- **Decision and rationale:** Use `mg3_input_interface_v1` to reference immutable upstream tables by path, SHA-256, size, row count, schema, primary key, and declared joins. Require independent stage validation plus cross-stage provenance, global delta uniqueness, evidence-reference, and case-locality checks.
+- **Consequences:** MG3 receives an auditable, storage-efficient interface and cannot silently combine incompatible runs. The contract remains location-specific and consumers must retain upstream artifacts. Moving artifacts requires a separately regenerated integration bundle; risk inference remains outside MG2.
+- **Evidence:** `docs/graph_mg2_integration.md`; `docs/graph_mg2_evaluation_plan.md`; `src/auditor/graph/mg2_integration.py`; `tests/test_graph_mg2_integration.py`; `results/graph/mg2_integration_pilot_001/`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

@@ -1,0 +1,94 @@
+{
+  "assessment_count": 27,
+  "assessment_state_counts": {
+    "UNRESOLVED": 27
+  },
+  "cross_case_edge_count": 0,
+  "delta_edge_count": 54,
+  "delta_node_count": 54,
+  "duplicate_delta_edge_id_count": 0,
+  "duplicate_delta_node_id_count": 0,
+  "errors": [],
+  "flow_count": 0,
+  "flow_status_counts": {},
+  "operation_count": 27,
+  "operation_counts_by_type": {
+    "DYNAMIC_EXEC": 8,
+    "FILE_READ": 6,
+    "FILE_WRITE": 9,
+    "NETWORK_RECEIVE": 2,
+    "PROCESS_EXEC": 2
+  },
+  "schema_version": "mg2_integration_v1",
+  "selected_case_count": 10,
+  "stage_validation": {
+    "mg2a": {
+      "analysis_status_counts": {
+        "APPROXIMATE_CATEGORY": 2,
+        "STATICALLY_RESOLVED": 25
+      },
+      "cross_case_edge_count": 0,
+      "delta_edge_count": 27,
+      "delta_node_count": 27,
+      "duplicate_edge_id_count": 0,
+      "duplicate_node_id_count": 0,
+      "duplicate_operation_id_count": 0,
+      "errors": [],
+      "forbidden_field_occurrence_count": 0,
+      "invalid_edge_count": 0,
+      "invalid_operation_count": 0,
+      "operation_count": 27,
+      "operation_counts_by_type": {
+        "DYNAMIC_EXEC": 8,
+        "FILE_READ": 6,
+        "FILE_WRITE": 9,
+        "NETWORK_RECEIVE": 2,
+        "PROCESS_EXEC": 2
+      },
+      "resolution_status_counts": {
+        "RESOLVED": 27
+      },
+      "schema_version": "mg2a_operations_v1",
+      "status": "valid"
+    },
+    "mg2b": {
+      "cross_case_flow_count": 0,
+      "delta_edge_count": 0,
+      "duplicate_edge_id_count": 0,
+      "duplicate_flow_id_count": 0,
+      "errors": [],
+      "flow_count": 0,
+      "flow_kind_counts": {},
+      "flow_status_counts": {},
+      "forbidden_field_occurrence_count": 0,
+      "invalid_edge_count": 0,
+      "invalid_flow_count": 0,
+      "schema_version": "mg2b_dataflow_v1",
+      "status": "valid"
+    },
+    "mg2c": {
+      "assessment_count": 27,
+      "assessment_state_counts": {
+        "UNRESOLVED": 27
+      },
+      "cross_case_edge_count": 0,
+      "delta_edge_count": 27,
+      "delta_node_count": 27,
+      "duplicate_assessment_id_count": 0,
+      "duplicate_edge_id_count": 0,
+      "duplicate_node_id_count": 0,
+      "errors": [],
+      "forbidden_field_occurrence_count": 0,
+      "invalid_assessment_count": 0,
+      "invalid_edge_count": 0,
+      "invalid_node_count": 0,
+      "schema_version": "mg2c_assessment_v1",
+      "status": "valid",
+      "target_status_counts": {
+        "NOT_EVALUATED": 27
+      }
+    }
+  },
+  "status": "valid",
+  "unsupported_construct_count": 203
+}

@@ -47,6 +47,8 @@ class NodeType(str, Enum):
     STATIC_FINDING = "StaticFinding"
     API_CAPABILITY = "APICapability"
     AST_ENTITY = "ASTEntity"
+    OPERATION = "Operation"
+    POLICY_ASSESSMENT = "PolicyAssessment"
 
 
 class EdgeType(str, Enum):
@@ -55,12 +57,18 @@ class EdgeType(str, Enum):
     FINDING_MATCHES_CAPABILITY = "FINDING_MATCHES_CAPABILITY"
     FILE_HAS_AST_ROOT = "FILE_HAS_AST_ROOT"
     AST_CONTAINS_ENTITY = "AST_CONTAINS_ENTITY"
+    AST_REPRESENTS_OPERATION = "AST_REPRESENTS_OPERATION"
+    STATIC_DATA_DEPENDENCY = "STATIC_DATA_DEPENDENCY"
+    POLICY_ASSESSES_OPERATION = "POLICY_ASSESSES_OPERATION"
 
 
 class ProvenanceLevel(str, Enum):
     DIRECT_JOIN = "direct_join"
     STATIC_INDICATOR = "static_indicator"
     STATIC_STRUCTURE = "static_structure"
+    STATIC_OPERATION = "static_operation"
+    STATIC_DATAFLOW = "static_dataflow"
+    POLICY_ASSESSMENT = "policy_assessment"
 
 
 FORBIDDEN_FIELDS = frozenset(

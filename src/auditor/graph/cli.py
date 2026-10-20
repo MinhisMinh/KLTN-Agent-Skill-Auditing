@@ -1,4 +1,4 @@
-"""Command-line interface for MG0 graph construction and validation."""
+"""Command-line interface for versioned evidence-graph stages."""
 from __future__ import annotations
 
 import argparse
@@ -8,11 +8,19 @@ from typing import Sequence
 
 from .builder import build_graph
 from .mg1_ast import build_mg1_graph
+from .mg2_builder import build_mg2a_operations
+from .mg2_validation import validate_mg2a_directory
+from .mg2b_builder import build_mg2b_dataflow
+from .mg2b_validation import validate_mg2b_directory
+from .mg2_policy import load_policy
+from .mg2c_builder import build_mg2c_assessments
+from .mg2c_validation import validate_mg2c_directory
+from .mg2_integration import build_mg2_integration, validate_mg2_integration
 from .validation import validate_graph_directory
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Build and validate MG0 evidence graphs")
+    parser = argparse.ArgumentParser(description="Build and validate evidence-graph stages")
     subparsers = parser.add_subparsers(dest="command", required=True)
     build = subparsers.add_parser("build", help="build an MG0 graph from immutable P1 artifacts")
     build.add_argument("--p1-dir", type=Path, required=True)
@@ -27,8 +35,62 @@ def build_parser() -> argparse.ArgumentParser:
     mg1.add_argument("--output-dir", type=Path, required=True)
     mg1.add_argument("--max-entities-per-file", type=int, default=10_000)
     mg1.add_argument("--max-source-bytes", type=int, default=16_777_216)
+    mg2a = subparsers.add_parser(
+        "build-mg2a", help="extract compact MG2A security-operation evidence from MG1"
+    )
+    mg2a.add_argument("--mg1-dir", type=Path, required=True)
+    mg2a.add_argument("--p1-dir", type=Path, required=True)
+    mg2a.add_argument("--archive-path", type=Path, required=True)
+    mg2a.add_argument("--output-dir", type=Path, required=True)
+    mg2a.add_argument("--limit-cases", type=int)
+    mg2a.add_argument("--max-source-bytes", type=int, default=16_777_216)
     validate = subparsers.add_parser("validate", help="validate an existing MG0 graph directory")
     validate.add_argument("--graph-dir", type=Path, required=True)
+    validate_mg2a = subparsers.add_parser("validate-mg2a", help="validate an MG2A artifact directory")
+    validate_mg2a.add_argument("--mg2a-dir", type=Path, required=True)
+    validate_mg2a.add_argument("--mg1-dir", type=Path)
+    mg2b = subparsers.add_parser(
+        "build-mg2b", help="build conservative intraprocedural MG2B def-use evidence"
+    )
+    mg2b.add_argument("--mg2a-dir", type=Path, required=True)
+    mg2b.add_argument("--p1-dir", type=Path, required=True)
+    mg2b.add_argument("--archive-path", type=Path, required=True)
+    mg2b.add_argument("--output-dir", type=Path, required=True)
+    mg2b.add_argument("--max-source-bytes", type=int, default=16_777_216)
+    mg2b.add_argument("--max-statements-per-scope", type=int, default=10_000)
+    mg2b.add_argument("--max-flows-per-file", type=int, default=10_000)
+    validate_mg2b = subparsers.add_parser("validate-mg2b", help="validate an MG2B artifact directory")
+    validate_mg2b.add_argument("--mg2b-dir", type=Path, required=True)
+    validate_mg2b.add_argument("--mg2a-dir", type=Path)
+    mg2c = subparsers.add_parser(
+        "assess-mg2c", help="assess MG2A operations against an optional trusted policy"
+    )
+    mg2c.add_argument("--mg2a-dir", type=Path, required=True)
+    mg2c.add_argument("--mg2b-dir", type=Path, required=True)
+    mg2c.add_argument("--policy-file", type=Path)
+    mg2c.add_argument("--output-dir", type=Path, required=True)
+    validate_mg2c = subparsers.add_parser("validate-mg2c", help="validate an MG2C artifact directory")
+    validate_mg2c.add_argument("--mg2c-dir", type=Path, required=True)
+    validate_mg2c.add_argument("--mg2a-dir", type=Path)
+    validate_mg2c.add_argument("--policy-file", type=Path)
+    integrate_mg2 = subparsers.add_parser(
+        "integrate-mg2", help="validate MG2 end to end and publish the stable MG3 input contract"
+    )
+    integrate_mg2.add_argument("--mg1-dir", type=Path, required=True)
+    integrate_mg2.add_argument("--mg2a-dir", type=Path, required=True)
+    integrate_mg2.add_argument("--mg2b-dir", type=Path, required=True)
+    integrate_mg2.add_argument("--mg2c-dir", type=Path, required=True)
+    integrate_mg2.add_argument("--policy-file", type=Path)
+    integrate_mg2.add_argument("--output-dir", type=Path, required=True)
+    validate_mg2 = subparsers.add_parser(
+        "validate-mg2", help="validate an MG2 integration bundle and all referenced stages"
+    )
+    validate_mg2.add_argument("--integration-dir", type=Path, required=True)
+    validate_mg2.add_argument("--mg1-dir", type=Path)
+    validate_mg2.add_argument("--mg2a-dir", type=Path)
+    validate_mg2.add_argument("--mg2b-dir", type=Path)
+    validate_mg2.add_argument("--mg2c-dir", type=Path)
+    validate_mg2.add_argument("--policy-file", type=Path)
     return parser
 
 
@@ -44,6 +106,57 @@ def main(argv: Sequence[str] | None = None) -> int:
             output_dir=args.output_dir,
             max_entities_per_file=args.max_entities_per_file,
             max_source_bytes=args.max_source_bytes,
+        )
+    elif args.command == "build-mg2a":
+        result = build_mg2a_operations(
+            mg1_dir=args.mg1_dir,
+            p1_dir=args.p1_dir,
+            archive_path=args.archive_path,
+            output_dir=args.output_dir,
+            limit_cases=args.limit_cases,
+            max_source_bytes=args.max_source_bytes,
+        )
+    elif args.command == "validate-mg2a":
+        result = validate_mg2a_directory(args.mg2a_dir, args.mg1_dir)
+    elif args.command == "build-mg2b":
+        result = build_mg2b_dataflow(
+            mg2a_dir=args.mg2a_dir,
+            p1_dir=args.p1_dir,
+            archive_path=args.archive_path,
+            output_dir=args.output_dir,
+            max_source_bytes=args.max_source_bytes,
+            max_statements_per_scope=args.max_statements_per_scope,
+            max_flows_per_file=args.max_flows_per_file,
+        )
+    elif args.command == "validate-mg2b":
+        result = validate_mg2b_directory(args.mg2b_dir, args.mg2a_dir)
+    elif args.command == "assess-mg2c":
+        result = build_mg2c_assessments(
+            mg2a_dir=args.mg2a_dir,
+            mg2b_dir=args.mg2b_dir,
+            policy_file=args.policy_file,
+            output_dir=args.output_dir,
+        )
+    elif args.command == "validate-mg2c":
+        policy = load_policy(args.policy_file) if args.policy_file is not None else None
+        result = validate_mg2c_directory(args.mg2c_dir, args.mg2a_dir, policy)
+    elif args.command == "integrate-mg2":
+        result = build_mg2_integration(
+            mg1_dir=args.mg1_dir,
+            mg2a_dir=args.mg2a_dir,
+            mg2b_dir=args.mg2b_dir,
+            mg2c_dir=args.mg2c_dir,
+            policy_file=args.policy_file,
+            output_dir=args.output_dir,
+        )
+    elif args.command == "validate-mg2":
+        result = validate_mg2_integration(
+            args.integration_dir,
+            mg1_dir=args.mg1_dir,
+            mg2a_dir=args.mg2a_dir,
+            mg2b_dir=args.mg2b_dir,
+            mg2c_dir=args.mg2c_dir,
+            policy_file=args.policy_file,
         )
     else:
         result = validate_graph_directory(args.graph_dir)

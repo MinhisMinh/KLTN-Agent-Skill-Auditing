@@ -1,0 +1,15 @@
+{
+  "cross_case_flow_count": 0,
+  "delta_edge_count": 0,
+  "duplicate_edge_id_count": 0,
+  "duplicate_flow_id_count": 0,
+  "errors": [],
+  "flow_count": 0,
+  "flow_kind_counts": {},
+  "flow_status_counts": {},
+  "forbidden_field_occurrence_count": 0,
+  "invalid_edge_count": 0,
+  "invalid_flow_count": 0,
+  "schema_version": "mg2b_dataflow_v1",
+  "status": "valid"
+}

@@ -1,0 +1,75 @@
+{
+  "artifact_counts": {
+    "assessment_edges": 27,
+    "assessment_nodes": 27,
+    "policy_assessments": 27
+  },
+  "contains_malicious_labels": false,
+  "contains_policy_conflict_candidates": false,
+  "contains_predicted_risk_edges": false,
+  "contains_runtime_behavior": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "errors": [],
+  "generated_at_utc": "2026-10-20T02:55:42.671012+00:00",
+  "input_directories": {
+    "mg2a_operations": "D:\\UIT\\KLTN\\results\\graph\\mg2a_pilot_003",
+    "mg2b_dataflow": "D:\\UIT\\KLTN\\results\\graph\\mg2b_pilot_001"
+  },
+  "output_artifacts": {
+    "policy_assessment_edges.parquet": {
+      "sha256": "b552a5bbec22f28e631aa9d1d13e419455b94cb2f5af36f5be476f6fb96d9245",
+      "size_bytes": 9564
+    },
+    "policy_assessment_nodes.parquet": {
+      "sha256": "54317fb03691a02b935cbccf775e5398c8dcb08b5a76e7555d6eb5f7031b059f",
+      "size_bytes": 7753
+    },
+    "policy_assessments.parquet": {
+      "sha256": "493ca1297461883de79d3f0cb145f632eac1c563f4df583c976ca9bea47747ef",
+      "size_bytes": 8371
+    },
+    "policy_coverage.csv": {
+      "sha256": "e435c3f296d4f65bd7da86587a0076c7881d1759244d0332d43a21b6094d8aa5",
+      "size_bytes": 600
+    }
+  },
+  "policy_binding": {
+    "policy_id": null,
+    "policy_version": null,
+    "sha256": null,
+    "source_path": null,
+    "status": "not_provided",
+    "task_id": null
+  },
+  "policy_conflict_implies_malicious_intent": false,
+  "run_options": {
+    "case_selection": "inherited_from_mg2a",
+    "policy_mode": "no_trusted_policy",
+    "selected_case_count": 10
+  },
+  "schema_version": "mg2c_assessment_v1",
+  "source_artifacts": {
+    "mg2a_manifest": {
+      "sha256": "6e7ed67baf9c54aea9221c68c3b2f2b8d5e4fd82df78fcfd833ea02f2105c55f"
+    },
+    "mg2a_operations": {
+      "row_count": 27,
+      "sha256": "52aedd6eb5955b69a146de2f517bc9d0dff1c4683bc1e5e04d3c5a1e3118dba0"
+    },
+    "mg2b_dataflow_candidates": {
+      "sha256": "5f6b25bede77ea69920e2e972d4525838933dbb4af111aa7395c94ab766ed932"
+    },
+    "mg2b_manifest": {
+      "sha256": "0bbdc7ce73d378fb383b27ea43ef5467f8b712f01fd2a2bfaf9e5418f7ddc000"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg2c",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}

@@ -1,0 +1,22 @@
+{
+  "assessment_count": 27,
+  "assessment_state_counts": {
+    "UNRESOLVED": 27
+  },
+  "cross_case_edge_count": 0,
+  "delta_edge_count": 27,
+  "delta_node_count": 27,
+  "duplicate_assessment_id_count": 0,
+  "duplicate_edge_id_count": 0,
+  "duplicate_node_id_count": 0,
+  "errors": [],
+  "forbidden_field_occurrence_count": 0,
+  "invalid_assessment_count": 0,
+  "invalid_edge_count": 0,
+  "invalid_node_count": 0,
+  "schema_version": "mg2c_assessment_v1",
+  "status": "valid",
+  "target_status_counts": {
+    "NOT_EVALUATED": 27
+  }
+}

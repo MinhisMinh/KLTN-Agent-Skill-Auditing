@@ -1,0 +1,83 @@
+{
+  "artifact_counts": {
+    "delta_edges": 54,
+    "delta_nodes": 54,
+    "flows": 0,
+    "operations": 27,
+    "policy_assessments": 27,
+    "selected_cases": 10
+  },
+  "base_graph_was_duplicated": false,
+  "contains_malicious_labels": false,
+  "contains_predicted_risk_edges": false,
+  "contains_runtime_behavior": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "generated_at_utc": "2026-10-20T03:54:00.804225+00:00",
+  "input_directories": {
+    "mg1": "D:\\UIT\\KLTN\\results\\graph\\mg1_full_v1",
+    "mg2a": "D:\\UIT\\KLTN\\results\\graph\\mg2a_pilot_003",
+    "mg2b": "D:\\UIT\\KLTN\\results\\graph\\mg2b_pilot_001",
+    "mg2c": "D:\\UIT\\KLTN\\results\\graph\\mg2c_pilot_no_policy_001"
+  },
+  "output_artifacts": {
+    "mg2_coverage_summary.csv": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_integration_pilot_001\\mg2_coverage_summary.csv",
+      "sha256": "db65ce7a970b1dd317c9281583201f4568379f113fe4cecb5e086b0bff3e45cc",
+      "size_bytes": 1161
+    },
+    "mg2_integration_validation.json": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_integration_pilot_001\\mg2_integration_validation.json",
+      "sha256": "aff45ef337cb911e18a663d2bc5f952ae5b1228867d9665f40f965557e001de7",
+      "size_bytes": 2616
+    },
+    "mg3_input_contract.json": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_integration_pilot_001\\mg3_input_contract.json",
+      "sha256": "b758baa92fa480bf560d479038134d4094029e6f11c631925e991cf10d30331d",
+      "size_bytes": 15664
+    }
+  },
+  "policy_binding": {
+    "sha256": null,
+    "status": "not_provided"
+  },
+  "runtime_seconds": 21.554747,
+  "schema_version": "mg2_integration_v1",
+  "source_manifests": {
+    "mg1": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_full_v1\\graph_manifest.json",
+      "sha256": "ab3ed28f6c58814ab324be80cd61ebf1ab275b92f687fa456ea64c9610643a76",
+      "size_bytes": 2423
+    },
+    "mg2a": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_pilot_003\\operation_manifest.json",
+      "sha256": "6e7ed67baf9c54aea9221c68c3b2f2b8d5e4fd82df78fcfd833ea02f2105c55f",
+      "size_bytes": 2219
+    },
+    "mg2b": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_pilot_001\\dataflow_manifest.json",
+      "sha256": "0bbdc7ce73d378fb383b27ea43ef5467f8b712f01fd2a2bfaf9e5418f7ddc000",
+      "size_bytes": 2201
+    },
+    "mg2c": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2c_pilot_no_policy_001\\policy_manifest.json",
+      "sha256": "37041d50799157b1b8d1fd0455e60ac13e134639811094410844f3c7f07dd3c4",
+      "size_bytes": 2385
+    }
+  },
+  "storage_bytes": {
+    "integration_outputs_excluding_manifest": 19441,
+    "mg1_base_directory": 144273253,
+    "mg2a_directory": 28746,
+    "mg2b_directory": 7238,
+    "mg2c_directory": 29229
+  },
+  "tool": {
+    "name": "kltn-auditor-mg2-integration",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}
