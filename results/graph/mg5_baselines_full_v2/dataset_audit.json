@@ -1,0 +1,125 @@
+{
+  "annotation_sampling_manifest": {
+    "content": {
+      "family_aware": true,
+      "population_distribution": {
+        "INPUT_TO_PROCESS_EXEC_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 2,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|LARGE_GE_50": 24,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 74,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 7,
+        "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 2,
+        "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 1,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|LARGE_GE_50": 391,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 2343,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 4014
+      },
+      "population_size": 6858,
+      "requested_sample_size": 6858,
+      "sample_distribution": {
+        "INPUT_TO_PROCESS_EXEC_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 2,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|LARGE_GE_50": 24,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 74,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 7,
+        "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 2,
+        "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 1,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|LARGE_GE_50": 391,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 2343,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 4014
+      },
+      "sample_minus_population_fraction": {
+        "INPUT_TO_PROCESS_EXEC_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 0.0,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|LARGE_GE_50": 0.0,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 0.0,
+        "SOURCE_TO_SINK_CANDIDATE|PARTIAL|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 0.0,
+        "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|MEDIUM_10_49": 0.0,
+        "SOURCE_TO_SINK_CANDIDATE|SUPPORTED|COMPLETE_SOURCE_SINK|NO_POLICY_STATE|SMALL_LT_10": 0.0,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|LARGE_GE_50": 0.0,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|MEDIUM_10_49": 0.0,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION|UNRESOLVED|PARTIAL_SPAN|UNRESOLVED|SMALL_LT_10": 0.0
+      },
+      "sample_size": 6858,
+      "sampling_mode": "stratified",
+      "seed": 42,
+      "split_manifest": {
+        "columns_used": [
+          "case_id",
+          "cluster_grouped_split",
+          "leakage_cluster_id"
+        ],
+        "crossing_group_count": 0,
+        "path": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\split_manifest.csv",
+        "row_count": 5520,
+        "sha256": "de2b5c105e5897f3d66f958aa7454029bcdee7c29459638205bca5847325edc5"
+      }
+    },
+    "path": "D:\\UIT\\KLTN\\results\\graph\\mg4_full_v1\\sampling_manifest.json",
+    "sha256": "4c206eeca13d98363f8b8677e969df40eb01ac0de5e1c3a67d66c24c174b450a"
+  },
+  "binary_eligible_reviewed_count": 0,
+  "design_weights_used": false,
+  "distributions": {
+    "candidate_type": {
+      "eligible_reviewed": {},
+      "population": {
+        "INPUT_TO_PROCESS_EXEC_CANDIDATE": 2,
+        "SOURCE_TO_SINK_CANDIDATE": 108,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION": 6748
+      },
+      "unreviewed_or_ineligible": {
+        "INPUT_TO_PROCESS_EXEC_CANDIDATE": 2,
+        "SOURCE_TO_SINK_CANDIDATE": 108,
+        "UNRESOLVED_HIGH_IMPACT_OPERATION": 6748
+      }
+    },
+    "evidence_completeness": {
+      "eligible_reviewed": {},
+      "population": {
+        "COMPLETE_SOURCE_SINK": 110,
+        "PARTIAL_SPAN": 6748
+      },
+      "unreviewed_or_ineligible": {
+        "COMPLETE_SOURCE_SINK": 110,
+        "PARTIAL_SPAN": 6748
+      }
+    },
+    "uncertainty_flags": {
+      "eligible_reviewed": {},
+      "population": {
+        "[\"attribute_projection\",\"branch_merge\",\"call_return_semantics_unresolved\",\"conditional_expression\",\"short_circuit_expression\",\"subscript_projection\"]": 12,
+        "[\"attribute_projection\",\"branch_merge\",\"call_return_semantics_unresolved\",\"destructuring_assignment\",\"function_argument_origin_unresolved\",\"loop_may_not_execute\"]": 3,
+        "[\"attribute_projection\",\"branch_merge\",\"call_return_semantics_unresolved\",\"short_circuit_expression\",\"subscript_projection\"]": 12,
+        "[\"attribute_projection\",\"call_return_semantics_unresolved\",\"destructuring_assignment\",\"function_argument_origin_unresolved\",\"loop_may_not_execute\"]": 6,
+        "[\"attribute_projection\",\"call_return_semantics_unresolved\",\"operation_category_approximate\",\"subscript_projection\"]": 2,
+        "[\"attribute_projection\",\"call_return_semantics_unresolved\"]": 37,
+        "[\"authorization_not_established\",\"operation_category_approximate\",\"trusted_policy_not_provided\"]": 30,
+        "[\"authorization_not_established\",\"trusted_policy_not_provided\"]": 6718,
+        "[\"branch_merge\",\"call_return_semantics_unresolved\",\"function_argument_origin_unresolved\",\"operation_resolution_uncertain\"]": 5,
+        "[\"branch_merge\",\"call_return_semantics_unresolved\"]": 3,
+        "[\"call_return_semantics_unresolved\",\"function_argument_origin_unresolved\"]": 3,
+        "[\"call_return_semantics_unresolved\"]": 24,
+        "[]": 3
+      },
+      "unreviewed_or_ineligible": {
+        "[\"attribute_projection\",\"branch_merge\",\"call_return_semantics_unresolved\",\"conditional_expression\",\"short_circuit_expression\",\"subscript_projection\"]": 12,
+        "[\"attribute_projection\",\"branch_merge\",\"call_return_semantics_unresolved\",\"destructuring_assignment\",\"function_argument_origin_unresolved\",\"loop_may_not_execute\"]": 3,
+        "[\"attribute_projection\",\"branch_merge\",\"call_return_semantics_unresolved\",\"short_circuit_expression\",\"subscript_projection\"]": 12,
+        "[\"attribute_projection\",\"call_return_semantics_unresolved\",\"destructuring_assignment\",\"function_argument_origin_unresolved\",\"loop_may_not_execute\"]": 6,
+        "[\"attribute_projection\",\"call_return_semantics_unresolved\",\"operation_category_approximate\",\"subscript_projection\"]": 2,
+        "[\"attribute_projection\",\"call_return_semantics_unresolved\"]": 37,
+        "[\"authorization_not_established\",\"operation_category_approximate\",\"trusted_policy_not_provided\"]": 30,
+        "[\"authorization_not_established\",\"trusted_policy_not_provided\"]": 6718,
+        "[\"branch_merge\",\"call_return_semantics_unresolved\",\"function_argument_origin_unresolved\",\"operation_resolution_uncertain\"]": 5,
+        "[\"branch_merge\",\"call_return_semantics_unresolved\"]": 3,
+        "[\"call_return_semantics_unresolved\",\"function_argument_origin_unresolved\"]": 3,
+        "[\"call_return_semantics_unresolved\"]": 24,
+        "[]": 3
+      }
+    }
+  },
+  "population_candidate_count": 6858,
+  "population_metrics_claimed": false,
+  "reviewed_fraction": 0.0,
+  "selection_probabilities_available": false,
+  "unreviewed_candidate_count": 6858,
+  "unweighted_metrics_scope": "conditional_on_binary_eligible_reviewed_candidates"
+}

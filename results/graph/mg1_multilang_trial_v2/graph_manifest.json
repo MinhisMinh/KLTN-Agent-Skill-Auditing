@@ -1,0 +1,135 @@
+{
+  "ast_schema_version": "mg1_multilang_ast_v2",
+  "callsite_schema_version": "mg1_multilang_callsites_v1",
+  "contains_behavioral_edges": false,
+  "contains_benchmark_labels": false,
+  "contains_predicted_risk_edges": false,
+  "coverage_summary": {
+    "callsite_count": 2747,
+    "case_count": 10,
+    "cases_with_structural_coverage": 10,
+    "cases_without_structural_coverage": 0,
+    "eligible_file_count": 33,
+    "parse_status_counts": {
+      "parsed": 33,
+      "unsupported": 26
+    },
+    "parsed_file_count": 33,
+    "structural_edge_count": 3946,
+    "structural_entity_count": 3946,
+    "total_file_count": 59
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "expected_graph_counts": {
+    "APICapability": 23,
+    "ASTEntity": 3946,
+    "AST_CONTAINS_ENTITY": 3913,
+    "FILE_HAS_AST_ROOT": 33,
+    "FILE_HAS_FINDING": 56,
+    "FINDING_MATCHES_CAPABILITY": 43,
+    "File": 59,
+    "SKILL_CONTAINS_FILE": 59,
+    "Skill": 10,
+    "StaticFinding": 56
+  },
+  "generated_at_utc": "2026-10-20T10:58:09.319554+00:00",
+  "input_directories": {
+    "mg0_graph": "D:\\UIT\\KLTN\\results\\graph\\mg0_trial_001",
+    "p1_artifacts": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1"
+  },
+  "mg2b_v1_modified": false,
+  "mg3_regenerated": false,
+  "output_artifacts": {
+    "callsites.parquet": {
+      "sha256": "5eac85e08653cd95b3e3b3e0862bbdc263c5d80655ac1671c2b39ae9d1909fae",
+      "size_bytes": 240958
+    },
+    "case_coverage.csv": {
+      "sha256": "c4a34b46facd9affa3e2418557073a6633063cf7f6ef098233c75ee0ce3d8162",
+      "size_bytes": 673
+    },
+    "file_coverage.parquet": {
+      "sha256": "c9254cfafbefdb818e456bc2eebb6a9461bc15aa70ed1c1ecb61379d26983266",
+      "size_bytes": 6460
+    },
+    "graph_edges.parquet": {
+      "sha256": "3f0ab5d621467983d4283dff95b37f9bc9532649ade8e811926efe30131a9766",
+      "size_bytes": 383744
+    },
+    "graph_nodes.parquet": {
+      "sha256": "ab0713731135c7ee11b147f0d3660dde9b6e24641b3db8e1fade106e249e8c28",
+      "size_bytes": 267146
+    },
+    "language_coverage.csv": {
+      "sha256": "91dbee8e93f9e10e9b239585a554c614af2c888079ea05518a16603297a6e2fd",
+      "size_bytes": 453
+    },
+    "mg2a_callsite_contract.json": {
+      "sha256": "ce2a50b3491ef787235180e4e8ccd55865b5e79ac44bb58da513e8b7c8db0751",
+      "size_bytes": 1052
+    },
+    "parser_registry.json": {
+      "sha256": "b2f88ea13a9aa8d57e7b6ddedd7d75a9795416593fe088e2aedb21f105c8f6bc",
+      "size_bytes": 2014
+    },
+    "python_v1_comparison.json": {
+      "sha256": "a9ff80ae9e033deb6e941a23d71f6b15d00752777c4e0d87bf4fb70134251b54",
+      "size_bytes": 931
+    }
+  },
+  "run_options": {
+    "case_selection": "inherited_from_mg0",
+    "max_ast_depth": 512,
+    "max_entities_per_file": 10000,
+    "max_parse_millis": 5000,
+    "max_source_bytes": 16777216,
+    "selected_case_count": 10,
+    "shebang_candidate_extensions": [
+      "",
+      ".bash",
+      ".command"
+    ]
+  },
+  "runtime": {
+    "memory_observation": "not instrumented; artifact sizes and row counts are recorded",
+    "peak_python_memory_bytes": null,
+    "wall_seconds": 1.711727100002463
+  },
+  "schema_version": "mg1_multilang_graph_v2",
+  "source_artifacts": {
+    "canonical_archive": {
+      "path": "D:\\UIT\\KLTN\\Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\benchmark_full_v1.0.zip",
+      "sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+      "size_bytes": 80230995
+    },
+    "mg0_graph_edges": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg0_trial_001\\graph_edges.parquet",
+      "sha256": "fb3317aaa49b748cd4a1481f3f63a9584d56169730057d734d29a8f176cf8d23"
+    },
+    "mg0_graph_nodes": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg0_trial_001\\graph_nodes.parquet",
+      "sha256": "8de096040ee2fb51fee9473ead54d72ad5fcca40ea661d6c13cb1e3d4e5b5521"
+    },
+    "mg0_manifest": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg0_trial_001\\graph_manifest.json",
+      "sha256": "197f5de8e8dda708562f26efc3d240e143f49c96f053d2299f93ee6975b990da"
+    },
+    "p1_dataset_manifest": {
+      "path": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1\\dataset_manifest.json",
+      "sha256": "9dcd71118e14b5d4b3afb09bd437183df3a718104a4e462e4dee14cf33506f37"
+    },
+    "p1_file_features": {
+      "path": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p1_static_v1\\file_features.parquet",
+      "sha256": "61dc12c41078fab0a815f2f78ce6748806bb9c195fa5861b39420ccda41b6cc8"
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg1-multilang",
+    "version": "0.2.0"
+  },
+  "validation_status": "valid"
+}

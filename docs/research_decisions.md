@@ -1,6 +1,6 @@
 # Research Decision Log
 
-**Updated:** 2026-10-17. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
+**Updated:** 2026-10-20. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
 
 ## DEC-2026-001 — Use SkillTrustBench as the initial evaluation dataset
 - **Status:** Proposed (dataset selected in discussion; formal revision/approval TBD)
@@ -206,6 +206,17 @@
 - **Decision and rationale:** Use `mg4_annotation_v1` with two independent reviews and explicit adjudication. Export positives only from valid, supported `CONFIRMED_RISK` reviews and verified negatives only from valid, supported `BENIGN_OR_AUTHORIZED` reviews. Exclude uncertain, unresolved, insufficient, invalid, unsupported, and single-review outcomes. Reuse the frozen P1.5 grouped split strictly for partitioning.
 - **Consequences:** Candidate precision can be estimated after review, but recall/F1 remain suppressed without a separately reviewed complete reference set. Family/group IDs, case labels, review notes, and identifiers cannot become predictive features. A real gold-standard dataset remains TBD.
 - **Evidence:** `docs/graph_mg4_methodology.md`; `src/auditor/graph/mg4_*.py`; `tests/test_graph_mg4.py`; `results/graph/mg4_pilot_002/`.
+
+## DEC-2026-022 — Evaluate MG5 only on independently adjudicated candidate-edge labels
+- **Date:** 2026-10-20
+- **Status:** Proposed; infrastructure implemented, real supervised evaluation blocked pending MG4 labels
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** MG3 Full contains 6,858 static candidates but no confirmed risk edges. Skill-level labels and candidate existence cannot supervise edge-level classification without leakage or semantic label error.
+- **Options considered:** Train from SkillTrustBench judgments; treat every candidate as positive and absent pairs as negative; require MG4 consensus/adjudicated positives and verified negatives under the frozen grouped split.
+- **Decision and rationale:** Build label-free pre-adjudication features for every MG3 candidate, but fit/evaluate MG5 only after a validated `mg4_edge_dataset_v1` supplies both classes. Use the P1.5 grouped split without row-level fallback; keep identifiers, family/source data, review metadata, and benchmark labels outside predictors; distinguish reviewed-candidate classification recall from candidate-generation recall.
+- **Consequences:** Transparent rule coverage and the MG6 interface are available now, while real accuracy, model, and ablation claims remain blocked. Optional scikit-learn models fit preprocessing on train only. Unknown or unannotated pairs never become negatives.
+- **Evidence:** `docs/graph_mg5_methodology.md`; `docs/graph_mg5_evaluation_plan.md`; `src/auditor/graph/mg5_*.py`; `tests/test_graph_mg5.py`; `results/graph/mg5_features_full_v1/`; `results/graph/mg5_baselines_full_v2/`.
 
 ## Decision entry template
 ### DEC-YYYY-NNN — Title

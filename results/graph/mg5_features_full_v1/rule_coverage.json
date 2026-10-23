@@ -1,0 +1,91 @@
+{
+  "baselines": {
+    "R0_CANDIDATE_ONLY": {
+      "abstained_count": 0,
+      "abstention": "never",
+      "applicability_counts": {
+        "applicable": 6858
+      },
+      "candidate_count": 6858,
+      "coverage": 1.0,
+      "limitation": "Measures the precision of treating candidate existence as risk; not a deployment rule.",
+      "predicted_negative_count": 0,
+      "predicted_positive_count": 6858,
+      "rule": "Predict positive for every eligible MG3 candidate.",
+      "threshold": "none"
+    },
+    "R1_STATIC_FLOW": {
+      "abstained_count": 6855,
+      "abstention": "missing, mixed, or POSSIBLE_BUT_UNRESOLVED flow evidence",
+      "applicability_counts": {
+        "applicable": 6858
+      },
+      "candidate_count": 6858,
+      "coverage": 0.0004374453193350831,
+      "limitation": "Static flow support establishes a relationship, not malicious intent.",
+      "predicted_negative_count": 0,
+      "predicted_positive_count": 3,
+      "rule": "Predict positive only for STATICALLY_SUPPORTED MG2B flows; abstain otherwise.",
+      "threshold": "flow_status == STATICALLY_SUPPORTED"
+    },
+    "R2_HIGH_IMPACT_OPERATION": {
+      "abstained_count": 0,
+      "abstention": "missing/unresolved operation or missing sink span",
+      "applicability_counts": {
+        "applicable": 6858
+      },
+      "candidate_count": 6858,
+      "coverage": 1.0,
+      "limitation": "Can over-predict authorized operations, especially when trusted policy is unavailable.",
+      "predicted_negative_count": 0,
+      "predicted_positive_count": 6858,
+      "rule": "Predict positive for a resolved high-impact sink operation with a sink span; abstain otherwise.",
+      "threshold": "sink type in high-impact set and resolved sink evidence"
+    },
+    "R3_POLICY_AWARE": {
+      "abstained_count": 6858,
+      "abstention": "potentially prohibited or unresolved policy state",
+      "applicability_counts": {
+        "not_applicable_no_trusted_policy": 6858
+      },
+      "candidate_count": 6858,
+      "coverage": 0.0,
+      "limitation": "Not applicable when no independently supplied trusted policy is bound.",
+      "predicted_negative_count": 0,
+      "predicted_positive_count": 0,
+      "rule": "With trusted policy only: prohibited is positive, permitted/not-applicable is negative.",
+      "threshold": "trusted policy assessment category"
+    },
+    "R4_EVIDENCE_FUSION": {
+      "abstained_count": 6855,
+      "abstention": "unresolved authorization, unresolved flow, or incomplete endpoint resolution",
+      "applicability_counts": {
+        "applicable": 6858
+      },
+      "candidate_count": 6858,
+      "coverage": 0.0004374453193350831,
+      "limitation": "A positive remains a deterministic baseline prediction, not proof of malicious intent.",
+      "predicted_negative_count": 0,
+      "predicted_positive_count": 3,
+      "rule": "Use trusted resolved policy first; otherwise require supported flow and resolved endpoints.",
+      "threshold": "resolved policy or supported flow plus resolved source/sink operations"
+    },
+    "R5_CANDIDATE_TYPE_ONLY": {
+      "abstained_count": 6748,
+      "abstention": "UNRESOLVED_HIGH_IMPACT_OPERATION",
+      "applicability_counts": {
+        "applicable": 6858
+      },
+      "candidate_count": 6858,
+      "coverage": 0.01603966170895305,
+      "limitation": "Diagnoses taxonomy shortcut learning; candidate type is not risk ground truth.",
+      "predicted_negative_count": 0,
+      "predicted_positive_count": 110,
+      "rule": "Predict positive for flow/policy candidate categories and abstain on unresolved-operation candidates.",
+      "threshold": "candidate taxonomy only"
+    }
+  },
+  "candidate_count": 6858,
+  "contains_accuracy_metrics": false,
+  "status": "descriptive_label_free_rule_coverage"
+}

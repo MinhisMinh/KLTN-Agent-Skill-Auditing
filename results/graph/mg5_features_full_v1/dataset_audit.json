@@ -1,0 +1,72 @@
+{
+  "case_count": 3013,
+  "complete_source_sink_span_count": 110,
+  "contains_benchmark_case_labels": false,
+  "contains_labels": false,
+  "distributions": {
+    "analysis_status": {
+      "PARTIAL": 107,
+      "SUPPORTED": 3,
+      "UNRESOLVED": 6748
+    },
+    "candidate_type": {
+      "INPUT_TO_PROCESS_EXEC_CANDIDATE": 2,
+      "SOURCE_TO_SINK_CANDIDATE": 108,
+      "UNRESOLVED_HIGH_IMPACT_OPERATION": 6748
+    },
+    "evidence_completeness": {
+      "COMPLETE_SOURCE_SINK": 110,
+      "PARTIAL_SPAN": 6748
+    },
+    "evidence_strength": {
+      "PARTIAL_STATIC": 107,
+      "STATICALLY_SUPPORTED": 3,
+      "UNRESOLVED_CONTEXT": 6748
+    }
+  },
+  "feature_schema_version": "mg5_candidate_features_v1",
+  "identifiers_are_predictors": false,
+  "missingness": {
+    "analysis_status": 0,
+    "candidate_type": 0,
+    "case_candidate_count": 0,
+    "case_flow_count": 0,
+    "case_operation_count": 0,
+    "case_policy_assessment_count": 0,
+    "complete_source_sink_spans": 0,
+    "evidence_completeness": 0,
+    "evidence_strength": 0,
+    "flow_kind": 6748,
+    "flow_status": 6748,
+    "has_static_flow": 0,
+    "matching_flow_count": 0,
+    "policy_assessment": 0,
+    "policy_rule_count": 0,
+    "policy_target_status": 0,
+    "provenance_level": 0,
+    "sink_operation_analysis_status": 0,
+    "sink_operation_type": 0,
+    "sink_resolution_status": 0,
+    "sink_span_present": 0,
+    "source_operation_analysis_status": 6748,
+    "source_operation_type": 6748,
+    "source_resolution_status": 6748,
+    "source_span_present": 0,
+    "static_evidence_path_length": 6748,
+    "supporting_evidence_count": 0,
+    "trusted_policy_available": 0,
+    "uncertainty_count": 0,
+    "uncertainty_flags": 0,
+    "upstream_budget_exceeded_file_count": 0,
+    "upstream_not_observed_scope_count": 0,
+    "upstream_unsupported_construct_count": 0
+  },
+  "policy_baseline_applicability": "not_applicable_no_trusted_policy",
+  "review_or_label_features_included": false,
+  "row_count": 6858,
+  "source_forbidden_fields_exported": [],
+  "split_or_family_features_included": false,
+  "static_flow_feature_count": 110,
+  "status": "valid_label_free_features",
+  "trusted_policy_available_count": 0
+}

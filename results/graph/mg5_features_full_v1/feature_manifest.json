@@ -1,0 +1,87 @@
+{
+  "artifact_kind": "mg5_label_free_candidate_features",
+  "candidate_count": 6858,
+  "contains_benchmark_case_labels": false,
+  "contains_labels": false,
+  "contains_model_predictions": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0",
+    "scikit_learn": {
+      "available": false,
+      "reason": "scikit_learn_not_installed",
+      "version": null
+    }
+  },
+  "feature_row_count": 6858,
+  "generated_at_utc": "2026-10-20T10:25:16.165564+00:00",
+  "input_directories": {
+    "mg2_integration": "D:\\UIT\\KLTN\\results\\graph\\mg2_integration_full_v1",
+    "mg3": "D:\\UIT\\KLTN\\results\\graph\\mg3_full_v1"
+  },
+  "input_files": {
+    "trusted_policy": null
+  },
+  "output_artifacts": {
+    "candidate_features.parquet": {
+      "sha256": "b6cdbad980b6242e867342270ff28a9773fc26d5e570366dab3df48e3711433b",
+      "size_bytes": 2001550
+    },
+    "dataset_audit.json": {
+      "sha256": "bd2e322f5b257b8119f457a3b617c032365e1c57f13649939c0548e03a9f53d6",
+      "size_bytes": 2266
+    },
+    "feature_schema.json": {
+      "sha256": "c6866514fa3b019b4d71770bbac00ceb57576df83e97e47ec2ae3dcf833eb044",
+      "size_bytes": 7658
+    },
+    "mg6_feature_contract.json": {
+      "sha256": "d05bf2cb51db764678684a69e55fb9f65900d490dc17c146af575af43c3f1bb3",
+      "size_bytes": 1856
+    },
+    "rule_coverage.json": {
+      "sha256": "c46d60f2ddea1c38d0ea9040112714a1a68342eaad61d26510a1bfdaddbc5a92",
+      "size_bytes": 3874
+    }
+  },
+  "performance": {
+    "memory_measurement_limitation": "Python allocator only; excludes some native PyArrow allocations.",
+    "python_tracemalloc_peak_bytes": 230816684,
+    "runtime_seconds": 268.4009041999998
+  },
+  "predictive_feature_count": 33,
+  "schema_version": "mg5_candidate_features_v1",
+  "source_artifacts": {
+    "candidate_coverage": {
+      "sha256": "ee55ed05834f117f58de9b5ed4ac2faafb4b9f802c6aff3a91de9a22b24d477c",
+      "size_bytes": 335979
+    },
+    "candidate_evidence": {
+      "sha256": "88591cd070c7aba537a9a841c82bc2f6f151ee1944d307d25b084794823475c7",
+      "size_bytes": 1628979
+    },
+    "dataflow_candidates": {
+      "sha256": "caa6bce12789ff010c6ffc727be24111063325c4f771c02e1754a5eb71b5a855"
+    },
+    "mg3_input_contract": {
+      "sha256": "904bfb84e9121e3d41941dd3ed511c1184c17112e3ce2d202c5de087ba4fd8c1",
+      "size_bytes": 15691
+    },
+    "operations": {
+      "sha256": "2601e1b717e4a97ce262073dc88a1ca6485e16e1787f67ea844eb3cfbbd85ae3"
+    },
+    "policy_assessments": {
+      "sha256": "d6baa6ff7167ee8264e48050d356fd3745ea306c8f00f40725fe6c1b0939b57a"
+    },
+    "risk_edge_candidates": {
+      "sha256": "2f49706bc94560ca9c7e9134a4bb384caef4cd7241a360ab96ecbc0fef9491e1",
+      "size_bytes": 1273151
+    }
+  },
+  "tool": {
+    "name": "kltn-auditor-mg5",
+    "version": "0.1.0"
+  },
+  "trusted_policy_available": false
+}

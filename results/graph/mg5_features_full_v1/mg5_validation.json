@@ -1,0 +1,9 @@
+{
+  "artifact_kind": "mg5_label_free_candidate_features",
+  "candidate_count": 6858,
+  "contains_labels": false,
+  "feature_row_count": 6858,
+  "forbidden_feature_count": 0,
+  "predictive_feature_count": 33,
+  "status": "valid"
+}

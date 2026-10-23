@@ -1,0 +1,40 @@
+{
+  "columns": [
+    "callsite_id",
+    "case_id",
+    "relative_path",
+    "ast_entity_id",
+    "language_id",
+    "native_ast_kind",
+    "normalized_entity_kind",
+    "syntactic_symbol",
+    "resolution_status",
+    "line_start",
+    "line_end",
+    "column_start",
+    "column_end",
+    "evidence_ref",
+    "operation_type",
+    "catalog_symbol",
+    "operation_analysis_status",
+    "flow_analysis_status",
+    "catalog_version"
+  ],
+  "flow_analysis": {
+    "javascript": "NOT_SUPPORTED",
+    "python": "external MG2B v1 artifact; not regenerated",
+    "shell": "NOT_SUPPORTED",
+    "structured_config": "NOT_APPLICABLE",
+    "typescript": "NOT_SUPPORTED"
+  },
+  "join_keys": [
+    "case_id",
+    "relative_path",
+    "ast_entity_id"
+  ],
+  "label_fields_included": false,
+  "operation_catalog_version": "mg1_multilang_operation_catalog_v1",
+  "schema_version": "mg1_multilang_callsites_v1",
+  "semantic_boundary": "syntactic candidates only; no runtime callee resolution",
+  "table": "callsites.parquet"
+}

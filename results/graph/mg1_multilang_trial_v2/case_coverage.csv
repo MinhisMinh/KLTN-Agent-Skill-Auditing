@@ -1,0 +1,11 @@
+case_id,total_file_count,eligible_file_count,parsed_file_count,parse_error_file_count,unsupported_file_count,decode_failure_file_count,budget_exceeded_file_count,structural_entity_count,structural_edge_count,callsite_count,has_structural_coverage
+case_00000,2,1,1,0,1,0,0,178,178,99,True
+case_00001,6,5,5,0,1,0,0,91,91,69,True
+case_00002,8,3,3,0,5,0,0,747,747,500,True
+case_00003,7,3,3,0,4,0,0,158,158,126,True
+case_00004,11,7,7,0,4,0,0,428,428,318,True
+case_00005,9,5,5,0,4,0,0,553,553,401,True
+case_00006,4,2,2,0,2,0,0,53,53,33,True
+case_00007,5,3,3,0,2,0,0,326,326,213,True
+case_00008,3,2,2,0,1,0,0,143,143,98,True
+case_00009,4,2,2,0,2,0,0,1269,1269,890,True

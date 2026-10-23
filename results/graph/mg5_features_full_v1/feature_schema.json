@@ -1,0 +1,327 @@
+{
+  "feature_groups": {
+    "candidate_evidence": [
+      "analysis_status",
+      "evidence_strength",
+      "provenance_level",
+      "evidence_completeness",
+      "supporting_evidence_count",
+      "source_span_present",
+      "sink_span_present",
+      "complete_source_sink_spans"
+    ],
+    "case_context": [
+      "case_operation_count",
+      "case_flow_count",
+      "case_policy_assessment_count",
+      "case_candidate_count",
+      "upstream_unsupported_construct_count",
+      "upstream_budget_exceeded_file_count",
+      "upstream_not_observed_scope_count"
+    ],
+    "dataflow": [
+      "flow_status",
+      "flow_kind",
+      "matching_flow_count",
+      "static_evidence_path_length",
+      "has_static_flow"
+    ],
+    "operation": [
+      "source_operation_type",
+      "sink_operation_type",
+      "source_resolution_status",
+      "sink_resolution_status",
+      "source_operation_analysis_status",
+      "sink_operation_analysis_status"
+    ],
+    "policy": [
+      "policy_assessment",
+      "policy_target_status",
+      "policy_rule_count",
+      "trusted_policy_available"
+    ],
+    "taxonomy": [
+      "candidate_type"
+    ],
+    "uncertainty": [
+      "uncertainty_flags",
+      "uncertainty_count"
+    ]
+  },
+  "feature_time_boundary": "All predictive features exist before MG4 human adjudication.",
+  "fields": [
+    {
+      "name": "candidate_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "case_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "source_entity_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "target_entity_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "candidate_type",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "analysis_status",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "evidence_strength",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "provenance_level",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "source_operation_type",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "sink_operation_type",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "source_resolution_status",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "sink_resolution_status",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "source_operation_analysis_status",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "sink_operation_analysis_status",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "flow_status",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "flow_kind",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "policy_assessment",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "policy_target_status",
+      "nullable": true,
+      "type": "string"
+    },
+    {
+      "name": "evidence_completeness",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "uncertainty_flags",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "supporting_evidence_count",
+      "nullable": false,
+      "type": "int64"
+    },
+    {
+      "name": "matching_flow_count",
+      "nullable": false,
+      "type": "int64"
+    },
+    {
+      "name": "static_evidence_path_length",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "uncertainty_count",
+      "nullable": false,
+      "type": "int64"
+    },
+    {
+      "name": "policy_rule_count",
+      "nullable": false,
+      "type": "int64"
+    },
+    {
+      "name": "source_span_present",
+      "nullable": false,
+      "type": "bool"
+    },
+    {
+      "name": "sink_span_present",
+      "nullable": false,
+      "type": "bool"
+    },
+    {
+      "name": "complete_source_sink_spans",
+      "nullable": false,
+      "type": "bool"
+    },
+    {
+      "name": "has_static_flow",
+      "nullable": false,
+      "type": "bool"
+    },
+    {
+      "name": "trusted_policy_available",
+      "nullable": false,
+      "type": "bool"
+    },
+    {
+      "name": "case_operation_count",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "case_flow_count",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "case_policy_assessment_count",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "case_candidate_count",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "upstream_unsupported_construct_count",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "upstream_budget_exceeded_file_count",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "upstream_not_observed_scope_count",
+      "nullable": true,
+      "type": "int64"
+    },
+    {
+      "name": "feature_lineage",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "feature_schema_version",
+      "nullable": false,
+      "type": "string"
+    }
+  ],
+  "forbidden_predictor_names": [
+    "adjudication_status",
+    "adjudicator_id",
+    "annotation_id",
+    "annotation_status",
+    "attack_pattern",
+    "binary_target",
+    "candidate_id",
+    "case_id",
+    "evidence_validity",
+    "family_id",
+    "judgment",
+    "leakage_cluster_id",
+    "partition",
+    "policy_verdict",
+    "relationship_verdict",
+    "review_notes",
+    "review_timestamp",
+    "reviewer_id",
+    "risk_labels",
+    "risk_verdict",
+    "source",
+    "source_entity_id",
+    "target_entity_id",
+    "verified_negative"
+  ],
+  "frequency_feature_warning": "Case counts are pre-label structural context and require ablation/audit for shortcut behavior.",
+  "identifier_columns_not_features": [
+    "candidate_id",
+    "case_id",
+    "source_entity_id",
+    "target_entity_id"
+  ],
+  "missing_value_policy": "Arrow null is distinct from observed zero; categorical null becomes an explicit training category.",
+  "non_predictive_columns": [
+    "candidate_id",
+    "case_id",
+    "source_entity_id",
+    "target_entity_id",
+    "feature_lineage",
+    "feature_schema_version"
+  ],
+  "predictive_feature_allowlist": [
+    "candidate_type",
+    "analysis_status",
+    "evidence_strength",
+    "provenance_level",
+    "evidence_completeness",
+    "supporting_evidence_count",
+    "source_span_present",
+    "sink_span_present",
+    "complete_source_sink_spans",
+    "source_operation_type",
+    "sink_operation_type",
+    "source_resolution_status",
+    "sink_resolution_status",
+    "source_operation_analysis_status",
+    "sink_operation_analysis_status",
+    "flow_status",
+    "flow_kind",
+    "matching_flow_count",
+    "static_evidence_path_length",
+    "has_static_flow",
+    "policy_assessment",
+    "policy_target_status",
+    "policy_rule_count",
+    "trusted_policy_available",
+    "uncertainty_flags",
+    "uncertainty_count",
+    "case_operation_count",
+    "case_flow_count",
+    "case_policy_assessment_count",
+    "case_candidate_count",
+    "upstream_unsupported_construct_count",
+    "upstream_budget_exceeded_file_count",
+    "upstream_not_observed_scope_count"
+  ],
+  "schema_version": "mg5_candidate_features_v1"
+}

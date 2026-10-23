@@ -1,0 +1,6 @@
+language_id,extension,total_file_count,eligible_file_count,parsed_file_count,parse_error_file_count,unsupported_file_count,decode_failure_file_count,budget_exceeded_file_count,structural_entity_count,structural_edge_count,case_count,parsed_case_count
+python,.py,18,18,18,0,0,0,0,2011,2011,9,9
+shell,.sh,14,14,14,0,0,0,0,1930,1930,5,5
+unsupported,.md,19,0,0,0,19,0,0,0,0,10,0
+unsupported,.txt,7,0,0,0,7,0,0,0,0,4,0
+yaml,.yaml,1,1,1,0,0,0,0,5,5,1,1

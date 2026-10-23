@@ -196,7 +196,10 @@ def validate_graph_rows(
             ast_root_by_target[str(target["node_id"])] += 1
             target_attributes = parsed_node_attributes.get(str(target["node_id"]), {})
             if (
-                target_attributes.get("ast_kind") != "Module"
+                not (
+                    target_attributes.get("ast_kind") == "Module"
+                    or target_attributes.get("normalized_kind") == "MODULE"
+                )
                 or source.get("relative_path") != target.get("relative_path")
             ):
                 topology_error_count += 1
@@ -238,8 +241,12 @@ def validate_graph_rows(
     topology_error_count += sum(finding_owner_by_target[node_id] != 1 for node_id in finding_ids)
     topology_error_count += sum(capability_match_by_target[node_id] < 1 for node_id in capability_ids)
     for node_id in ast_ids:
-        ast_kind = parsed_node_attributes.get(node_id, {}).get("ast_kind")
-        if ast_kind == "Module":
+        node_attributes = parsed_node_attributes.get(node_id, {})
+        is_root = (
+            node_attributes.get("ast_kind") == "Module"
+            or node_attributes.get("normalized_kind") == "MODULE"
+        )
+        if is_root:
             topology_error_count += ast_root_by_target[node_id] != 1
             topology_error_count += ast_parent_by_target[node_id] != 0
         else:
@@ -336,7 +343,10 @@ def validate_graph_rows(
         "ast_structure_coverage": {
             "ast_entity_node_count": len(ast_ids),
             "module_root_count": sum(
-                parsed_node_attributes.get(node_id, {}).get("ast_kind") == "Module"
+                (
+                    parsed_node_attributes.get(node_id, {}).get("ast_kind") == "Module"
+                    or parsed_node_attributes.get(node_id, {}).get("normalized_kind") == "MODULE"
+                )
                 for node_id in ast_ids
             ),
             "file_root_edge_count": edge_type_counts[EdgeType.FILE_HAS_AST_ROOT.value],

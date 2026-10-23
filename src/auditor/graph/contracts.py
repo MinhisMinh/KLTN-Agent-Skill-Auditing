@@ -12,6 +12,7 @@ import pyarrow as pa
 GRAPH_SCHEMA_VERSION = "mg0_graph_v1"
 MG1_GRAPH_SCHEMA_VERSION = "mg1_graph_v1"
 AST_SCHEMA_VERSION = "mg1_python_ast_v1"
+MG1_MULTILANG_GRAPH_SCHEMA_VERSION = "mg1_multilang_graph_v2"
 TOOL_VERSION = "0.1.0"
 
 CAPABILITY_CATEGORIES = frozenset(

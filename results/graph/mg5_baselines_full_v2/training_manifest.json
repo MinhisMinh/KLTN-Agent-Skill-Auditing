@@ -1,0 +1,55 @@
+{
+  "artifact_kind": "mg5_training_gate",
+  "generated_at_utc": "2026-10-20T10:35:21.374561+00:00",
+  "input_directories": {
+    "features": "D:\\UIT\\KLTN\\results\\graph\\mg5_features_full_v1",
+    "mg4_dataset": "D:\\UIT\\KLTN\\results\\graph\\mg4_full_v1"
+  },
+  "output_artifacts": {
+    "dataset_audit.json": {
+      "sha256": "f2efa32a4814159a1b084b99e94f8aee67167484862ef4a9c4560c12a6f3dd11",
+      "size_bytes": 7906
+    },
+    "training_eligibility.json": {
+      "sha256": "e6fcca8220b072852ef8e448d3470095cf85763bff50c9cb9b97670616efdade",
+      "size_bytes": 1523
+    }
+  },
+  "performance": {
+    "memory_measurement_limitation": "Python allocator only; excludes native library allocations.",
+    "python_tracemalloc_peak_bytes": 230827362,
+    "runtime_seconds": 259.1620574000008
+  },
+  "predictions_generated": false,
+  "schema_version": "mg5_baseline_evaluation_v1",
+  "seed": 42,
+  "source_artifacts": {
+    "candidate_features": {
+      "sha256": "b6cdbad980b6242e867342270ff28a9773fc26d5e570366dab3df48e3711433b",
+      "size_bytes": 2001550
+    },
+    "feature_manifest": {
+      "sha256": "a9773c6bac2162761fcf64c6c612fc4a46fb471e62584eb511a1d71e744a24cd",
+      "size_bytes": 2967
+    },
+    "mg4_annotation_validation": {
+      "sha256": "eb3027e64ff8aa18cfd2e385c4312e9ecd3d0596c9813927ab2ab47e0e28b257",
+      "size_bytes": 258
+    },
+    "mg4_sampling_manifest": {
+      "sha256": "4c206eeca13d98363f8b8677e969df40eb01ac0de5e1c3a67d66c24c174b450a",
+      "size_bytes": 3240
+    }
+  },
+  "split_manifest": {
+    "path": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\split_manifest.csv",
+    "sha256": "de2b5c105e5897f3d66f958aa7454029bcdee7c29459638205bca5847325edc5"
+  },
+  "status": "insufficient_ground_truth",
+  "supervised_models_trained": false,
+  "synthetic_labels_used": false,
+  "tool": {
+    "name": "kltn-auditor-mg5",
+    "version": "0.1.0"
+  }
+}

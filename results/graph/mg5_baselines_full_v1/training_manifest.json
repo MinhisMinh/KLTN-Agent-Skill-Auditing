@@ -1,0 +1,32 @@
+{
+  "artifact_kind": "mg5_training_gate",
+  "generated_at_utc": "2026-10-20T10:27:12.575357+00:00",
+  "input_directories": {
+    "features": "D:\\UIT\\KLTN\\results\\graph\\mg5_features_full_v1",
+    "mg4_dataset": "D:\\UIT\\KLTN\\results\\graph\\mg4_full_v1"
+  },
+  "output_artifacts": {
+    "dataset_audit.json": {
+      "sha256": "f2efa32a4814159a1b084b99e94f8aee67167484862ef4a9c4560c12a6f3dd11",
+      "size_bytes": 7906
+    },
+    "training_eligibility.json": {
+      "sha256": "e6fcca8220b072852ef8e448d3470095cf85763bff50c9cb9b97670616efdade",
+      "size_bytes": 1523
+    }
+  },
+  "predictions_generated": false,
+  "schema_version": "mg5_baseline_evaluation_v1",
+  "seed": 42,
+  "split_manifest": {
+    "path": "D:\\UIT\\KLTN\\results\\eda\\skilltrustbench_v1_0_p15_insights_v1\\tables\\split_manifest.csv",
+    "sha256": "de2b5c105e5897f3d66f958aa7454029bcdee7c29459638205bca5847325edc5"
+  },
+  "status": "insufficient_ground_truth",
+  "supervised_models_trained": false,
+  "synthetic_labels_used": false,
+  "tool": {
+    "name": "kltn-auditor-mg5",
+    "version": "0.1.0"
+  }
+}

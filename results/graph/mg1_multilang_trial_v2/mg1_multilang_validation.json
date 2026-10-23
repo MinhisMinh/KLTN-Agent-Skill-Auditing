@@ -1,0 +1,60 @@
+{
+  "ast_structure_coverage": {
+    "ast_entity_node_count": 3946,
+    "containment_edge_count": 3913,
+    "file_root_edge_count": 33,
+    "module_root_count": 33
+  },
+  "callsite_count": 2747,
+  "coverage_summary": {
+    "callsite_count": 2747,
+    "case_count": 10,
+    "cases_with_structural_coverage": 10,
+    "cases_without_structural_coverage": 0,
+    "eligible_file_count": 33,
+    "parse_status_counts": {
+      "parsed": 33,
+      "unsupported": 26
+    },
+    "parsed_file_count": 33,
+    "structural_edge_count": 3946,
+    "structural_entity_count": 3946,
+    "total_file_count": 59
+  },
+  "cross_case_edge_count": 0,
+  "duplicate_edge_id_count": 0,
+  "duplicate_node_id_count": 0,
+  "edge_count": 4104,
+  "edge_counts_by_type": {
+    "AST_CONTAINS_ENTITY": 3913,
+    "FILE_HAS_AST_ROOT": 33,
+    "FILE_HAS_FINDING": 56,
+    "FINDING_MATCHES_CAPABILITY": 43,
+    "SKILL_CONTAINS_FILE": 59
+  },
+  "errors": [],
+  "findings_join_coverage": {
+    "file_has_finding_edge_count": 56,
+    "finding_node_count": 56,
+    "fully_covered": true
+  },
+  "forbidden_field_occurrence_count": 0,
+  "malformed_attributes_count": 0,
+  "node_count": 4094,
+  "node_counts_by_type": {
+    "APICapability": 23,
+    "ASTEntity": 3946,
+    "File": 59,
+    "Skill": 10,
+    "StaticFinding": 56
+  },
+  "orphan_endpoint_count": 0,
+  "python_v1_comparison_status": "exact_retained_kind_count_parity",
+  "schema_version": "mg1_multilang_graph_v2",
+  "status": "valid",
+  "topology_error_count": 0,
+  "unexpected_status": {
+    "count": 0,
+    "values": []
+  }
+}

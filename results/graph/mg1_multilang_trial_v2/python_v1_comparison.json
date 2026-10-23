@@ -1,0 +1,37 @@
+{
+  "comparison_scope": "aggregate retained native-kind counts and span validity; IDs intentionally differ by schema version",
+  "invalid_v2_span_count": 0,
+  "native_kind_counts_match": true,
+  "status": "exact_retained_kind_count_parity",
+  "v1_manifest_sha256": "009a33e6cabf91753d5914a898c3120ff0c80fc56e6f5b3fc61ed87fcc0390a2",
+  "v1_native_kind_counts": {
+    "Call": 1372,
+    "ClassDef": 3,
+    "For": 70,
+    "FunctionDef": 120,
+    "If": 303,
+    "Import": 45,
+    "ImportFrom": 46,
+    "Lambda": 3,
+    "Module": 18,
+    "Try": 13,
+    "While": 1,
+    "With": 17
+  },
+  "v1_python_entity_count": 2011,
+  "v2_native_kind_counts": {
+    "Call": 1372,
+    "ClassDef": 3,
+    "For": 70,
+    "FunctionDef": 120,
+    "If": 303,
+    "Import": 45,
+    "ImportFrom": 46,
+    "Lambda": 3,
+    "Module": 18,
+    "Try": 13,
+    "While": 1,
+    "With": 17
+  },
+  "v2_python_entity_count": 2011
+}
