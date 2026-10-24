@@ -74,6 +74,74 @@ Use `--policy-file` on both commands only for an independently approved policy a
 
 ## Remaining limitations and next step
 
-MG2 remains Python-only for structural operation/dataflow extraction, intraprocedural and per-file for flows, and purely static. It does not model heap aliases, object fields, interprocedural or cross-file calls, dynamic imports, redirects, symlinks, actual permissions, or runtime execution. Network direction is approximate. Unsupported constructs and budgets can cause false negatives; conservative merges and unknown return propagation can cause false positives.
+This `mg3_input_interface_v1` integration artifact remains Python-only and unchanged. A separate non-Python MG2A/MG2B v2 delta is now available and independently validated, but it is not silently part of this v1 interface. The multilingual stage remains intraprocedural, per-file, and purely static; it does not establish runtime behavior, authorization, or risk.
 
-The next recommended action is to freeze an independently reviewed synthetic gold corpus and run the evaluation plan. A full-corpus MG2 run should follow only after pilot-review acceptance and should use new output directories. Benchmark policy experiments remain blocked on approved task-policy bindings.
+The next recommended action is MG2 Integration v2, binding Python v1 and non-Python v2 artifacts through explicit hashes, schemas, and disjoint-language joins before any MG3 v2 regeneration. An independently reviewed edge-level reference set and approved task-policy bindings remain required for evaluation and policy claims.
+
+## MG2 Integration v2 multilingual contract
+
+**Date:** 2026-10-24
+**Status:** Implemented; Full build and independent 23-check validation complete.
+
+`mg2_unified_multilang_graph_v2` preserves the v1 interface above and adds a separate multilingual integration path. It does not modify MG1, MG2A, MG2B, MG2C, or MG3 v1. The build command validates and binds these exact inputs:
+
+- `mg1_multilang_graph_v2_1` as the structural base;
+- Python `mg2a_operations_v1` and `mg2b_dataflow_v1`;
+- non-Python `mg2a_multilang_operations_v2` and `mg2b_multilang_flows_v2`;
+- optional Python `mg2c_assessment_v1` records.
+
+The output uses a zero-copy graph design. `graph_nodes.parquet` and `graph_edges.parquet` contain only the integration delta; the complete MG1 node and edge tables remain immutable and are referenced by absolute path, SHA-256, size, and row count in `mg3_multilang_input_contract.json`. Logical graph counts are the checked sum of the referenced base and integration delta.
+
+Python v1 AST IDs differ from MG1 v2.1 IDs. The integration therefore publishes `python_ast_id_mapping.parquet`. A mapping is accepted only when one MG1 v2.1 Python callsite matches the v1 operation's case, relative path, complete line/column span, and immutable evidence reference. Path or line proximity alone is never used. One callsite may correctly map to multiple operations, such as an unresolved-mode `open` call represented as both possible read and possible write.
+
+The authoritative MG3 v2 preparation tables are:
+
+- `unified_operations.parquet`: Python v1 and Shell/JavaScript/TypeScript v2 operations with source origin and mapped structural IDs;
+- `unified_flows.parquet`: Python v1 and non-Python v2 flows with separate `flow_analysis_status`;
+- `unified_flow_evidence.parquet`: ordered evidence records; Python v1 retains its original ordered evidence references without inventing missing step semantics;
+- `unified_policy_annotations.parquet`: only source MG2C records whose operation IDs remain valid;
+- `graph_nodes.parquet` and `graph_edges.parquet`: integration delta nodes and edges.
+
+The available Full MG2C artifact was built without a trusted policy. Its Python assessment records remain `UNRESOLVED`/not evaluated, and every operation is counted as policy unavailable. Non-Python operations do not inherit Python-only assessments. Missing policy coverage means unevaluated, never compliant.
+
+The independent validator performs 23 named checks covering schemas, required files, exact source/output hashes, independent source validation, global base/delta ID uniqueness, endpoints, case isolation, AST mapping, flow endpoints, ordered evidence, language partitions, merge reconciliation, source record and status preservation, policy honesty, forbidden labels/predictions, deterministic identity/order, MG3 interface semantics, coverage totals, and stored validation state. Errors include counts and representative samples.
+
+Reproduction:
+
+```powershell
+python -m unittest tests.test_graph_mg2_integration_multilang -v
+
+python -m auditor.graph build-mg2-integration-multilang `
+  --mg1-multilang-dir results/graph/mg1_multilang_full_v2_1 `
+  --mg2a-multilang-dir results/graph/mg2a_multilang_full_v2 `
+  --mg2b-multilang-dir results/graph/mg2b_multilang_full_v2 `
+  --mg2a-v1-dir results/graph/mg2a_full_v1 `
+  --mg2b-v1-dir results/graph/mg2b_full_v1 `
+  --mg2c-v1-dir results/graph/mg2c_full_no_policy_v1 `
+  --output-dir results/graph/mg2_unified_multilang_full_v2
+
+python -m auditor.graph validate-mg2-integration-multilang `
+  --integration-dir results/graph/mg2_unified_multilang_full_v2 `
+  --mg1-multilang-dir results/graph/mg1_multilang_full_v2_1 `
+  --mg2a-multilang-dir results/graph/mg2a_multilang_full_v2 `
+  --mg2b-multilang-dir results/graph/mg2b_multilang_full_v2 `
+  --mg2a-v1-dir results/graph/mg2a_full_v1 `
+  --mg2b-v1-dir results/graph/mg2b_full_v1 `
+  --mg2c-v1-dir results/graph/mg2c_full_no_policy_v1
+```
+
+For the deterministic representative checkpoint, add `--representative-trial` and use a new empty output directory. The selector includes Python, Shell, JavaScript, and TypeScript operations plus supported and unresolved flows where present.
+
+MG3 v2 must consume `mg3_multilang_input_interface_v2`, verify all hashes, join operations to MG1 through `ast_entity_id`, join flows through operation IDs, retrieve evidence in `step_index` order, preserve flow and policy statuses as separate dimensions, and treat absent policy rows as unevaluated. It must generate separately versioned `UNREVIEWED` risk candidates without modifying MG2 IDs or interpreting any MG2 field as a human label.
+
+### OBSERVED Full build
+
+The 5,520-case Full build at `results/graph/mg2_unified_multilang_full_v2/` contains 199,641 operations: 13,564 Python v1, 184,532 Shell v2, 1,449 JavaScript v2, and 96 TypeScript v2. It contains 26,478 flows: 110 Python v1, 26,312 Shell v2, 56 JavaScript v2, and zero TypeScript. Merge accounting reports zero exact duplicates, conflicts, rejections, or quarantines.
+
+The non-Python v2 status counts remain exactly 1,297 `STATICALLY_SUPPORTED` and 25,071 `POSSIBLE_BUT_UNRESOLVED`. Adding Python v1 produces unified totals of 1,300 and 25,178 respectively. These are static-analysis evidence states, not confirmed risks. The bundle contains 81,228 ordered evidence records with no orphan or ordering errors in the builder-side independent integration checks.
+
+The zero-copy logical graph contains 2,223,764 nodes and 2,251,112 edges. The materialized integration delta contains 213,205 nodes and 239,683 edges; MG1 contributes the referenced structural base. The available no-policy MG2C source contributes 13,564 Python assessment records, but zero operations were evaluated under a trusted policy, so all 199,641 operations are explicitly policy unavailable.
+
+The Full build took 1,484.778759 seconds on the recorded environment. A concurrent Windows process observation recorded 16,923,582,464 bytes peak working set during legacy recursive upstream validation. Integration-specific base collision and endpoint checks use 65,536-row scans. Independent source revalidation now runs the legacy recursive validator in an isolated child process so its temporary allocations are released before integration checks; reducing the validator's within-process peak remains future engineering work.
+
+The final independent command revalidated the exact source chain and passed all 23 checks with no errors. The persisted `integration_validation.json` records `source_revalidation_performed: true`, the source-specific status distribution, and zero endpoint, evidence, provenance, duplicate, case-isolation, policy-honesty, or forbidden-label errors.

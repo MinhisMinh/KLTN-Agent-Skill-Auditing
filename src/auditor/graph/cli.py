@@ -11,13 +11,19 @@ from .mg1_ast import build_mg1_graph
 from .mg1_multilang import build_mg1_multilang_graph
 from .mg1_multilang_validation import validate_mg1_multilang_directory
 from .mg2_builder import build_mg2a_operations
+from .mg2a_multilang_builder import build_mg2a_multilang
+from .mg2a_multilang_validation import validate_mg2a_multilang_directory
 from .mg2_validation import validate_mg2a_directory
 from .mg2b_builder import build_mg2b_dataflow
 from .mg2b_validation import validate_mg2b_directory
+from .mg2b_multilang_builder import build_mg2b_multilang
+from .mg2b_multilang_validation import validate_mg2b_multilang_directory
 from .mg2_policy import load_policy
 from .mg2c_builder import build_mg2c_assessments
 from .mg2c_validation import validate_mg2c_directory
 from .mg2_integration import build_mg2_integration, validate_mg2_integration
+from .mg2_integration_multilang_builder import build_mg2_integration_multilang
+from .mg2_integration_multilang_validation import validate_mg2_integration_multilang
 from .mg3_builder import build_mg3_candidates
 from .mg3_validation import validate_mg3_directory
 from .mg4_builder import adjudicate_mg4, evaluate_mg4, export_mg4_dataset, prepare_mg4
@@ -75,6 +81,21 @@ def build_parser() -> argparse.ArgumentParser:
     validate_mg2a = subparsers.add_parser("validate-mg2a", help="validate an MG2A artifact directory")
     validate_mg2a.add_argument("--mg2a-dir", type=Path, required=True)
     validate_mg2a.add_argument("--mg1-dir", type=Path)
+    mg2a_multilang = subparsers.add_parser(
+        "build-mg2a-multilang",
+        help="build conservative non-Python MG2A v2 operation evidence",
+    )
+    mg2a_multilang.add_argument("--mg1-multilang-dir", type=Path, required=True)
+    mg2a_multilang.add_argument("--mg2a-v1-dir", type=Path, required=True)
+    mg2a_multilang.add_argument("--output-dir", type=Path, required=True)
+    mg2a_multilang.add_argument("--review-per-stratum", type=int, default=25)
+    validate_mg2a_multilang = subparsers.add_parser(
+        "validate-mg2a-multilang",
+        help="validate MG2A multilingual v2 operations and graph delta",
+    )
+    validate_mg2a_multilang.add_argument("--mg2a-dir", type=Path, required=True)
+    validate_mg2a_multilang.add_argument("--mg1-multilang-dir", type=Path)
+    validate_mg2a_multilang.add_argument("--mg2a-v1-dir", type=Path)
     mg2b = subparsers.add_parser(
         "build-mg2b", help="build conservative intraprocedural MG2B def-use evidence"
     )
@@ -88,6 +109,31 @@ def build_parser() -> argparse.ArgumentParser:
     validate_mg2b = subparsers.add_parser("validate-mg2b", help="validate an MG2B artifact directory")
     validate_mg2b.add_argument("--mg2b-dir", type=Path, required=True)
     validate_mg2b.add_argument("--mg2a-dir", type=Path)
+    mg2b_multilang = subparsers.add_parser(
+        "build-mg2b-multilang",
+        help="build conservative Shell/JavaScript/TypeScript MG2B v2 dataflow evidence",
+    )
+    mg2b_multilang.add_argument("--mg1-multilang-dir", type=Path, required=True)
+    mg2b_multilang.add_argument("--mg2a-multilang-dir", type=Path, required=True)
+    mg2b_multilang.add_argument("--mg2b-v1-dir", type=Path, required=True)
+    mg2b_multilang.add_argument("--output-dir", type=Path, required=True)
+    mg2b_multilang.add_argument("--max-source-bytes", type=int, default=16_777_216)
+    mg2b_multilang.add_argument("--max-statements-per-file", type=int, default=10_000)
+    mg2b_multilang.add_argument("--max-ast-nodes-per-file", type=int, default=100_000)
+    mg2b_multilang.add_argument("--max-propagation-depth", type=int, default=256)
+    mg2b_multilang.add_argument("--max-candidate-pairs-per-file", type=int, default=10_000)
+    mg2b_multilang.add_argument("--review-per-stratum", type=int, default=10)
+    mg2b_multilang.add_argument(
+        "--max-files-per-language", type=int,
+        help="deterministic trial mode; omit for the complete build",
+    )
+    validate_mg2b_multilang = subparsers.add_parser(
+        "validate-mg2b-multilang",
+        help="validate MG2B multilingual v2 flows, evidence, provenance, and graph integrity",
+    )
+    validate_mg2b_multilang.add_argument("--mg2b-dir", type=Path, required=True)
+    validate_mg2b_multilang.add_argument("--mg1-multilang-dir", type=Path)
+    validate_mg2b_multilang.add_argument("--mg2a-multilang-dir", type=Path)
     mg2c = subparsers.add_parser(
         "assess-mg2c", help="assess MG2A operations against an optional trusted policy"
     )
@@ -117,6 +163,29 @@ def build_parser() -> argparse.ArgumentParser:
     validate_mg2.add_argument("--mg2b-dir", type=Path)
     validate_mg2.add_argument("--mg2c-dir", type=Path)
     validate_mg2.add_argument("--policy-file", type=Path)
+    integrate_mg2_multilang = subparsers.add_parser(
+        "build-mg2-integration-multilang",
+        help="build the provenance-preserving unified multilingual MG2 v2 interface",
+    )
+    integrate_mg2_multilang.add_argument("--mg1-multilang-dir", type=Path, required=True)
+    integrate_mg2_multilang.add_argument("--mg2a-multilang-dir", type=Path, required=True)
+    integrate_mg2_multilang.add_argument("--mg2b-multilang-dir", type=Path, required=True)
+    integrate_mg2_multilang.add_argument("--mg2a-v1-dir", type=Path, required=True)
+    integrate_mg2_multilang.add_argument("--mg2b-v1-dir", type=Path, required=True)
+    integrate_mg2_multilang.add_argument("--mg2c-v1-dir", type=Path)
+    integrate_mg2_multilang.add_argument("--representative-trial", action="store_true")
+    integrate_mg2_multilang.add_argument("--output-dir", type=Path, required=True)
+    validate_mg2_multilang = subparsers.add_parser(
+        "validate-mg2-integration-multilang",
+        help="independently validate a unified multilingual MG2 v2 bundle",
+    )
+    validate_mg2_multilang.add_argument("--integration-dir", type=Path, required=True)
+    validate_mg2_multilang.add_argument("--mg1-multilang-dir", type=Path)
+    validate_mg2_multilang.add_argument("--mg2a-multilang-dir", type=Path)
+    validate_mg2_multilang.add_argument("--mg2b-multilang-dir", type=Path)
+    validate_mg2_multilang.add_argument("--mg2a-v1-dir", type=Path)
+    validate_mg2_multilang.add_argument("--mg2b-v1-dir", type=Path)
+    validate_mg2_multilang.add_argument("--mg2c-v1-dir", type=Path)
     mg3 = subparsers.add_parser(
         "build-mg3", help="generate evidence-grounded MG3 risk-edge candidates from validated MG2"
     )
@@ -242,6 +311,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     elif args.command == "validate-mg2a":
         result = validate_mg2a_directory(args.mg2a_dir, args.mg1_dir)
+    elif args.command == "build-mg2a-multilang":
+        result = build_mg2a_multilang(
+            mg1_multilang_dir=args.mg1_multilang_dir,
+            mg2a_v1_dir=args.mg2a_v1_dir,
+            output_dir=args.output_dir,
+            review_per_stratum=args.review_per_stratum,
+        )
+    elif args.command == "validate-mg2a-multilang":
+        result = validate_mg2a_multilang_directory(
+            args.mg2a_dir,
+            mg1_multilang_dir=args.mg1_multilang_dir,
+            mg2a_v1_dir=args.mg2a_v1_dir,
+        )
     elif args.command == "build-mg2b":
         result = build_mg2b_dataflow(
             mg2a_dir=args.mg2a_dir,
@@ -254,6 +336,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     elif args.command == "validate-mg2b":
         result = validate_mg2b_directory(args.mg2b_dir, args.mg2a_dir)
+    elif args.command == "build-mg2b-multilang":
+        result = build_mg2b_multilang(
+            mg1_multilang_dir=args.mg1_multilang_dir,
+            mg2a_multilang_dir=args.mg2a_multilang_dir,
+            mg2b_v1_dir=args.mg2b_v1_dir,
+            output_dir=args.output_dir,
+            max_source_bytes=args.max_source_bytes,
+            max_statements_per_file=args.max_statements_per_file,
+            max_ast_nodes_per_file=args.max_ast_nodes_per_file,
+            max_propagation_depth=args.max_propagation_depth,
+            max_candidate_pairs_per_file=args.max_candidate_pairs_per_file,
+            review_per_stratum=args.review_per_stratum,
+            max_files_per_language=args.max_files_per_language,
+        )
+    elif args.command == "validate-mg2b-multilang":
+        result = validate_mg2b_multilang_directory(
+            args.mg2b_dir,
+            mg1_multilang_dir=args.mg1_multilang_dir,
+            mg2a_multilang_dir=args.mg2a_multilang_dir,
+        )
     elif args.command == "assess-mg2c":
         result = build_mg2c_assessments(
             mg2a_dir=args.mg2a_dir,
@@ -281,6 +383,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             mg2b_dir=args.mg2b_dir,
             mg2c_dir=args.mg2c_dir,
             policy_file=args.policy_file,
+        )
+    elif args.command == "build-mg2-integration-multilang":
+        result = build_mg2_integration_multilang(
+            mg1_multilang_dir=args.mg1_multilang_dir,
+            mg2a_multilang_dir=args.mg2a_multilang_dir,
+            mg2b_multilang_dir=args.mg2b_multilang_dir,
+            mg2a_v1_dir=args.mg2a_v1_dir,
+            mg2b_v1_dir=args.mg2b_v1_dir,
+            mg2c_v1_dir=args.mg2c_v1_dir,
+            representative_trial=args.representative_trial,
+            output_dir=args.output_dir,
+        )
+    elif args.command == "validate-mg2-integration-multilang":
+        result = validate_mg2_integration_multilang(
+            args.integration_dir,
+            mg1_multilang_dir=args.mg1_multilang_dir,
+            mg2a_multilang_dir=args.mg2a_multilang_dir,
+            mg2b_multilang_dir=args.mg2b_multilang_dir,
+            mg2a_v1_dir=args.mg2a_v1_dir,
+            mg2b_v1_dir=args.mg2b_v1_dir,
+            mg2c_v1_dir=args.mg2c_v1_dir,
         )
     elif args.command == "build-mg3":
         result = build_mg3_candidates(

@@ -8,3 +8,9 @@ node_modules/
 Project/
 outputs/
 *.log
+results/graph/mg2b_multilang_*_v2/
+results/graph/mg2_unified_multilang_*_v2/
+results/semantic/sem1_infrastructure_pilot_v1/
+results/semantic/*.checkpoint.sqlite
+results/semantic/sem1_infrastructure_pilot_v1/
+results/semantic/*.checkpoint.sqlite

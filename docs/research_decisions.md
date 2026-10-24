@@ -218,6 +218,61 @@
 - **Consequences:** Transparent rule coverage and the MG6 interface are available now, while real accuracy, model, and ablation claims remain blocked. Optional scikit-learn models fit preprocessing on train only. Unknown or unannotated pairs never become negatives.
 - **Evidence:** `docs/graph_mg5_methodology.md`; `docs/graph_mg5_evaluation_plan.md`; `src/auditor/graph/mg5_*.py`; `tests/test_graph_mg5.py`; `results/graph/mg5_features_full_v1/`; `results/graph/mg5_baselines_full_v2/`.
 
+## DEC-2026-023 — Version binding-aware MG1 evidence separately from historical multilingual v2
+- **Date:** 2026-10-23
+- **Status:** Proposed; implemented for MG1 multilingual v2.1
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Conservative MG2A resolution needs bounded import, declaration, assignment, parameter, computed-member, Shell flag, and wrapper-target evidence that historical MG1 multilingual v2 did not retain.
+- **Options considered:** Mutate historical v2 outputs; re-read sources directly inside MG2A; add a separately versioned inert structural-evidence contract.
+- **Decision and rationale:** Keep historical v2 immutable and publish `mg1_multilang_graph_v2_1`. The extension records only bounded syntax metadata and continues to prohibit benchmark execution, behavior claims, dataflow, labels, and risk edges.
+- **Consequences:** MG2A can audit aliases and shadowing from a validated graph input. Existing consumers may continue accepting v2, while binding-aware MG2A requires v2.1 evidence. Rebuilding v2.1 is required when its parser contract changes before publication.
+- **Evidence:** `docs/graph_mg1_multilang_methodology.md`; `src/auditor/graph/parsers/tree_sitter_parser.py`; `src/auditor/graph/mg1_multilang_contracts.py`; `tests/test_graph_mg2a_multilang.py`.
+
+## DEC-2026-024 — Publish multilingual MG2A as a conservative non-Python delta
+- **Date:** 2026-10-23
+- **Status:** Proposed; implementation, integration tests, and Full validation complete
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Python MG2A v1 is already validated and consumed downstream, while preliminary Shell/JS/TS suffix rules overstate identity and can create false positives.
+- **Options considered:** Rebuild every language including Python under v2; append syntax matches to v1; retain Python v1 and publish a separately validated non-Python delta with explicit resolution uncertainty.
+- **Decision and rationale:** Preserve MG2A v1 as authoritative for Python. Emit only Shell, JavaScript, and TypeScript operations under `mg2a_multilang_operations_v2`, requiring language-aware command/import/global resolution, explicit shadow/dynamic states, stable provenance, and a merge/comparison contract.
+- **Consequences:** Downstream stages are not regenerated automatically. More language coverage becomes available without duplicate Python evidence, but operation candidates remain static evidence and require separate MG2B/MG3 versions plus independent MG4 annotations before supervised claims.
+- **Evidence:** `docs/graph_mg2a_multilang_methodology.md`; `docs/graph_mg2_multilang_migration_plan.md`; `src/auditor/graph/mg2a_multilang_*.py`; `tests/test_graph_mg2a_multilang.py`.
+
+## DEC-2026-025 — Publish MG2B multilingual v2 as a conservative non-Python dataflow delta
+- **Date:** 2026-10-23
+- **Status:** Proposed; implementation, synthetic tests, representative trial, Full build, and independent validation complete
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** MG2A multilingual v2 exposes 186,077 Shell/JavaScript/TypeScript operation candidates, but source/sink co-occurrence does not establish a data relationship and MG1 v2.1 does not retain complete expression arguments or identifier-use nodes.
+- **Options considered:** Pair co-occurring operations; mutate Python MG2B v1; infer flows only from retained containment; publish a separate non-Python delta that reparses only manifest-bound hashed source bytes and grounds every endpoint in MG2A.
+- **Decision and rationale:** Preserve Python MG2B v1 and publish `mg2b_multilang_flows_v2`. Require exact MG1 v2.1/MG2A v2 provenance, inert Tree-sitter parsing, same-file intraprocedural evidence, source-specific propagation paths, deterministic IDs, explicit budgets, and uncertainty preservation. Missing flows remain coverage outcomes, not negatives or safety evidence.
+- **Consequences:** Shell/JS/TS candidates can be reviewed and later integrated without changing v1 consumers. General interprocedural, callback/promise, cross-file, complete alias/property, implicit, and complete Shell expansion flows remain unsupported. MG2 Integration v2 must bind v1 and v2 explicitly before MG3 v2; current MG3/MG4/MG5 remain unchanged.
+- **Evidence:** `docs/graph_mg2b_multilang_methodology.md`; `src/auditor/graph/mg2b_multilang_*.py`; `tests/test_graph_mg2b_multilang.py`; `results/graph/mg2b_multilang_trial_v2/`; `results/graph/mg2b_multilang_full_v2/`.
+
+## DEC-2026-026 — Integrate multilingual MG2 as hashed base plus provenance-preserving deltas
+- **Date:** 2026-10-23
+- **Status:** Proposed; implementation, dedicated tests, representative trial, Full build, and independent Full validation complete
+- **Owner:** TBD
+- **Supersedes:** None; preserves `mg3_input_interface_v1` for existing consumers
+- **Context:** MG3 v2 needs one coherent view over MG1 v2.1, Python MG2A/B v1, non-Python MG2A/B v2, and compatible MG2C evidence. Python v1 AST IDs differ from MG1 v2.1 IDs, while duplicating the two-million-node structural graph would add storage without new evidence.
+- **Options considered:** Rebuild Python under multilingual v2; join by path/line heuristics; physically concatenate every base and delta table; publish a hash-bound zero-copy base plus canonical operation/flow/evidence tables and an explicit exact-evidence AST mapping.
+- **Decision and rationale:** Publish `mg2_unified_multilang_graph_v2` and `mg3_multilang_input_interface_v2`. Preserve source operation/flow IDs and origin, map Python AST endpoints only by exact case/path/full-span/evidence identity, materialize only integration deltas, retain ordered evidence and uncertainty, and represent absent trusted policy as unavailable rather than safe.
+- **Consequences:** MG3 v2 can consume one deterministic multilingual contract without altering v1 or duplicating MG1. Consumers must retain the referenced source artifacts and verify hashes. Python evidence has source-specific detail, MG2C remains Python-only/no-policy in the available Full run, TypeScript has operation but no observed Full flow coverage, and no MG2 field is an edge label or risk prediction.
+- **Evidence:** `docs/graph_mg2_integration.md`; `src/auditor/graph/mg2_integration_multilang_*.py`; `tests/test_graph_mg2_integration_multilang.py`; `results/graph/mg2_unified_multilang_trial_v2/`; `results/graph/mg2_unified_multilang_full_v2/`.
+
+## DEC-2026-027 — Keep SEM1 infrastructure synthetic, content-minimized, and separate from MG2
+- **Date:** 2026-10-24
+- **Status:** Proposed; infrastructure implemented and mock-validated, live validation TBD
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Semantic-model connectivity needs reproducible orchestration and observability before any untrusted benchmark content is transmitted to an external service.
+- **Options considered:** Send benchmark samples during infrastructure setup; use an unconstrained agent loop; validate only a deterministic benign request with metadata-only persistence.
+- **Decision and rationale:** Implement a fixed LangGraph smoke-test workflow using synthetic input, authenticated transport, bounded retries/concurrency, content-free checkpoints/artifacts, and optional metadata-only LangSmith traces.
+- **Consequences:** SEM0/SEM1 can validate infrastructure without creating semantic findings or modifying MG2. Live Kaggle compatibility, data-transfer approval, prompt contracts, and SEM2 evaluation remain TBD.
+- **Evidence:** `docs/semantic_sem0_sem1.md`; `notebooks/llmhosting_sem0_sanitized.ipynb`; `src/auditor/semantic/`; `tests/test_semantic_*.py`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD
