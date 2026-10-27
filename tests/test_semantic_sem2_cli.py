@@ -15,7 +15,9 @@ class Sem2CliTests(unittest.TestCase):
 
     def test_help_lists_sem2_commands(self):
         result = self._run("--help")
-        self.assertEqual(result.returncode, 0); self.assertIn("run-sem2", result.stdout); self.assertIn("extract-claims", result.stdout)
+        self.assertEqual(result.returncode, 0)
+        for command in ("run-sem2", "extract-claims", "plan-sem2-batches", "run-sem2-batch", "inspect-sem2-progress", "merge-sem2-claims"):
+            self.assertIn(command, result.stdout)
 
     def test_live_or_mock_must_be_explicit(self):
         result = self._run("extract-claims", "--benchmark-root", ".", "--case-ids-file", "ids.txt", "--output-dir", "out")

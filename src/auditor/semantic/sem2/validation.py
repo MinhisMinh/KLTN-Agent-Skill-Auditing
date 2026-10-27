@@ -28,6 +28,12 @@ def validate_sem2_run(run_dir: Path, *, benchmark_root: Path | None = None, mg2_
     try: contract = json.loads((root / "sem3_input_contract.json").read_text(encoding="utf-8"))
     except Exception: errors.append("invalid_sem3_contract")
     if manifest and manifest.get("schema_version") != SEM2_SCHEMA_VERSION: errors.append("schema_version_mismatch")
+    for name, metadata in (manifest.get("auxiliary_files", {}).items() if manifest else ()):
+        path = root / name
+        if not path.is_file():
+            errors.append(f"missing_auxiliary_file:{name}")
+        elif metadata.get("sha256") != sha256_file(path) or metadata.get("size_bytes") != path.stat().st_size:
+            errors.append(f"auxiliary_file_mismatch:{name}")
     rows: dict[str, list[dict[str, Any]]] = {}
     for name, schema in TABLE_SCHEMAS.items():
         path = root / name
@@ -45,11 +51,17 @@ def validate_sem2_run(run_dir: Path, *, benchmark_root: Path | None = None, mg2_
         except Exception:
             errors.append(f"invalid_parquet:{name}")
     documents = {row["case_id"]: row for row in rows.get("document_inventory.parquet", [])}
+    selected_cases = manifest.get("selection", {}).get("case_ids", []) if manifest else []
+    if len(selected_cases) != len(set(selected_cases)) or set(selected_cases) != set(documents):
+        errors.append("manifest_document_selection_mismatch")
     claims = rows.get("semantic_claims.parquet", [])
     evidence = rows.get("evidence_candidates.parquet", [])
     links = rows.get("claim_evidence_candidates.parquet", [])
     claim_ids = [row["claim_id"] for row in claims]
     evidence_ids = [row["evidence_candidate_id"] for row in evidence]
+    run_rows = rows.get("extraction_runs.parquet", [])
+    if manifest.get("completion_status") == "COMPLETED" and any(row["status"] != "SUCCEEDED" for row in run_rows):
+        errors.append("false_complete_status")
     if len(claim_ids) != len(set(claim_ids)): errors.append("duplicate_claim_id")
     if len(evidence_ids) != len(set(evidence_ids)): errors.append("duplicate_evidence_candidate_id")
     claim_by_id = {row["claim_id"]: row for row in claims}
@@ -74,6 +86,10 @@ def validate_sem2_run(run_dir: Path, *, benchmark_root: Path | None = None, mg2_
     if benchmark_root is not None and documents:
         selected = sorted(documents)
         loaded = {doc.case_id: doc for doc in load_documents(benchmark_root, selected)}
+        for case_id, inventory in documents.items():
+            source = loaded.get(case_id)
+            if source is None or source.document_sha256 != inventory.get("document_sha256"):
+                errors.append("source_document_hash_mismatch")
         for claim in claims:
             doc = loaded.get(claim["case_id"])
             if doc is None or doc.content is None: errors.append("source_document_unavailable"); continue

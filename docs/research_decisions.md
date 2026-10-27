@@ -284,6 +284,17 @@
 - **Consequences:** SEM2 is reproducible and reviewable without manufacturing labels. Semantic completeness/precision and contradiction judgments remain unevaluated. A real MG2-linked run requires restoration of every manifest-bound upstream artifact.
 - **Evidence:** `docs/semantic_sem2_methodology.md`; `src/auditor/semantic/sem2/`; `tests/test_semantic_sem2_*.py`; `results/semantic/sem2_claims_pilot_v1/`.
 
+## DEC-2026-029 — Bind SEM2 reuse to validated source segments and extraction identity
+- **Date:** 2026-10-27
+- **Status:** Proposed; implementation and deterministic fault-injection validation complete
+- **Owner:** TBD
+- **Supersedes:** None; legacy case-level checkpoints remain recognizable but are not trusted as segment cache entries
+- **Context:** Time-limited Kaggle sessions make case-level caching costly and unsafe when failures, source changes, or model/prompt/configuration changes occur.
+- **Options considered:** Reuse every case-level record; cache raw responses; checkpoint only validated segments under a complete source/model/prompt/schema/inference identity.
+- **Decision and rationale:** Use `sem2_checkpoint_v2`, transactional segment records, strict cached-claim revalidation, immutable deterministic plans, independently validated batches, and an offline no-LLM merge.
+- **Consequences:** Completed segments can resume without repeat calls, while failed or identity-mismatched records cannot masquerade as successes. Plans must be regenerated when extraction identity changes, and SQLite remains a single-workstation rather than distributed-worker coordination mechanism.
+- **Evidence:** `docs/semantic_sem2_full_run.md`; `src/auditor/semantic/sem2/checkpoint.py`; `src/auditor/semantic/sem2/full_run.py`; `tests/test_semantic_sem2_full_run.py`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

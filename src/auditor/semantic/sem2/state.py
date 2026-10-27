@@ -20,3 +20,8 @@ class Sem2State(TypedDict, total=False):
     benchmark_provenance: dict[str, Any]
     _evidence_counts: dict[str, dict[str, Any]]
     trace_status: str
+    extraction_fingerprint: str
+    segment_status: list[dict[str, Any]]
+    progress: dict[str, Any]
+    completion_status: str
+    batch_context: dict[str, Any]

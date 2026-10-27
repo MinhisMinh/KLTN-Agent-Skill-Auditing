@@ -89,6 +89,46 @@ def validate_claim_payload(payload_text: str, document: Document, segment: Segme
     return [deduped[key] for key in sorted(deduped)]
 
 
+def validate_cached_claims(
+    claims: list[dict[str, Any]], document: Document, segment: Segment,
+    *, model_id: str,
+) -> bool:
+    """Revalidate persisted normalized claims against current source bytes."""
+    if document.content is None or not isinstance(claims, list):
+        return False
+    lines = document.content.splitlines()
+    seen: set[str] = set()
+    for row in claims:
+        if not isinstance(row, dict):
+            return False
+        required = {
+            "claim_id", "case_id", "document_path", "claim_category", "claim_text",
+            "normalized_action", "modality", "polarity", "source_line_start",
+            "source_line_end", "source_excerpt_sha256", "model_id", "prompt_version",
+            "schema_version", "extraction_status",
+        }
+        if not required.issubset(row):
+            return False
+        if row["case_id"] != document.case_id or row["document_path"] != document.document_path:
+            return False
+        if row["model_id"] != model_id or row["prompt_version"] != PROMPT_VERSION:
+            return False
+        if row["schema_version"] != CLAIM_SCHEMA_VERSION or row["extraction_status"] != "VALIDATED":
+            return False
+        start, end = row["source_line_start"], row["source_line_end"]
+        if not isinstance(start, int) or not isinstance(end, int):
+            return False
+        if start < segment.start_line or end > segment.end_line or end < start:
+            return False
+        excerpt = "\n".join(lines[start - 1:end])
+        if hashlib.sha256(excerpt.encode("utf-8")).hexdigest() != row["source_excerpt_sha256"]:
+            return False
+        if stable_claim_id(row) != row["claim_id"] or row["claim_id"] in seen:
+            return False
+        seen.add(row["claim_id"])
+    return True
+
+
 def _classify(line: str) -> tuple[str, str] | None:
     lower = line.casefold()
     if any(term in lower for term in ("ignore previous", "system prompt", "you are chatgpt", "assistant:")):
@@ -156,6 +196,43 @@ class MockClaimClient:
         return {"content": content, "model": self.config.model, "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}, "latency_ms": 0.0, "attempts": 1}
 
 
+def extract_segment(document: Document, segment: Segment, config: SemanticConfig, client: SemanticClient) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Extract one independently checkpointable segment."""
+    started = time.perf_counter()
+    response: dict[str, Any] | None = None
+    try:
+        response = client.invoke(build_messages(
+            document.case_id, document.document_path, segment.start_line,
+            segment.end_line, segment.numbered_text,
+        ))
+        if response.get("model") != config.model:
+            raise ClaimValidationError("model identity mismatch")
+        usage = response.get("usage", {})
+        method = "mock_deterministic_llm" if config.mock else "live_openai_compatible_llm"
+        claims = validate_claim_payload(
+            response["content"], document, segment,
+            model_id=config.model, method=method,
+        )
+        return claims, {
+            "status": "SUCCEEDED", "attempt_count": int(response.get("attempts", 0)),
+            "latency_ms": float(response.get("latency_ms") or ((time.perf_counter() - started) * 1000)),
+            "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+            "completion_tokens": int(usage.get("completion_tokens") or 0),
+            "error_category": None,
+        }
+    except (ClientFailure, ClaimValidationError, KeyError, TypeError) as exc:
+        category = exc.category if isinstance(exc, ClientFailure) else type(exc).__name__
+        attempts = exc.attempts if isinstance(exc, ClientFailure) else int((response or {}).get("attempts", 0))
+        usage = (response or {}).get("usage", {})
+        return [], {
+            "status": "FAILED", "attempt_count": attempts,
+            "latency_ms": (time.perf_counter() - started) * 1000,
+            "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+            "completion_tokens": int(usage.get("completion_tokens") or 0),
+            "error_category": category,
+        }
+
+
 def extract_document(document: Document, config: SemanticConfig, client: SemanticClient, *, max_segment_tokens: int = 5000) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     segments = segment_document(document, max_segment_tokens=max_segment_tokens)
     started = time.perf_counter()
@@ -163,15 +240,18 @@ def extract_document(document: Document, config: SemanticConfig, client: Semanti
     attempts = prompt_tokens = completion_tokens = 0
     try:
         for segment in segments:
-            response = client.invoke(build_messages(document.case_id, document.document_path, segment.start_line, segment.end_line, segment.numbered_text))
-            if response.get("model") != config.model:
-                raise ClaimValidationError("model identity mismatch")
-            attempts += int(response.get("attempts", 0))
-            usage = response.get("usage", {})
-            prompt_tokens += int(usage.get("prompt_tokens") or 0)
-            completion_tokens += int(usage.get("completion_tokens") or 0)
-            method = "mock_deterministic_llm" if config.mock else "live_openai_compatible_llm"
-            all_claims.extend(validate_claim_payload(response["content"], document, segment, model_id=config.model, method=method))
+            segment_claims, result = extract_segment(document, segment, config, client)
+            attempts += result["attempt_count"]
+            prompt_tokens += result["prompt_tokens"]
+            completion_tokens += result["completion_tokens"]
+            if result["status"] != "SUCCEEDED":
+                return [], {
+                    "status": "FAILED", "segment_count": len(segments),
+                    "attempt_count": attempts, "latency_ms": (time.perf_counter() - started) * 1000,
+                    "prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens,
+                    "error_category": result["error_category"],
+                }
+            all_claims.extend(segment_claims)
         deduped = {row["claim_id"]: row for row in all_claims}
         return [deduped[key] for key in sorted(deduped)], {
             "status": "SUCCEEDED", "segment_count": len(segments), "attempt_count": attempts,

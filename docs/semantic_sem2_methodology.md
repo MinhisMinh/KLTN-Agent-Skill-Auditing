@@ -109,3 +109,5 @@ For claims-only connectivity before MG2 restoration, use `extract-claims --live`
 The token proxy is approximate. Exact-span grounding constrains hallucination but does not establish extraction completeness or correctness. Lexical retrieval is uncalibrated, and MG2 coverage limits remain. Mock success is fixture-level evidence. The SEM1 live success proves one benign request, not SEM2 accuracy.
 
 SEM3 can consume the contract after the MG2 source chain is restored, a bounded live SEM2 run validates, and claims/candidates receive independent review. SEM3 must remain separately versioned.
+
+Full-corpus batching, segment-level resume, interruption recovery, and offline merging are specified in `docs/semantic_sem2_full_run.md`.
