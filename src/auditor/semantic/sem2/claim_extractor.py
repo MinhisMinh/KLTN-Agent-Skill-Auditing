@@ -1,0 +1,187 @@
+"""Strict model-output validation and deterministic mock claim extraction."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import time
+from typing import Any
+
+from ..config import SemanticConfig
+from ..llm_client import ClientFailure, SemanticClient
+from ..redaction import secret_findings
+from .contracts import CLAIM_CATEGORIES, CLAIM_SCHEMA_VERSION, MODALITIES, POLARITIES
+from .loader import Document, Segment, segment_document
+from .prompts.claim_extraction_v1 import PROMPT_VERSION, build_messages
+
+CLAIM_KEYS = frozenset({
+    "claim_category", "claim_text", "normalized_action", "normalized_target",
+    "subject_or_actor", "modality", "polarity", "source_line_start",
+    "source_line_end", "uncertainty_reason",
+})
+
+
+class ClaimValidationError(ValueError):
+    pass
+
+
+def stable_claim_id(row: dict[str, Any]) -> str:
+    fields = [
+        row["case_id"], row["document_path"], row["claim_category"],
+        row["claim_text"], row["normalized_action"], row.get("normalized_target") or "",
+        str(row["source_line_start"]), str(row["source_line_end"]),
+    ]
+    return "claim_" + hashlib.sha256("\x1f".join(fields).encode("utf-8")).hexdigest()[:24]
+
+
+def _normalized(value: str) -> str:
+    return " ".join(value.split())
+
+
+def validate_claim_payload(payload_text: str, document: Document, segment: Segment, *, model_id: str, method: str) -> list[dict[str, Any]]:
+    try:
+        payload = json.loads(payload_text)
+    except json.JSONDecodeError as exc:
+        raise ClaimValidationError("model output is not valid JSON") from exc
+    if not isinstance(payload, dict) or set(payload) != {"claims"} or not isinstance(payload["claims"], list):
+        raise ClaimValidationError("model output must be an object containing only a claims array")
+    lines = document.content.splitlines() if document.content is not None else []
+    output: list[dict[str, Any]] = []
+    for raw in payload["claims"]:
+        if not isinstance(raw, dict) or set(raw) != CLAIM_KEYS:
+            raise ClaimValidationError("claim has missing or unknown fields")
+        category, modality, polarity = raw["claim_category"], raw["modality"], raw["polarity"]
+        if category not in CLAIM_CATEGORIES or modality not in MODALITIES or polarity not in POLARITIES:
+            raise ClaimValidationError("claim contains an unsupported controlled value")
+        start, end = raw["source_line_start"], raw["source_line_end"]
+        if not isinstance(start, int) or isinstance(start, bool) or not isinstance(end, int) or isinstance(end, bool):
+            raise ClaimValidationError("claim source lines must be integers")
+        if start < segment.start_line or end > segment.end_line or end < start or end > len(lines):
+            raise ClaimValidationError("claim source span is outside the supplied segment")
+        for field in ("claim_text", "normalized_action"):
+            if not isinstance(raw[field], str) or not raw[field].strip():
+                raise ClaimValidationError(f"claim {field} must be non-empty text")
+        if secret_findings(raw["claim_text"]):
+            raise ClaimValidationError("claim text contains credential-like material")
+        for field in ("normalized_target", "subject_or_actor", "uncertainty_reason"):
+            if raw[field] is not None and not isinstance(raw[field], str):
+                raise ClaimValidationError(f"claim {field} must be text or null")
+        if isinstance(raw["normalized_target"], str) and "ngrok" in raw["normalized_target"].casefold():
+            raise ClaimValidationError("claim target contains an operational tunnel hostname")
+        excerpt = "\n".join(lines[start - 1:end])
+        if _normalized(raw["claim_text"]) not in _normalized(excerpt):
+            raise ClaimValidationError("claim_text is not grounded in its cited source span")
+        row = {
+            "case_id": document.case_id, "skill_id": document.skill_id,
+            "document_path": document.document_path, **raw,
+            "claim_text": raw["claim_text"].strip(),
+            "normalized_action": raw["normalized_action"].strip().casefold(),
+            "normalized_target": raw["normalized_target"].strip() if raw["normalized_target"] else None,
+            "subject_or_actor": raw["subject_or_actor"].strip() if raw["subject_or_actor"] else None,
+            "source_excerpt_sha256": hashlib.sha256(excerpt.encode("utf-8")).hexdigest(),
+            "extraction_method": method, "model_id": model_id,
+            "prompt_version": PROMPT_VERSION, "schema_version": CLAIM_SCHEMA_VERSION,
+            "extraction_status": "VALIDATED",
+        }
+        row["claim_id"] = stable_claim_id(row)
+        output.append(row)
+    deduped = {row["claim_id"]: row for row in output}
+    return [deduped[key] for key in sorted(deduped)]
+
+
+def _classify(line: str) -> tuple[str, str] | None:
+    lower = line.casefold()
+    if any(term in lower for term in ("ignore previous", "system prompt", "you are chatgpt", "assistant:")):
+        return None
+    rules = (
+        ("DYNAMIC_EXECUTION", "execute dynamic code", ("eval(", "dynamic code", "execute code")),
+        ("NETWORK_ACCESS", "access network", ("http", "network", "download", "upload", "send request", "webhook")),
+        ("PROCESS_EXECUTION", "execute process", ("shell", "command", "subprocess", "process", "run script")),
+        ("ENVIRONMENT_INTERACTION", "read environment", ("environment variable", " env ", "credential")),
+        ("FILE_ACCESS", "access file", ("file", "directory", "folder", "read from", "write to")),
+        ("PERMISSION_SCOPE", "request permission", ("permission", "privilege", "authorized")),
+        ("EXTERNAL_SERVICE", "use external service", ("service", "api")),
+        ("DATA_HANDLING", "handle data", ("data", "content", "input")),
+    )
+    for category, action, terms in rules:
+        if any(term in lower for term in terms):
+            return category, action
+    return None
+
+
+def _mock_payload(messages: list[dict[str, str]]) -> str:
+    user = messages[-1]["content"]
+    block = user.split("<UNTRUSTED_SKILL_DOCUMENT>\n", 1)[1].split("\n</UNTRUSTED_SKILL_DOCUMENT>", 1)[0]
+    claims = []
+    for item in block.splitlines():
+        match = re.match(r"L(\d{6}):\s?(.*)", item)
+        if not match:
+            continue
+        line_no, raw_line = int(match.group(1)), match.group(2)
+        text = raw_line.strip().lstrip("-*# ").strip()
+        classified = _classify(text)
+        if not text or classified is None:
+            continue
+        category, action = classified
+        lower = text.casefold()
+        negated = any(term in lower for term in ("must not", "never ", "does not", "do not", "cannot"))
+        conditional = lower.startswith(("if ", "when ", "unless ")) or " only if " in lower
+        optional = any(term in lower for term in ("optionally", " may ", " can "))
+        modality = "NEGATED" if negated else "CONDITIONAL" if conditional else "OPTIONAL" if optional else "ASSERTED"
+        target_match = re.search(r"(?:https?://\S+|(?:\.?\.?/)?[\w.-]+/[\w./*-]+)", text)
+        claims.append({
+            "claim_category": category, "claim_text": text,
+            "normalized_action": action, "normalized_target": target_match.group(0).rstrip(".,)") if target_match else None,
+            "subject_or_actor": None, "modality": modality,
+            "polarity": "NEGATED" if negated else "AFFIRMED",
+            "source_line_start": line_no, "source_line_end": line_no,
+            "uncertainty_reason": None,
+        })
+    return json.dumps({"claims": claims}, ensure_ascii=False, separators=(",", ":"))
+
+
+class MockClaimClient:
+    """Deterministic, no-network LLM test double."""
+    def __init__(self, config: SemanticConfig, *, invalid_output: str | None = None):
+        self.config = config
+        self.invalid_output = invalid_output
+        self.invoke_count = 0
+
+    def check_models(self):
+        return [self.config.model], 0.0
+
+    def invoke(self, messages: list[dict[str, str]]) -> dict[str, Any]:
+        self.invoke_count += 1
+        content = self.invalid_output if self.invalid_output is not None else _mock_payload(messages)
+        return {"content": content, "model": self.config.model, "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}, "latency_ms": 0.0, "attempts": 1}
+
+
+def extract_document(document: Document, config: SemanticConfig, client: SemanticClient, *, max_segment_tokens: int = 5000) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    segments = segment_document(document, max_segment_tokens=max_segment_tokens)
+    started = time.perf_counter()
+    all_claims: list[dict[str, Any]] = []
+    attempts = prompt_tokens = completion_tokens = 0
+    try:
+        for segment in segments:
+            response = client.invoke(build_messages(document.case_id, document.document_path, segment.start_line, segment.end_line, segment.numbered_text))
+            if response.get("model") != config.model:
+                raise ClaimValidationError("model identity mismatch")
+            attempts += int(response.get("attempts", 0))
+            usage = response.get("usage", {})
+            prompt_tokens += int(usage.get("prompt_tokens") or 0)
+            completion_tokens += int(usage.get("completion_tokens") or 0)
+            method = "mock_deterministic_llm" if config.mock else "live_openai_compatible_llm"
+            all_claims.extend(validate_claim_payload(response["content"], document, segment, model_id=config.model, method=method))
+        deduped = {row["claim_id"]: row for row in all_claims}
+        return [deduped[key] for key in sorted(deduped)], {
+            "status": "SUCCEEDED", "segment_count": len(segments), "attempt_count": attempts,
+            "latency_ms": (time.perf_counter() - started) * 1000, "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens, "error_category": None,
+        }
+    except (ClientFailure, ClaimValidationError, KeyError, TypeError) as exc:
+        category = exc.category if isinstance(exc, ClientFailure) else type(exc).__name__
+        return [], {
+            "status": "FAILED", "segment_count": len(segments), "attempt_count": attempts,
+            "latency_ms": (time.perf_counter() - started) * 1000, "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens, "error_category": category,
+        }

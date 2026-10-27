@@ -1,0 +1,4 @@
+# Deterministic infrastructure pilot only; selected by ascending case_id, without labels.
+case_00000
+case_00001
+case_00002

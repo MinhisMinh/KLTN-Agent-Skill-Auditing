@@ -273,6 +273,17 @@
 - **Consequences:** SEM0/SEM1 can validate infrastructure without creating semantic findings or modifying MG2. Live Kaggle compatibility, data-transfer approval, prompt contracts, and SEM2 evaluation remain TBD.
 - **Evidence:** `docs/semantic_sem0_sem1.md`; `notebooks/llmhosting_sem0_sanitized.ipynb`; `src/auditor/semantic/`; `tests/test_semantic_*.py`.
 
+## DEC-2026-028 — Separate grounded semantic claims from deterministic MG2 retrieval candidates
+- **Date:** 2026-10-27
+- **Status:** Proposed; implementation and synthetic validation complete, live/full pilot blocked
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** LLM-derived intended-behavior claims and static MG2 evidence have different uncertainty and provenance. Missing evidence cannot establish safety, and retrieval overlap cannot establish contradiction.
+- **Options considered:** Ask the model for direct risk labels; treat every claim/evidence overlap as alignment; publish exact-span claims and transparent case-scoped retrieval hypotheses for later adjudication.
+- **Decision and rationale:** Use `sem2_claims_v1` plus `sem2_claim_evidence_candidates_v1`, strict source-span validation, deterministic post-validation IDs, preserved MG2 statuses, explicit no-match rows, and a versioned SEM3 handoff.
+- **Consequences:** SEM2 is reproducible and reviewable without manufacturing labels. Semantic completeness/precision and contradiction judgments remain unevaluated. A real MG2-linked run requires restoration of every manifest-bound upstream artifact.
+- **Evidence:** `docs/semantic_sem2_methodology.md`; `src/auditor/semantic/sem2/`; `tests/test_semantic_sem2_*.py`; `results/semantic/sem2_claims_pilot_v1/`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

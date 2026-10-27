@@ -28,8 +28,18 @@ from .tracing import emit_metadata_trace
 from .validation import sha256_file, validate_run
 
 
-PROMPT = "Reply with a small JSON object containing status='ok' and a short benign smoke-test message. Do not use tools."
+PROMPT = """You are validating an LLM inference endpoint.
 
+Return exactly one valid JSON object with this structure:
+{"status": "ok", "message": "SEM1 smoke test successful"}
+
+Rules:
+- Output ONLY the JSON object.
+- Do not use Markdown code fences.
+- Do not include explanations or extra text.
+- Use double quotes for all JSON keys and strings.
+- Do not call tools.
+"""
 
 def _package_version(name: str) -> str | None:
     try:

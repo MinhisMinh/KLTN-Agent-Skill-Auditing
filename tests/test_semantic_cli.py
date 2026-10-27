@@ -9,8 +9,8 @@ from pathlib import Path
 
 
 class SemanticCliTests(unittest.TestCase):
-    def _run(self, *args: str):
-        return subprocess.run([sys.executable, "-m", "auditor.semantic", *args], capture_output=True, text=True, timeout=30)
+    def _run(self, *args: str, cwd: str | None = None):
+        return subprocess.run([sys.executable, "-m", "auditor.semantic", *args], capture_output=True, text=True, timeout=30, cwd=cwd)
 
     def test_mock_health(self):
         result = self._run("check-health", "--mock")
@@ -25,9 +25,10 @@ class SemanticCliTests(unittest.TestCase):
             self.assertEqual((built.returncode, checked.returncode), (0, 0), built.stderr + checked.stderr)
 
     def test_live_placeholder_fails_without_secret_echo(self):
-        result = self._run("check-health")
-        self.assertEqual(result.returncode, 2)
-        self.assertNotIn("replace-me", result.stdout)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self._run("check-health", cwd=tmp)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("replace-me", result.stdout)
 
     def test_mock_failure_nonzero(self):
         with tempfile.TemporaryDirectory() as tmp:

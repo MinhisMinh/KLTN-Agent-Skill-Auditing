@@ -1,6 +1,6 @@
 # SEM0 + SEM1 infrastructure pilot
 
-**Status (2026-10-24):** implementation and offline mock validation are local. Live Kaggle, ngrok, vLLM, GPU, and LangSmith behavior remain **TBD** until an authorized run is recorded. This infrastructure does not analyze SkillTrustBench content and does not change MG1/MG2 artifacts.
+**Status (updated 2026-10-27):** implementation and offline mock validation are local. **OBSERVED:** `results/semantic/sem1_qwen14b_live_v2` records a successful, independently valid single smoke request to `Qwen/Qwen2.5-Coder-14B-Instruct-AWQ`. This establishes endpoint connectivity only; GPU compatibility details, LangSmith live tracing, and semantic-auditing accuracy remain **TBD**. This infrastructure does not analyze SkillTrustBench content and does not change MG1/MG2 artifacts.
 
 ## Scope and safety boundary
 
