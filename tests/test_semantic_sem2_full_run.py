@@ -25,22 +25,22 @@ class InterruptingClient(MockClaimClient):
     def __init__(self, config, interrupt_at: int):
         super().__init__(config); self.interrupt_at = interrupt_at
 
-    def invoke(self, messages):
+    def invoke(self, messages, **kwargs):
         if self.invoke_count + 1 == self.interrupt_at:
             self.invoke_count += 1
             raise KeyboardInterrupt("simulated Kaggle disconnect")
-        return super().invoke(messages)
+        return super().invoke(messages, **kwargs)
 
 
 class FailingCallClient(MockClaimClient):
     def __init__(self, config, fail_at: int):
         super().__init__(config); self.fail_at = fail_at
 
-    def invoke(self, messages):
+    def invoke(self, messages, **kwargs):
         if self.invoke_count + 1 == self.fail_at:
             self.invoke_count += 1
             raise ClientFailure("unreachable", "simulated disconnect", True, 1)
-        return super().invoke(messages)
+        return super().invoke(messages, **kwargs)
 
 
 class Sem2FullRunTests(unittest.TestCase):
@@ -123,6 +123,12 @@ class Sem2FullRunTests(unittest.TestCase):
                          config=self.config, mode="claims_only", checkpoint_path=checkpoint,
                          run_id=run_id, client=schema_client)
             self.assertGreater(schema_client.invoke_count, 0)
+            decoding_client = MockClaimClient(self.config)
+            with patch("auditor.semantic.sem2.workflow.structured_output_identity", return_value={"version": "changed"}):
+                run_sem2(benchmark_root=benchmark, case_ids=["case_a"], output_dir=root / "decoding",
+                         config=self.config, mode="claims_only", checkpoint_path=checkpoint,
+                         run_id=run_id, client=decoding_client)
+            self.assertGreater(decoding_client.invoke_count, 0)
 
     def test_interrupted_multisegment_resume_starts_at_incomplete_segment(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -187,13 +193,18 @@ class Sem2FullRunTests(unittest.TestCase):
             root = Path(tmp); _, plan = self._plan(root)
             path = plan / "plan_manifest.json"
             manifest = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["schema_version"], "sem2_batch_plan_v5")
+            self.assertEqual(manifest["structured_output"]["transport_mode"], "guided_json_vllm")
+            self.assertEqual(manifest["structured_output"]["parameter"], "guided_json")
             manifest["prompt"]["content_sha256"] = "0" * 64
             manifest["claim_schema_version"] = "different"
+            manifest["structured_output"]["json_schema_sha256"] = "0" * 64
             path.write_text(json.dumps(manifest), encoding="utf-8")
             validation = validate_batch_plan(plan)
             self.assertEqual(validation["status"], "invalid")
             self.assertIn("plan_prompt_mismatch", validation["errors"])
             self.assertIn("plan_claim_schema_mismatch", validation["errors"])
+            self.assertIn("plan_structured_output_mismatch", validation["errors"])
 
     def test_batch_repeat_is_validated_and_skips_all_calls(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -27,7 +27,7 @@ class Sem2DiagnosticTests(unittest.TestCase):
 
     def _claim(self, **changes):
         claim = {
-            "claim_category": "FILE_ACCESS", "claim_text": "Reads files from ./input.txt.",
+            "claim_category": "FILE_ACCESS",
             "normalized_action": "read file", "normalized_target": "./input.txt",
             "subject_or_actor": None, "modality": "ASSERTED", "polarity": "AFFIRMED",
             "source_line_start": 2, "source_line_end": 2, "uncertainty_reason": None,
@@ -72,19 +72,18 @@ class Sem2DiagnosticTests(unittest.TestCase):
             self.assertEqual(error.code, "INVALID_SOURCE_SPAN")
             self.assertEqual(error.metadata["source_line_start"], 999)
 
-    def test_ungrounded_claim_text_diagnostic_contains_hashes_not_text(self):
+    def test_model_claim_text_is_rejected_not_repaired_or_persisted(self):
         with tempfile.TemporaryDirectory() as tmp:
             invented = "invented private material"
             error = self._error(self._document(Path(tmp)), json.dumps({"claims": [self._claim(claim_text=invented)]}))
-            self.assertEqual(error.code, "UNGROUNDED_CLAIM_TEXT")
+            self.assertEqual(error.code, "INVALID_CLAIM_FIELDS")
             self.assertNotIn(invented, json.dumps(error.metadata))
-            self.assertEqual(len(error.metadata["claim_text_sha256"]), 64)
 
     def test_sensitive_content_rejected_diagnostic_does_not_persist_value(self):
         text = "# Fixture\nUse Bearer ABCDEFGH for access.\n"
         document = Document("case_sensitive", None, "case_sensitive/SKILL.md", "directory", "LOADED", text,
                             "a" * 64, len(text.encode()), len(text), 2, 10, None)
-        claim = self._claim(claim_text="Use Bearer ABCDEFGH for access.", source_line_start=2, source_line_end=2,
+        claim = self._claim(source_line_start=2, source_line_end=2,
                             normalized_target=None)
         error = self._error(document, json.dumps({"claims": [claim]}))
         self.assertEqual(error.code, "SENSITIVE_CONTENT_REJECTED")
@@ -92,8 +91,8 @@ class Sem2DiagnosticTests(unittest.TestCase):
 
     def test_model_id_mismatch_diagnostic(self):
         class WrongModel(MockClaimClient):
-            def invoke(self, messages):
-                response = super().invoke(messages); response["model"] = "other/model"; return response
+            def invoke(self, messages, **kwargs):
+                response = super().invoke(messages, **kwargs); response["model"] = "other/model"; return response
         with tempfile.TemporaryDirectory() as tmp:
             claims, run = extract_document(self._document(Path(tmp)), self.config, WrongModel(self.config))
             self.assertEqual(claims, [])
@@ -102,8 +101,8 @@ class Sem2DiagnosticTests(unittest.TestCase):
 
     def test_output_truncated_requires_finish_reason(self):
         class TokenLimitButStopped(MockClaimClient):
-            def invoke(self, messages):
-                response = super().invoke(messages)
+            def invoke(self, messages, **kwargs):
+                response = super().invoke(messages, **kwargs)
                 response["usage"]["completion_tokens"] = self.config.max_tokens
                 return response
 

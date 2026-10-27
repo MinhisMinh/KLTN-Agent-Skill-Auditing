@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,17 +57,24 @@ class Sem2ClaimTests(unittest.TestCase):
             with self.assertRaises(ClaimValidationError):
                 validate_claim_payload('{"claims":[{"extra":1}]}', doc, segment, model_id="mock", method="mock")
 
-    def test_out_of_span_and_ungrounded_claim_rejected(self):
+    def test_out_of_span_and_model_supplied_paraphrase_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             doc = self._document(Path(tmp)); segment = segment_document(doc)[0]
-            payload = '{"claims":[{"claim_category":"FILE_ACCESS","claim_text":"invented","normalized_action":"read","normalized_target":null,"subject_or_actor":null,"modality":"ASSERTED","polarity":"AFFIRMED","source_line_start":2,"source_line_end":2,"uncertainty_reason":null}]}'
-            with self.assertRaisesRegex(ClaimValidationError, "not grounded"):
-                validate_claim_payload(payload, doc, segment, model_id="mock", method="mock")
+            base = {"claim_category":"FILE_ACCESS","normalized_action":"read","normalized_target":None,
+                    "subject_or_actor":None,"modality":"ASSERTED","polarity":"AFFIRMED",
+                    "source_line_start":999,"source_line_end":999,"uncertainty_reason":None}
+            with self.assertRaises(ClaimValidationError) as outside:
+                validate_claim_payload(json.dumps({"claims":[base]}), doc, segment, model_id="mock", method="mock")
+            self.assertEqual(outside.exception.code, "INVALID_SOURCE_SPAN")
+            base.update(source_line_start=2, source_line_end=2, claim_text="invented paraphrase")
+            with self.assertRaises(ClaimValidationError) as paraphrase:
+                validate_claim_payload(json.dumps({"claims":[base]}), doc, segment, model_id="mock", method="mock")
+            self.assertEqual(paraphrase.exception.code, "INVALID_CLAIM_FIELDS")
 
     def test_model_identity_mismatch_fails_case(self):
         class WrongModel(MockClaimClient):
-            def invoke(self, messages):
-                result = super().invoke(messages); result["model"] = "other/model"; return result
+            def invoke(self, messages, **kwargs):
+                result = super().invoke(messages, **kwargs); result["model"] = "other/model"; return result
         with tempfile.TemporaryDirectory() as tmp:
             claims, run = extract_document(self._document(Path(tmp)), self.config, WrongModel(self.config))
             self.assertEqual(claims, []); self.assertEqual(run["error_category"], "MODEL_ID_MISMATCH")

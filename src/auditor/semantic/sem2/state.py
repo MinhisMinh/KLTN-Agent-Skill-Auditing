@@ -21,6 +21,7 @@ class Sem2State(TypedDict, total=False):
     _evidence_counts: dict[str, dict[str, Any]]
     trace_status: str
     extraction_fingerprint: str
+    structured_output_capability: dict[str, Any]
     segment_status: list[dict[str, Any]]
     progress: dict[str, Any]
     completion_status: str

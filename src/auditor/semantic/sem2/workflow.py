@@ -26,7 +26,11 @@ from .claim_extractor import MockClaimClient, extract_segment, validate_cached_c
 from .contracts import CLAIM_SCHEMA_VERSION, SEM2_SCHEMA_VERSION, SEM3_INTERFACE_VERSION, TABLE_SCHEMAS, TOOL_VERSION
 from .evidence_retriever import retrieve_case_evidence
 from .loader import Document, estimate_tokens, load_documents, segment_document
-from .prompts.claim_extraction_v1 import PROMPT_CONTENT_SHA256, PROMPT_VERSION, SYSTEM_PROMPT
+from .prompts.claim_extraction_v4 import PROMPT_CONTENT_SHA256, PROMPT_VERSION, SYSTEM_PROMPT
+from .structured_output import (
+    probe_expected_payload, probe_json_schema, structured_output_identity,
+    structured_output_request,
+)
 from .state import Sem2State
 from .validation import validate_sem2_run
 
@@ -59,6 +63,7 @@ def inference_fingerprint(config: SemanticConfig, *, max_segment_tokens: int) ->
         "model_id": config.model,
         "prompt_content_sha256": PROMPT_CONTENT_SHA256,
         "prompt_version": PROMPT_VERSION,
+        "structured_output": structured_output_identity(config.structured_output_mode),
         "temperature": config.temperature,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -159,6 +164,7 @@ def _publish(output_dir: Path, state: dict[str, Any], config: SemanticConfig, be
             "benchmark": ({"source_kind": "zip" if benchmark_root.is_file() else "directory", "selected_content_fingerprint": _source_fingerprint(benchmark_root, state["documents"])} if benchmark_root is not None else state["benchmark_provenance"]),
             "mg2_provenance": state.get("mg2_provenance", {"status": "not_used"}),
             "model": {"model_id": config.model, "mock": config.mock, "prompt_version": PROMPT_VERSION, "prompt_content_sha256": PROMPT_CONTENT_SHA256, "temperature": config.temperature, "max_tokens": config.max_tokens},
+            "structured_output": {**structured_output_identity(config.structured_output_mode), "capability_check": state.get("structured_output_capability")},
             "extraction_fingerprint": state.get("extraction_fingerprint"),
             "completion_status": state.get("completion_status", "COMPLETED"),
             "data_handling": "bounded claim text and source hashes; no full documents, prompts, model responses, endpoint URLs, credentials, or chain-of-thought",
@@ -226,6 +232,13 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
     def validate_inputs(state: Sem2State):
         if output_dir.exists(): raise FileExistsError(f"output directory already exists: {output_dir}")
         return {"phase": "inputs_validated"}
+
+    def verify_structured_output_node(state: Sem2State):
+        capability = chosen.verify_structured_output(
+            [structured_output_request(config.structured_output_mode)],
+            probe_schema=probe_json_schema(), expected_payload=probe_expected_payload(),
+        )
+        return {"phase": "structured_output_verified", "structured_output_capability": capability}
 
     def load_node(state: Sem2State):
         docs = load_documents(benchmark_root, state["case_ids"], max_bytes=max_bytes, max_characters=max_characters, max_tokens=max_document_tokens)
@@ -357,12 +370,12 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
     def persist_node(state: Sem2State): return {"phase": "ready_to_persist"}
 
     graph = StateGraph(Sem2State)
-    for name, function in (("validate_inputs", validate_inputs), ("load_documents", load_node), ("extract_claims", extract_node),
+    for name, function in (("validate_inputs", validate_inputs), ("verify_structured_output", verify_structured_output_node), ("load_documents", load_node), ("extract_claims", extract_node),
                            ("validate_claims", validate_claims_node), ("retrieve_mg2_evidence", retrieve_node),
                            ("link_candidates", link_node), ("validate_outputs", validate_outputs_node), ("persist", persist_node)):
         graph.add_node(name, function)
     graph.add_edge(START, "validate_inputs")
-    sequence = ["validate_inputs", "load_documents", "extract_claims", "validate_claims", "retrieve_mg2_evidence", "link_candidates", "validate_outputs", "persist"]
+    sequence = ["validate_inputs", "verify_structured_output", "load_documents", "extract_claims", "validate_claims", "retrieve_mg2_evidence", "link_candidates", "validate_outputs", "persist"]
     for left, right in zip(sequence, sequence[1:]): graph.add_edge(left, right)
     graph.add_edge("persist", END)
     initial: Sem2State = {"run_id": identifier, "phase": "initialized", "mode": mode, "case_ids": sorted(case_ids), "trace_status": "disabled",

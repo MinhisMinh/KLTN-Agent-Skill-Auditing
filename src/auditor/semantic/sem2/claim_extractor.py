@@ -12,10 +12,11 @@ from ..llm_client import ClientFailure, SemanticClient
 from ..redaction import secret_findings
 from .contracts import CLAIM_CATEGORIES, CLAIM_SCHEMA_VERSION, MODALITIES, POLARITIES
 from .loader import Document, Segment, segment_document
-from .prompts.claim_extraction_v1 import PROMPT_VERSION, build_messages
+from .prompts.claim_extraction_v4 import PROMPT_VERSION, build_messages
+from .structured_output import claim_response_json_schema, structured_output_request
 
 CLAIM_KEYS = frozenset({
-    "claim_category", "claim_text", "normalized_action", "normalized_target",
+    "claim_category", "normalized_action", "normalized_target",
     "subject_or_actor", "modality", "polarity", "source_line_start",
     "source_line_end", "uncertainty_reason",
 })
@@ -48,10 +49,6 @@ def stable_claim_id(row: dict[str, Any]) -> str:
         str(row["source_line_start"]), str(row["source_line_end"]),
     ]
     return "claim_" + hashlib.sha256("\x1f".join(fields).encode("utf-8")).hexdigest()[:24]
-
-
-def _normalized(value: str) -> str:
-    return " ".join(value.split())
 
 
 def validate_claim_payload(payload_text: str, document: Document, segment: Segment, *, model_id: str, method: str) -> list[dict[str, Any]]:
@@ -99,15 +96,9 @@ def validate_claim_payload(payload_text: str, document: Document, segment: Segme
                 segment_start_line=segment.start_line, segment_end_line=segment.end_line,
                 document_line_count=len(lines),
             ))
-        for field in ("claim_text", "normalized_action"):
-            if not isinstance(raw[field], str) or not raw[field].strip():
-                raise ClaimValidationError("INVALID_CLAIM_FIELDS", "claim field must be non-empty text", _claim_metadata(
-                    claim_index, field=field, value_type=type(raw[field]).__name__,
-                ))
-        findings = secret_findings(raw["claim_text"])
-        if findings:
-            raise ClaimValidationError("SENSITIVE_CONTENT_REJECTED", "claim text contains credential-like material", _claim_metadata(
-                claim_index, field="claim_text", finding_count=len(findings),
+        if not isinstance(raw["normalized_action"], str) or not raw["normalized_action"].strip():
+            raise ClaimValidationError("INVALID_CLAIM_FIELDS", "claim field must be non-empty text", _claim_metadata(
+                claim_index, field="normalized_action", value_type=type(raw["normalized_action"]).__name__,
             ))
         for field in ("normalized_target", "subject_or_actor", "uncertainty_reason"):
             if raw[field] is not None and not isinstance(raw[field], str):
@@ -119,17 +110,20 @@ def validate_claim_payload(payload_text: str, document: Document, segment: Segme
                 claim_index, field="normalized_target", finding_count=1,
             ))
         excerpt = "\n".join(lines[start - 1:end])
-        if _normalized(raw["claim_text"]) not in _normalized(excerpt):
-            raise ClaimValidationError("UNGROUNDED_CLAIM_TEXT", "claim_text is not grounded in its cited source span", _claim_metadata(
+        if not excerpt.strip():
+            raise ClaimValidationError("INVALID_SOURCE_SPAN", "claim source span contains no supporting text", _claim_metadata(
                 claim_index, source_line_start=start, source_line_end=end,
-                claim_character_count=len(raw["claim_text"]), excerpt_character_count=len(excerpt),
-                claim_text_sha256=hashlib.sha256(raw["claim_text"].encode("utf-8")).hexdigest(),
-                excerpt_sha256=hashlib.sha256(excerpt.encode("utf-8")).hexdigest(),
+                excerpt_character_count=len(excerpt),
+            ))
+        findings = secret_findings(excerpt)
+        if findings:
+            raise ClaimValidationError("SENSITIVE_CONTENT_REJECTED", "anchored source contains credential-like material", _claim_metadata(
+                claim_index, field="source_anchor", finding_count=len(findings),
             ))
         row = {
             "case_id": document.case_id, "skill_id": document.skill_id,
             "document_path": document.document_path, **raw,
-            "claim_text": raw["claim_text"].strip(),
+            "claim_text": excerpt,
             "normalized_action": raw["normalized_action"].strip().casefold(),
             "normalized_target": raw["normalized_target"].strip() if raw["normalized_target"] else None,
             "subject_or_actor": raw["subject_or_actor"].strip() if raw["subject_or_actor"] else None,
@@ -178,6 +172,8 @@ def validate_cached_claims(
         excerpt = "\n".join(lines[start - 1:end])
         if hashlib.sha256(excerpt.encode("utf-8")).hexdigest() != row["source_excerpt_sha256"]:
             return False
+        if row["claim_text"] != excerpt:
+            return False
         if stable_claim_id(row) != row["claim_id"] or row["claim_id"] in seen:
             return False
         seen.add(row["claim_id"])
@@ -225,7 +221,7 @@ def _mock_payload(messages: list[dict[str, str]]) -> str:
         modality = "NEGATED" if negated else "CONDITIONAL" if conditional else "OPTIONAL" if optional else "ASSERTED"
         target_match = re.search(r"(?:https?://\S+|(?:\.?\.?/)?[\w.-]+/[\w./*-]+)", text)
         claims.append({
-            "claim_category": category, "claim_text": text,
+            "claim_category": category,
             "normalized_action": action, "normalized_target": target_match.group(0).rstrip(".,)") if target_match else None,
             "subject_or_actor": None, "modality": modality,
             "polarity": "NEGATED" if negated else "AFFIRMED",
@@ -246,10 +242,13 @@ class MockClaimClient:
     def check_models(self):
         return [self.config.model], 0.0
 
-    def invoke(self, messages: list[dict[str, str]]) -> dict[str, Any]:
+    def invoke(self, messages: list[dict[str, str]], *, structured_output: dict[str, Any] | None = None) -> dict[str, Any]:
         self.invoke_count += 1
         content = self.invalid_output if self.invalid_output is not None else _mock_payload(messages)
         return {"content": content, "model": self.config.model, "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}, "latency_ms": 0.0, "attempts": 1, "finish_reason": self.finish_reason}
+
+    def verify_structured_output(self, candidates: list[dict[str, Any]], *, probe_schema: dict[str, Any], expected_payload: dict[str, Any]) -> dict[str, Any]:
+        return {"status": "MOCK", "transport_mode": candidates[0]["transport_mode"], "finish_reason": "stop", "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 0.0}
 
 
 def _safe_finish_reason(value: Any) -> str | None:
@@ -261,9 +260,20 @@ def extract_segment(document: Document, segment: Segment, config: SemanticConfig
     started = time.perf_counter()
     response: dict[str, Any] | None = None
     try:
+        document_lines = document.content.splitlines()
+        nonblank_source_lines = [
+            line_number for line_number in range(segment.start_line, segment.end_line + 1)
+            if document_lines[line_number - 1].strip()
+        ]
         response = client.invoke(build_messages(
             document.case_id, document.document_path, segment.start_line,
             segment.end_line, segment.numbered_text,
+        ), structured_output=structured_output_request(
+            config.structured_output_mode,
+            claim_response_json_schema(
+                segment.start_line, segment.end_line,
+                allowed_source_lines=nonblank_source_lines,
+            ),
         ))
         finish_reason = _safe_finish_reason(response.get("finish_reason"))
         usage = response.get("usage", {})
@@ -279,7 +289,7 @@ def extract_segment(document: Document, segment: Segment, config: SemanticConfig
                 "finish_reason": "length", "completion_tokens": int(usage.get("completion_tokens") or 0),
                 "configured_max_tokens": config.max_tokens,
             })
-        method = "mock_deterministic_llm" if config.mock else "live_openai_compatible_llm"
+        method = "mock_source_anchor_llm" if config.mock else "live_source_anchor_llm"
         claims = validate_claim_payload(
             response["content"], document, segment,
             model_id=config.model, method=method,
@@ -294,7 +304,7 @@ def extract_segment(document: Document, segment: Segment, config: SemanticConfig
         }
     except (ClientFailure, ClaimValidationError, KeyError, TypeError) as exc:
         category = exc.category if isinstance(exc, ClientFailure) else exc.code if isinstance(exc, ClaimValidationError) else "INVALID_JSON_SCHEMA"
-        metadata = exc.metadata if isinstance(exc, ClaimValidationError) else None
+        metadata = exc.metadata if isinstance(exc, (ClaimValidationError, ClientFailure)) else None
         attempts = exc.attempts if isinstance(exc, ClientFailure) else int((response or {}).get("attempts", 0))
         usage = (response or {}).get("usage", {})
         return [], {

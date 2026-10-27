@@ -17,16 +17,17 @@ import zipfile
 import pyarrow.parquet as pq
 
 from auditor.graph.p1_adapter import sha256_file
-from ..config import SemanticConfig
+from ..config import DEFAULT_STRUCTURED_OUTPUT_MODE, SemanticConfig, STRUCTURED_OUTPUT_MODES
 from ..llm_client import SemanticClient
 from .contracts import CLAIM_SCHEMA_VERSION, SEM2_SCHEMA_VERSION
 from .checkpoint import Sem2Checkpoint
 from .loader import CASE_ID_RE, load_case_ids, load_documents, segment_document
-from .prompts.claim_extraction_v1 import PROMPT_CONTENT_SHA256, PROMPT_VERSION
+from .prompts.claim_extraction_v4 import PROMPT_CONTENT_SHA256, PROMPT_VERSION
+from .structured_output import structured_output_identity
 from .validation import validate_sem2_run
 from .workflow import _publish, _segment_key, inference_fingerprint, run_sem2
 
-PLAN_SCHEMA_VERSION = "sem2_batch_plan_v1"
+PLAN_SCHEMA_VERSION = "sem2_batch_plan_v5"
 
 
 def _json_hash(value: Any) -> str:
@@ -73,10 +74,12 @@ def _dataset_fingerprint(root: Path, selected: list[str]) -> str:
     return digest.hexdigest()
 
 
-def _plan_config(model_id: str, mode: str, temperature: float, max_tokens: int) -> SemanticConfig:
+def _plan_config(model_id: str, mode: str, temperature: float, max_tokens: int,
+                 structured_output_mode: str = DEFAULT_STRUCTURED_OUTPUT_MODE) -> SemanticConfig:
     return SemanticConfig(
         base_url="https://plan.invalid/v1", api_key="", model=model_id,
         temperature=temperature, max_tokens=max_tokens, mock=mode == "mock",
+        structured_output_mode=structured_output_mode,
     )
 
 
@@ -84,11 +87,14 @@ def plan_sem2_batches(
     *, benchmark_root: Path, case_ids_file: Path, batch_size: int, plan_dir: Path,
     model_id: str, mode: str, temperature: float = 0.0, max_tokens: int = 1024,
     max_segment_tokens: int = 5000,
+    structured_output_mode: str = DEFAULT_STRUCTURED_OUTPUT_MODE,
 ) -> dict[str, Any]:
     if batch_size < 1:
         raise ValueError("batch_size must be >= 1")
     if mode not in {"mock", "live"}:
         raise ValueError("plan mode must be mock or live")
+    if structured_output_mode not in STRUCTURED_OUTPUT_MODES:
+        raise ValueError("unsupported structured-output mode")
     selected = list(load_case_ids(case_ids_file))
     root = benchmark_root.expanduser().resolve()
     available, duplicates = _available_cases(root)
@@ -98,7 +104,7 @@ def plan_sem2_batches(
         raise ValueError(f"selected cases missing SKILL.md: {missing[:10]}")
     if duplicated:
         raise ValueError(f"selected cases have duplicate SKILL.md entries: {duplicated[:10]}")
-    config = _plan_config(model_id, mode, temperature, max_tokens)
+    config = _plan_config(model_id, mode, temperature, max_tokens, structured_output_mode)
     extraction = inference_fingerprint(config, max_segment_tokens=max_segment_tokens)
     dataset = _dataset_fingerprint(root, selected)
     identity = {
@@ -135,6 +141,7 @@ def plan_sem2_batches(
             "model": {"model_id": model_id, "mode": mode, "temperature": temperature, "max_tokens": max_tokens},
             "prompt": {"version": PROMPT_VERSION, "content_sha256": PROMPT_CONTENT_SHA256},
             "claim_schema_version": CLAIM_SCHEMA_VERSION,
+            "structured_output": structured_output_identity(structured_output_mode),
             "max_segment_tokens": max_segment_tokens,
             "extraction_fingerprint": extraction, "batch_size": batch_size,
             "batch_count": len(batches), "batches": batches,
@@ -158,14 +165,17 @@ def validate_batch_plan(plan_dir: Path, *, benchmark_root: Path | None = None) -
         errors.append("plan_schema_version_mismatch")
     try:
         model = manifest["model"]
+        structured = manifest["structured_output"]
         expected_extraction = inference_fingerprint(
-            _plan_config(model["model_id"], model["mode"], model["temperature"], model["max_tokens"]),
+            _plan_config(model["model_id"], model["mode"], model["temperature"], model["max_tokens"], structured["transport_mode"]),
             max_segment_tokens=manifest["max_segment_tokens"],
         )
         if manifest.get("prompt") != {"version": PROMPT_VERSION, "content_sha256": PROMPT_CONTENT_SHA256}:
             errors.append("plan_prompt_mismatch")
         if manifest.get("claim_schema_version") != CLAIM_SCHEMA_VERSION:
             errors.append("plan_claim_schema_mismatch")
+        if structured != structured_output_identity(structured["transport_mode"]):
+            errors.append("plan_structured_output_mismatch")
         if manifest.get("extraction_fingerprint") != expected_extraction:
             errors.append("plan_extraction_fingerprint_mismatch")
     except Exception:
@@ -318,7 +328,10 @@ def inspect_sem2_progress(
     checkpoint_path = checkpoint_root / f"{plan['plan_id']}.sqlite"
     checkpoint = Sem2Checkpoint(checkpoint_path) if checkpoint_path.is_file() else None
     model = plan["model"]
-    config = _plan_config(model["model_id"], model["mode"], model["temperature"], model["max_tokens"])
+    config = _plan_config(
+        model["model_id"], model["mode"], model["temperature"], model["max_tokens"],
+        plan["structured_output"]["transport_mode"],
+    )
     documents = load_documents(Path(plan["benchmark"]["path"]), case_ids)
     counts = Counter(); error_counts = Counter(); case_status: dict[str, str] = {}
     for document in documents:
@@ -412,6 +425,7 @@ def merge_sem2_claims(
     config = _plan_config(
         plan["model"]["model_id"], plan["model"]["mode"],
         plan["model"]["temperature"], plan["model"]["max_tokens"],
+        plan["structured_output"]["transport_mode"],
     )
     merge_metadata = {
         "plan_id": plan["plan_id"], "batch_count": len(plan["batches"]) - len(missing_batches),

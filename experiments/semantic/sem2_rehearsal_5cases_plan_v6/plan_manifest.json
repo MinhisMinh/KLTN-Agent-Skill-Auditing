@@ -1,0 +1,45 @@
+{
+  "batch_count": 1,
+  "batch_size": 5,
+  "batches": [
+    {
+      "batch_id": "batch_0001",
+      "case_count": 5,
+      "case_ids_file": "batch_0001.txt",
+      "sha256": "a307d6513a37be7b6b35693eef083476b055595ca38db2c8dee7e03dafeb782a"
+    }
+  ],
+  "benchmark": {
+    "fingerprint": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+    "path": "D:\\UIT\\KLTN\\Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\benchmark_full_v1.0.zip",
+    "source_kind": "zip"
+  },
+  "claim_schema_version": "sem2_claims_v1",
+  "created_at_utc": "2026-10-27T15:16:35.901034+00:00",
+  "extraction_fingerprint": "65a5eee0caed66102153d08514bec5c93051229713dd006f67bb7d7d58b0ba5a",
+  "immutable": true,
+  "max_segment_tokens": 5000,
+  "model": {
+    "max_tokens": 2048,
+    "mode": "live",
+    "model_id": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+    "temperature": 0.0
+  },
+  "plan_id": "sem2plan_002645efffef1da864d8475e",
+  "prompt": {
+    "content_sha256": "533c679e42f5f117952fe7751db78d435e9d1c010e7a8a1335d824c0e99d0c0a",
+    "version": "sem2_claim_extraction_nonblank_anchor_prompt_v4"
+  },
+  "schema_version": "sem2_batch_plan_v5",
+  "selection": {
+    "case_count": 5,
+    "case_ids_file": "selected_case_ids.txt",
+    "case_ids_sha256": "a307d6513a37be7b6b35693eef083476b055595ca38db2c8dee7e03dafeb782a"
+  },
+  "structured_output": {
+    "json_schema_sha256": "7e34e83ce7bdf4e64fc69d51062df462b51a849b0b85399904af00bdbce7a77c",
+    "parameter": "guided_json",
+    "transport_mode": "guided_json_vllm",
+    "version": "sem2_nonblank_source_anchor_structured_output_v4"
+  }
+}

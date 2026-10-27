@@ -10,9 +10,12 @@ from typing import Sequence
 
 from dotenv import load_dotenv
 
-from .config import ConfigError, DEFAULT_MODEL, load_config
+from .config import (
+    ConfigError, DEFAULT_MODEL, DEFAULT_STRUCTURED_OUTPUT_MODE,
+    STRUCTURED_OUTPUT_MODES, load_config,
+)
 from .health import check_endpoint
-from .llm_client import MockSemanticClient, OpenAICompatibleClient
+from .llm_client import ClientFailure, MockSemanticClient, OpenAICompatibleClient
 from .validation import validate_run
 from .workflow import run_smoke_test
 from .sem2.loader import load_case_ids
@@ -89,6 +92,10 @@ def build_parser() -> argparse.ArgumentParser:
     plan.add_argument("--temperature", type=float)
     plan.add_argument("--max-output-tokens", type=int)
     plan.add_argument("--max-segment-tokens", type=int, default=5000)
+    plan.add_argument(
+        "--structured-output-mode", choices=sorted(STRUCTURED_OUTPUT_MODES),
+        default=os.environ.get("SEMANTIC_STRUCTURED_OUTPUT_MODE", DEFAULT_STRUCTURED_OUTPUT_MODE),
+    )
     validate_plan = sub.add_parser("validate-sem2-plan", help="independently validate an SEM2 batch plan")
     validate_plan.add_argument("--plan-dir", type=Path, required=True)
     validate_plan.add_argument("--benchmark-root", type=Path)
@@ -149,6 +156,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 temperature=args.temperature if args.temperature is not None else float(os.environ.get("SEMANTIC_LLM_TEMPERATURE", "0")),
                 max_tokens=args.max_output_tokens if args.max_output_tokens is not None else int(os.environ.get("SEMANTIC_LLM_MAX_TOKENS", "1024")),
                 max_segment_tokens=args.max_segment_tokens,
+                structured_output_mode=args.structured_output_mode,
             )
             code = 0 if result["status"] in {"valid", "ALREADY_EXISTS"} else 1
         elif args.command == "run-sem2-batch":
@@ -221,8 +229,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         result = {"status": "INTERRUPTED", "message": "progress is preserved in the segment checkpoint"}
         code = 130
-    except (ConfigError, FileExistsError, FileNotFoundError, ValueError) as exc:
-        result = {"status": "error", "error_category": type(exc).__name__, "message": str(exc)}
+    except (ConfigError, FileExistsError, FileNotFoundError, ValueError, ClientFailure) as exc:
+        category = exc.category if isinstance(exc, ClientFailure) else type(exc).__name__
+        result = {"status": "error", "error_category": category, "message": str(exc)}
+        if isinstance(exc, ClientFailure) and exc.metadata is not None:
+            result["error_metadata"] = exc.metadata
         code = 2
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     return code

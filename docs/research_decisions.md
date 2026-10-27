@@ -1,6 +1,6 @@
 # Research Decision Log
 
-**Updated:** 2026-10-20. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
+**Updated:** 2026-10-27. Decisions below are PROPOSED unless explicitly approved by the researchers. Do not silently change status to Accepted.
 
 ## DEC-2026-001 — Use SkillTrustBench as the initial evaluation dataset
 - **Status:** Proposed (dataset selected in discussion; formal revision/approval TBD)
@@ -294,6 +294,33 @@
 - **Decision and rationale:** Use `sem2_checkpoint_v2`, transactional segment records, strict cached-claim revalidation, immutable deterministic plans, independently validated batches, and an offline no-LLM merge.
 - **Consequences:** Completed segments can resume without repeat calls, while failed or identity-mismatched records cannot masquerade as successes. Plans must be regenerated when extraction identity changes, and SQLite remains a single-workstation rather than distributed-worker coordination mechanism.
 - **Evidence:** `docs/semantic_sem2_full_run.md`; `src/auditor/semantic/sem2/checkpoint.py`; `src/auditor/semantic/sem2/full_run.py`; `tests/test_semantic_sem2_full_run.py`.
+
+## DEC-2026-030 — Require server-enforced JSON Schema decoding for SEM2 live extraction
+- **Date:** 2026-10-27
+- **Status:** Proposed; implemented pending researcher approval and one-case live verification
+- **Context:** Multiple Qwen2.5-Coder-14B SEM2 responses were not valid JSON; some, but not all, reached the 1,024-token completion limit.
+- **Proposal:** Use an explicitly identified constrained transport with a closed, versioned claim-response schema; use `guided_json_vllm` for the observed vLLM `0.6.3.post1` deployment; perform a synthetic capability probe before benchmark loading; never fall back to unconstrained decoding.
+- **Reason:** Prevent format drift while retaining independent source-span, grounding, privacy, and schema validation.
+- **Consequences:** Prompt v2, structured-output transport/schema identity, inference fingerprint, and `sem2_batch_plan_v3` require new plan/checkpoint namespaces. Existing plans and checkpoint identities remain immutable. Confirmed `finish_reason=length` remains the only truncation signal.
+- **Approval:** TBD.
+
+## DEC-2026-031 — Recover SEM2 claim text deterministically from source anchors
+- **Date:** 2026-10-27
+- **Status:** Proposed; implemented pending one-case live verification and researcher approval
+- **Context:** A valid guided-JSON response for `case_00000` cited lines 15–20 but supplied claim text that was not a contiguous quotation of those lines, correctly causing `UNGROUNDED_CLAIM_TEXT` and a failed batch.
+- **Proposal:** Remove `claim_text` from the model-response contract. Require the smallest inclusive global source-line span plus controlled semantic fields, then recover persisted `claim_text` exactly from those source lines. Reject model-supplied quotes, malformed/reversed/out-of-segment/blank anchors, sensitive anchored content, and every invalid claim without partial salvage.
+- **Reason:** Line anchors are easier for constrained decoding to reproduce faithfully than Markdown-rich multiline quotations, while deterministic recovery preserves exact evidence rather than weakening grounding.
+- **Consequences:** Prompt v3, source-anchor structured-output v3, a new extraction fingerprint, and `sem2_batch_plan_v4` are required. Persisted `sem2_claims_v1`, MG2 contracts, SEM1, and v1–v3 plans/checkpoints remain unchanged. Semantic appropriateness and completeness of a valid anchor still require evidence-preserving review.
+- **Approval:** TBD.
+
+## DEC-2026-032 — Constrain SEM2 anchor endpoints to nonblank source lines
+- **Date:** 2026-10-27
+- **Status:** Proposed; implemented pending successful v5 one-case verification and researcher approval
+- **Context:** The first source-anchor live pilot produced valid constrained JSON but cited blank line 100 as both endpoints for claim index 7. Validation correctly failed the entire segment with `INVALID_SOURCE_SPAN`; the v4 plan, checkpoint, and validated partial artifact remain immutable evidence.
+- **Proposal:** Enumerate the segment's nonblank global line numbers in the request-specific JSON Schema for both source endpoints, retain the independent blank-span validator, and explicitly prohibit blank endpoints in prompt v4.
+- **Reason:** Prevent a structurally unsupported anchor during constrained decoding without accepting, filtering, repairing, or reinterpreting a failed claim.
+- **Consequences:** Source-anchor structured-output v4 and `sem2_batch_plan_v5` are required. The first nonblank-anchor plan at 1,024 output tokens (v5 artifact namespace) was confirmed truncated; the independently validated live gate therefore uses a new v6 artifact namespace and fingerprint with 2,048 output tokens. All v1–v5 identities remain untouched. Semantic appropriateness and completeness still require evidence-preserving review.
+- **Approval:** TBD.
 
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
