@@ -29,6 +29,10 @@ Case statuses are `SUCCEEDED`, `FAILED`, `SKIPPED_DOCUMENT_ERROR`, or `LIMIT_EXC
 
 Progress is printed as content-free JSON to stderr and published as `segment_status.json`. `inspect-sem2-progress` reconstructs current status from the plan, source hashes, and checkpoint.
 
+Validation failures use closed diagnostic codes: `INVALID_JSON`, `INVALID_JSON_SCHEMA`, `INVALID_CLAIM_FIELDS`, `INVALID_ENUM`, `INVALID_SOURCE_SPAN`, `UNGROUNDED_CLAIM_TEXT`, `SENSITIVE_CONTENT_REJECTED`, `MODEL_ID_MISMATCH`, and `OUTPUT_TRUNCATED`. Truncation is reported only when the OpenAI-compatible response explicitly returns `finish_reason=length`; reaching the configured token count alone is insufficient. Checkpoint/progress metadata is bounded to numeric locations/counts, controlled field names, hashes, normalized finish reason, and token counts. Model output, prompts, source content, targets, URLs, and secret values are not stored.
+
+Existing successful segment rows remain reusable. Older failed rows containing only generic `ClaimValidationError` require `--resume --retry-failed`; the retried row is atomically replaced with the granular code. This diagnostic-only change does not alter the prompt, claim schema, inference settings, or plan fingerprint, so the immutable full plan must not be regenerated.
+
 `merge-sem2-claims` performs no inference. It requires all batches to be valid, complete, disjoint, and bound to the same dataset/model/mode/prompt/schema/configuration. It rejects missing, unexpected, or overlapping cases, claim conflicts, and mock/live mixing. `--allow-partial` explicitly creates a `PARTIAL` research-recovery bundle; it is not an authoritative full result.
 
 ## Context budget
@@ -146,6 +150,26 @@ python -m auditor.semantic inspect-sem2-progress \
   --batch-id batch_0001 \
   --checkpoint-root 'results/semantic/sem2_checkpoints_v2'
 ```
+
+For a batch containing older generic `ClaimValidationError` failures, retry it with the same immutable plan and checkpoint namespace:
+
+```bash
+PLAN='experiments/semantic/sem2_full_qwen14b_plan_v1'
+BATCH_ID='batch_0001'
+BATCHES='results/semantic/sem2_qwen14b_batches_v1'
+CHECKPOINTS='results/semantic/sem2_checkpoints_v2'
+
+python -m auditor.semantic run-sem2-batch \
+  --plan-dir "$PLAN" --batch-id "$BATCH_ID" \
+  --output-root "$BATCHES" --checkpoint-root "$CHECKPOINTS" \
+  --live --resume --retry-failed
+
+python -m auditor.semantic inspect-sem2-progress \
+  --plan-dir "$PLAN" --batch-id "$BATCH_ID" \
+  --checkpoint-root "$CHECKPOINTS"
+```
+
+The retry preserves successful segments, retries failures, and prints only bounded diagnostics. If the batch remains incomplete, the detailed `segment_status.json` is in the newly reported `_partial` output directory.
 
 Merge and validate after all batches complete:
 

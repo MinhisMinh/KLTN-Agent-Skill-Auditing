@@ -320,7 +320,7 @@ def inspect_sem2_progress(
     model = plan["model"]
     config = _plan_config(model["model_id"], model["mode"], model["temperature"], model["max_tokens"])
     documents = load_documents(Path(plan["benchmark"]["path"]), case_ids)
-    counts = Counter(); case_status: dict[str, str] = {}
+    counts = Counter(); error_counts = Counter(); case_status: dict[str, str] = {}
     for document in documents:
         if document.load_status != "LOADED":
             case_status[document.case_id] = "LIMIT_EXCEEDED" if document.load_status == "LIMIT_EXCEEDED" else "SKIPPED_DOCUMENT_ERROR"
@@ -331,11 +331,14 @@ def inspect_sem2_progress(
             cached = checkpoint.load_segment(_segment_key(workflow_id, document, segment, config, plan["extraction_fingerprint"])) if checkpoint is not None else None
             status = cached["status"] if cached is not None else "PENDING"
             statuses.append(status); counts[status] += 1
+            if cached is not None and cached["metrics"].get("error_code"):
+                error_counts[cached["metrics"]["error_code"]] += 1
         case_status[document.case_id] = "COMPLETED" if statuses and all(item == "SUCCEEDED" for item in statuses) else ("FAILED" if "FAILED" in statuses else "PENDING")
     return {
         "status": "OK", "plan_id": plan["plan_id"], "batch_id": batch_id,
         "workflow_id": workflow_id, "checkpoint": str(checkpoint_path.resolve()),
         "selected_cases": len(case_ids), "segment_status_counts": dict(sorted(counts.items())),
+        "error_code_counts": dict(sorted(error_counts.items())),
         "case_status_counts": dict(sorted(Counter(case_status.values()).items())),
     }
 

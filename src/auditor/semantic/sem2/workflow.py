@@ -233,7 +233,7 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
 
     def extract_node(state: Sem2State):
         claims: list[dict[str, Any]] = []; runs: list[dict[str, Any]] = []; segment_rows: list[dict[str, Any]] = []
-        totals = Counter()
+        totals = Counter(); error_code_counts = Counter()
         for case_index, doc in enumerate(state["documents"]):
             if stop_after_cases is not None and case_index >= stop_after_cases:
                 raise KeyboardInterrupt("controlled stop_after_cases")
@@ -258,7 +258,8 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
                         segment_claims = []
                         metrics = dict(cached["metrics"])
                         metrics.update({"status": "FAILED", "attempt_count": 0, "latency_ms": 0.0, "prompt_tokens": 0, "completion_tokens": 0,
-                                        "error_category": cached["error_category"]})
+                                        "error_category": cached["error_category"],
+                                        "error_code": metrics.get("error_code") or cached["error_category"]})
                         source = "FAILED_NOT_RETRIED"
                         cache_reason = "failed_retry_disabled"
                         totals["failed_not_retried"] += 1
@@ -274,6 +275,8 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
                         )
                     case_claims.extend(segment_claims)
                     segment_results.append(metrics)
+                    if metrics.get("error_code"):
+                        error_code_counts[metrics["error_code"]] += 1
                     segment_rows.append({
                         "case_id": doc.case_id, "segment_index": segment_index,
                         "start_line": segment.start_line, "end_line": segment.end_line,
@@ -284,6 +287,9 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
                         "completion_tokens": metrics["completion_tokens"],
                         "latency_ms": metrics["latency_ms"],
                         "error_category": metrics["error_category"],
+                        "error_code": metrics.get("error_code"),
+                        "error_metadata": metrics.get("error_metadata"),
+                        "finish_reason": metrics.get("finish_reason"),
                     })
                 failed = [item for item in segment_results if item["status"] != "SUCCEEDED"]
                 if failed:
@@ -303,11 +309,14 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
             runs.append({"run_id": identifier, "case_id": doc.case_id, "mode": "mock" if config.mock else "live", **result})
             totals["completed_cases" if result["status"] == "SUCCEEDED" else "failed_cases"] += 1
             if progress_callback is not None:
+                failed_result = next((item for item in segment_results if item["status"] != "SUCCEEDED"), None) if doc.load_status == "LOADED" else None
                 progress_callback({
                     "case_id": doc.case_id, "case_index": case_index + 1,
                     "selected_cases": len(state["documents"]), "status": result["status"],
                     "cached_segments": totals["cached_segments"],
                     "new_llm_calls": totals["new_llm_calls"],
+                    "error_code": failed_result.get("error_code") if failed_result else None,
+                    "error_metadata": failed_result.get("error_metadata") if failed_result else None,
                 })
         totals["selected_cases"] = len(state["documents"])
         totals["completed_segments"] = sum(row["status"] == "SUCCEEDED" for row in segment_rows)
@@ -320,9 +329,10 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
         totals["retries"] = sum(max(0, (row.get("attempt_count") or 0) - row.get("segment_count", 0)) for row in runs)
         for name in ("cached_segments", "new_llm_calls", "failed_not_retried", "completed_cases", "failed_cases"):
             totals[name] += 0
+        progress = dict(totals); progress["error_code_counts"] = dict(sorted(error_code_counts.items()))
         completion = "COMPLETED" if totals["completed_cases"] == len(state["documents"]) else ("PARTIAL" if totals["completed_cases"] else "FAILED")
         return {"phase": "claims_extracted", "claims": sorted(claims, key=lambda row: row["claim_id"]), "extraction_runs": runs,
-                "segment_status": segment_rows, "progress": dict(totals), "completion_status": completion}
+                "segment_status": segment_rows, "progress": progress, "completion_status": completion}
 
     def validate_claims_node(state: Sem2State):
         ids = [row["claim_id"] for row in state["claims"]]

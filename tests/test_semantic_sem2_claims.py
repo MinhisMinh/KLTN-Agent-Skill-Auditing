@@ -48,7 +48,7 @@ class Sem2ClaimTests(unittest.TestCase):
     def test_invalid_json_is_case_failure_not_salvaged(self):
         with tempfile.TemporaryDirectory() as tmp:
             claims, run = extract_document(self._document(Path(tmp)), self.config, MockClaimClient(self.config, invalid_output="not json"))
-            self.assertEqual(claims, []); self.assertEqual(run["error_category"], "ClaimValidationError")
+            self.assertEqual(claims, []); self.assertEqual(run["error_category"], "INVALID_JSON")
 
     def test_unknown_field_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -69,4 +69,4 @@ class Sem2ClaimTests(unittest.TestCase):
                 result = super().invoke(messages); result["model"] = "other/model"; return result
         with tempfile.TemporaryDirectory() as tmp:
             claims, run = extract_document(self._document(Path(tmp)), self.config, WrongModel(self.config))
-            self.assertEqual(claims, []); self.assertEqual(run["error_category"], "ClaimValidationError")
+            self.assertEqual(claims, []); self.assertEqual(run["error_category"], "MODEL_ID_MISMATCH")

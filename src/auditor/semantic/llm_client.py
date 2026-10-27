@@ -116,6 +116,7 @@ class OpenAICompatibleClient:
         return {
             "content": content,
             "model": payload.get("model"),
+            "finish_reason": choices[0].get("finish_reason"),
             "usage": usage,
             "latency_ms": latency,
             "attempts": attempts,
@@ -150,6 +151,7 @@ class MockSemanticClient:
         return {
             "content": '{"status":"ok","message":"SEM1 benign smoke test"}',
             "model": self.config.model,
+            "finish_reason": "stop",
             "usage": {"prompt_tokens": 12, "completion_tokens": 10, "total_tokens": 22},
             "latency_ms": 2.0,
             "attempts": 1,

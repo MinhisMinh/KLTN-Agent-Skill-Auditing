@@ -21,9 +21,10 @@ class SemanticClientTests(unittest.TestCase):
 
     def test_chat_success_and_usage(self):
         def handler(request):
-            return httpx.Response(200, json={"model": self.config.model, "choices": [{"message": {"content": "ok"}}], "usage": {"total_tokens": 3}})
+            return httpx.Response(200, json={"model": self.config.model, "choices": [{"message": {"content": "ok"}, "finish_reason": "length"}], "usage": {"total_tokens": 3}})
         result = self._client(handler).invoke([{"role": "user", "content": "test"}])
         self.assertEqual(result["usage"]["total_tokens"], 3)
+        self.assertEqual(result["finish_reason"], "length")
 
     def test_auth_not_retried(self):
         calls = 0
