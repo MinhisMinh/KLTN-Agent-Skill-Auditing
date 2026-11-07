@@ -322,6 +322,30 @@
 - **Consequences:** Source-anchor structured-output v4 and `sem2_batch_plan_v5` are required. The first nonblank-anchor plan at 1,024 output tokens (v5 artifact namespace) was confirmed truncated; the independently validated live gate therefore uses a new v6 artifact namespace and fingerprint with 2,048 output tokens. All v1–v5 identities remain untouched. Semantic appropriateness and completeness still require evidence-preserving review.
 - **Approval:** TBD.
 
+## DEC-2026-033 — Publish MG1 security structure as a versioned evidence-only extension
+
+- **Date:** 2026-11-05
+- **Status:** Proposed; implementation and harmless-fixture tests complete, Full corpus evaluation TBD
+- **Owner:** TBD
+- **Supersedes:** None; preserves MG1 v1 and MG1 Multilang v2/v2.1
+- **Context:** MG2A and security-oriented EDA need source-grounded call arguments, targets, bindings, and references that the immutable MG1 structural contracts do not fully retain.
+- **Options considered:** Mutate MG1 v2.1; infer resource behavior in MG2A; publish a separately versioned syntax-only extension with explicit uncertainty and provenance.
+- **Decision and rationale:** Publish `mg1_security_structure_v1`, retain literal/variable/expression/unknown distinctions, require source spans/evidence/IDs/resolution, prohibit behavior/dataflow/risk claims, and keep RSA labels outside extraction.
+- **Consequences:** Existing artifacts and consumers remain valid. RSA and SkillTrustBench may be evaluated read-only through adapters, but extraction coverage is not detector accuracy. Exact config spans, general symbolic resolution, Full RSA observations, and independent annotation remain TBD.
+- **Evidence:** `docs/mg1_security_structure_v1.md`; `docs/rsa_mg1_evaluation.md`; `src/auditor/graph/mg1_security_structure.py`; `src/auditor/graph/rsa_adapter.py`; `tests/test_graph_mg1_security_structure.py`; `tests/test_rsa_adapter.py`.
+
+## DEC-2026-034 — Version MG1 security fact identity by complete syntactic occurrence
+
+- **Date:** 2026-11-05
+- **Status:** Proposed; implementation, regression tests, RSA Full rebuild, and independent validation complete
+- **Owner:** TBD
+- **Supersedes:** DEC-2026-033 identity details only; historical v1 artifacts remain immutable
+- **Context:** RSA Full v1 exposed three non-identical receiver-argument ID collisions in nested JavaScript method chains and three identical false Python binding pairs from broad assignment-target traversal.
+- **Options considered:** Deduplicate all matching IDs after extraction; add values/random salts to IDs; retain start-only call identity; version the contract using full spans and stable syntax occurrence while correcting binding-target semantics.
+- **Decision and rationale:** Publish `mg1_security_structure_v2`. Use complete spans for extension AST/callsite IDs, syntax paths plus spans for argument IDs, and only actual Python Store binding patterns. Values and benchmark labels remain excluded from identity.
+- **Consequences:** V2 IDs are intentionally not comparable to v1 IDs. V1 remains independently readable/validatable. RSA Full v2 has zero duplicate argument/binding IDs and preserves the complete v1 argument semantic multiset; false Python bindings are removed.
+- **Evidence:** `docs/mg1_security_structure_v2.md`; `src/auditor/graph/mg1_security_contracts.py`; `src/auditor/graph/mg1_security_structure.py`; `tests/test_graph_mg1_security_structure.py`; `results/graph/rsa_mg1_full_extended_v2/`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

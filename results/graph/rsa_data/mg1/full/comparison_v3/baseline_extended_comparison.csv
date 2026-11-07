@@ -1,0 +1,8 @@
+metric,baseline,extended,difference
+files,375,375,0
+ast_entities,6418,8893,2475
+callsites,3286,3286,0
+arguments,0,3530,3530
+targets,0,1099,1099
+bindings,0,2857,2857
+references,0,253,253

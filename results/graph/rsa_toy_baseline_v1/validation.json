@@ -1,0 +1,14 @@
+{
+  "ast_entity_count": 19,
+  "callsite_count": 7,
+  "case_isolation_errors": 0,
+  "duplicate_count": 0,
+  "fact_count": 0,
+  "file_count": 6,
+  "foreign_key_errors": 0,
+  "invalid_span_count": 0,
+  "output_provenance": "verified",
+  "schema_version": "mg1_security_structure_v1",
+  "status": "valid",
+  "validated_at_utc": "2026-11-05T08:49:50.947373+00:00"
+}

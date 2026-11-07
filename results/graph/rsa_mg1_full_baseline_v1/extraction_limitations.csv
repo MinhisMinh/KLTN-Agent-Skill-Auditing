@@ -1,0 +1,4 @@
+limitation,affected_scope,interpretation
+STATIC_SYNTAX_ONLY,all,"facts do not establish execution, reachability, data access, transfer, intent, or risk"
+NO_SYMBOLIC_EXECUTION,dynamic expressions,dynamic values remain unresolved
+CONFIG_SPAN_FALLBACK,unusual JSON/TOML key encodings,hierarchy is parser-derived; a key that cannot be located exactly retains an explicit file-level span

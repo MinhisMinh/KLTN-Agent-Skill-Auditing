@@ -1,0 +1,90 @@
+﻿Module,Metric,Value,Unit,Dataset/scope,Run ID/version,Artifact source path,Validation status,Notes
+EDA,Số case nhãn malicious,2863,case,5.520 case,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/case_features.parquet,VERIFIED,51.87% của 5.520
+EDA,Số case nhãn suspicious,1014,case,5.520 case,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/case_features.parquet,VERIFIED,18.37% của 5.520
+EDA,Số case nhãn normal,1643,case,5.520 case,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/case_features.parquet,VERIFIED,29.76% của 5.520
+EDA,Tổng case,5520,case,SkillTrustBench v1.0,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/case_features.parquet,VERIFIED,
+EDA,Tổng file,37720,file,5.520 case,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/file_features.parquet,VERIFIED,
+EDA,File rỗng,57,file,37.720 file,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/data_quality_report.json,VERIFIED,
+EDA,File/thư mục case trung vị,5.0,file/case,5.520 case,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/tables/case_numeric_summary.csv,VERIFIED,
+EDA,Token proxy trung vị mỗi case,4647.5,token proxy/case,5.520 case,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/tables/case_numeric_summary.csv,VERIFIED,"unicode_wordpunct_v1, không phải token của Qwen"
+EDA,Case vượt 8.192 token proxy,1438,case,5.520 case,P1.5 checkpoint 4,results/eda/skilltrustbench_v1_0_p15_complete_v1/tables/context_budget_analysis.csv,VERIFIED,"26,05%; ngưỡng proxy"
+EDA,Cụm leakage không đơn,1050,cluster,5.520 case,P1.5 checkpoint 2,results/eda/skilltrustbench_v1_0_p15_complete_v1/dataset_bias_report.md,VERIFIED,
+EDA,Case thuộc cụm leakage không đơn,3539,case,5.520 case,P1.5 checkpoint 2,results/eda/skilltrustbench_v1_0_p15_complete_v1/dataset_bias_report.md,VERIFIED,
+EDA,Source-only macro-F1 (source holdout),0.2943,macro-F1,source-holdout test,P1.5 checkpoint 2,results/eda/skilltrustbench_v1_0_p15_complete_v1/tables/source_only_baseline_metrics.csv,VERIFIED,"Chỉ đo shortcut nguồn, không phải detector"
+Static/P1,Tổng findings,25681,finding,37.720 file / 5.520 case,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json,VERIFIED,
+Static/P1,Trạng thái file: encoding_scan_only,21749,file,37.720 file,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json,VERIFIED,
+Static/P1,Trạng thái file: lexical_only,5337,file,37.720 file,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json,VERIFIED,
+Static/P1,Trạng thái file: not_decoded,11,file,37.720 file,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json,VERIFIED,
+Static/P1,Trạng thái file: python_ast_parse_error,140,file,37.720 file,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json,VERIFIED,
+Static/P1,Trạng thái file: python_ast_parsed,10483,file,37.720 file,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json,VERIFIED,
+Static/P1,Finding bị truncate,0,finding,25.681 findings,p1_static_v1,results/eda/skilltrustbench_v1_0_p1_static_v1/static_analysis_report.json,VERIFIED,
+MG0,Node File,37720,node,5.520 case,mg0_full_v1,results/graph/mg0_full_v1/graph_nodes.parquet,VERIFIED,
+MG0,Node StaticFinding,25681,node,5.520 case,mg0_full_v1,results/graph/mg0_full_v1/graph_nodes.parquet,VERIFIED,
+MG0,Node APICapability,8419,node,5.520 case,mg0_full_v1,results/graph/mg0_full_v1/graph_nodes.parquet,VERIFIED,
+MG0,Node Skill,5520,node,5.520 case,mg0_full_v1,results/graph/mg0_full_v1/graph_nodes.parquet,VERIFIED,
+MG0,Tổng edge,78210,edge,5.520 case,mg0_full_v1,results/graph/mg0_full_v1/graph_edges.parquet,VERIFIED,
+MG1,AST entity Python,901558,node,10.483 Python file parse được,mg1_full_v1,results/graph/mg1_full_v1/graph_nodes.parquet,VERIFIED,
+MG1,Python file parse thành công,10483,file,10.623 .py,mg1_full_v1,results/graph/mg1_full_v1/graph_coverage.csv,VERIFIED,"98,68%"
+MG1,Python file parse lỗi,140,file,10.623 .py,mg1_full_v1,results/graph/mg1_full_v1/graph_coverage.csv,VERIFIED,"1,32%"
+MG1 đa ngôn ngữ,AST entity,1933219,entity,5.520 case / 37.720 file,mg1_multilang_full_v2_1,docs/graph_mg1_multilang_methodology.md,PROPOSED/UNAVAILABLE,Tài liệu ghi nhận nhưng thư mục full nguồn không còn trong worktree
+MG1 đa ngôn ngữ,Callsite,965446,callsite,5.520 case,mg1_multilang_full_v2_1,docs/graph_mg1_multilang_methodology.md,PROPOSED/UNAVAILABLE,Không thể tái kiểm tra do artifact full thiếu
+MG2A,Operation FILE_READ,3707,operation,"Python v1, 5.520 case",mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A,Operation FILE_WRITE,2728,operation,"Python v1, 5.520 case",mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A,Operation DYNAMIC_EXEC,2636,operation,"Python v1, 5.520 case",mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A,Operation ENV_READ,2258,operation,"Python v1, 5.520 case",mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A,Operation PROCESS_EXEC,1354,operation,"Python v1, 5.520 case",mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A,Operation NETWORK_RECEIVE,851,operation,"Python v1, 5.520 case",mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A,Operation NETWORK_SEND,30,operation,"Python v1, 5.520 case",mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A,Tổng operation Python,13564,operation,5.520 case,mg2a_full_v1,results/graph/mg2a_full_v1/operations.parquet,VERIFIED,
+MG2A đa ngôn ngữ,Operation delta non-Python,186077,operation,Shell/JS/TS,mg2a_multilang_full_v2,docs/graph_mg2a_multilang_methodology.md,PROPOSED/UNAVAILABLE,Thư mục nguồn full thiếu; số được đối chiếu gián tiếp qua unified operations
+MG2B,Tổng dataflow,26368,flow,Shell/JavaScript; 5.520 case,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/flow_candidates.parquet,VERIFIED,
+MG2B,Tổng evidence,79937,evidence,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/flow_evidence.parquet,VERIFIED,
+MG2B,Flow status POSSIBLE_BUT_UNRESOLVED,25071,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/flow_status_distribution.csv,VERIFIED,95.08%
+MG2B,Flow status STATICALLY_SUPPORTED,1297,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/flow_status_distribution.csv,VERIFIED,4.92%
+MG2B,Cặp ENV_READ → PROCESS_EXEC,12794,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp ENV_READ → FILE_WRITE,9459,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp ENV_READ → NETWORK_SEND,1562,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp FILE_READ → FILE_WRITE,1380,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp ENV_READ → DYNAMIC_EXEC,495,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp NETWORK_RECEIVE → FILE_WRITE,343,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp FILE_READ → PROCESS_EXEC,271,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp FILE_READ → NETWORK_SEND,39,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Cặp NETWORK_RECEIVE → PROCESS_EXEC,25,flow,26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/source_sink_type_distribution.csv,VERIFIED,
+MG2B,Review queue,168,item,mẫu kiểm tra từ 26.368 flow,mg2b_multilang_full_v2,results/graph/mg2b_multilang_full_v2/flow_review_queue.csv,VERIFIED,Chưa có human_verdict
+MG2C,Tổng policy assessment,13564,assessment,13.564 Python operation,mg2c_full_no_policy_v1,results/graph/mg2c_full_no_policy_v1/policy_assessments.parquet,VERIFIED,
+MG2C,UNRESOLVED do thiếu policy tin cậy,13564,assessment,13.564 assessment,mg2c_full_no_policy_v1,results/graph/mg2c_full_no_policy_v1/policy_assessments.parquet,VERIFIED,100%; không được diễn giải là allowed
+MG2C,PERMITTED,0,assessment,13.564 assessment,mg2c_full_no_policy_v1,results/graph/mg2c_full_no_policy_v1/policy_assessments.parquet,VERIFIED,
+MG2C,PROHIBITED,0,assessment,13.564 assessment,mg2c_full_no_policy_v1,results/graph/mg2c_full_no_policy_v1/policy_assessments.parquet,VERIFIED,
+MG2C,POTENTIALLY_PROHIBITED,0,assessment,13.564 assessment,mg2c_full_no_policy_v1,results/graph/mg2c_full_no_policy_v1/policy_assessments.parquet,VERIFIED,
+MG2 Integration,Unified operations,199641,operation,5.520 case,mg2_unified_multilang_full_v2,results/graph/mg2_unified_multilang_full_v2/unified_operations.parquet,VERIFIED,
+MG2 Integration,Unified flows,26478,flow,5.520 case,mg2_unified_multilang_full_v2,results/graph/mg2_unified_multilang_full_v2/unified_flows.parquet,VERIFIED,
+MG2 Integration,Unified flow evidence,81228,evidence,26.478 flow,mg2_unified_multilang_full_v2,results/graph/mg2_unified_multilang_full_v2/unified_flow_evidence.parquet,VERIFIED,
+MG3,UNRESOLVED_HIGH_IMPACT_OPERATION,6748,candidate,6.858 candidates,mg3_full_v1,results/graph/mg3_full_v1/risk_edge_candidates.parquet,VERIFIED,
+MG3,SOURCE_TO_SINK_CANDIDATE,108,candidate,6.858 candidates,mg3_full_v1,results/graph/mg3_full_v1/risk_edge_candidates.parquet,VERIFIED,
+MG3,INPUT_TO_PROCESS_EXEC_CANDIDATE,2,candidate,6.858 candidates,mg3_full_v1,results/graph/mg3_full_v1/risk_edge_candidates.parquet,VERIFIED,
+MG3,Analysis status UNRESOLVED,6748,candidate,6.858 candidates,mg3_full_v1,results/graph/mg3_full_v1/risk_edge_candidates.parquet,VERIFIED,98.40%
+MG3,Analysis status PARTIAL,107,candidate,6.858 candidates,mg3_full_v1,results/graph/mg3_full_v1/risk_edge_candidates.parquet,VERIFIED,1.56%
+MG3,Analysis status SUPPORTED,3,candidate,6.858 candidates,mg3_full_v1,results/graph/mg3_full_v1/risk_edge_candidates.parquet,VERIFIED,0.04%
+MG3,Candidate evidence,13826,evidence,6.858 candidates,mg3_full_v1,results/graph/mg3_full_v1/candidate_evidence.parquet,VERIFIED,
+MG4,Population candidates,6858,candidate,MG3 full,mg4_review_310_v1,results/graph/mg4_review_310_v1/mg4_manifest.json,VERIFIED,
+MG4,Review sample,310,item,stratified sample,mg4_review_310_v1,results/graph/mg4_review_310_v1/annotation_validation.json,VERIFIED,
+MG4,Adjudicated labels,0,label,310-item queue,mg4_review_310_v1,results/graph/mg4_review_310_v1/annotation_validation.json,VERIFIED,Precision/Recall/F1 chưa ước lượng được
+MG5,Candidate feature rows,6858,row,6.858 candidates,mg5_features_full_v1,results/graph/mg5_features_full_v1/feature_manifest.json,VERIFIED,
+MG5,Predictive features,33,feature,label-free,mg5_features_full_v1,results/graph/mg5_features_full_v1/feature_manifest.json,VERIFIED,
+MG5,Runtime feature generation,268.40,second,6.858 rows,mg5_features_full_v1,results/graph/mg5_features_full_v1/feature_manifest.json,VERIFIED,
+MG5,Eligible supervised labels,0,label,MG4 dataset,mg5_baselines_full_v2,results/graph/mg5_baselines_full_v2/training_eligibility.json,VERIFIED,Training bị chặn đúng thiết kế
+SEM1,Live v1 status,failed,request,1 smoke request,a28afc56-8524-40d0-93dd-dc74893a9122,results/semantic/sem1_qwen14b_live_v1/llm_calls.parquet,VERIFIED,invalid_model_json; 9254 ms
+SEM1,Live v2 status,succeeded,request,1 smoke request,f6e81d3a-7933-4b24-a81c-3e5c48d21d98,results/semantic/sem1_qwen14b_live_v2/llm_calls.parquet,VERIFIED,1396 ms; 107+17 tokens
+SEM2,Live v6 case thành công,1,case,case_00000,049125ee-be77-521d-93ff-c735076605a4,results/semantic/sem2_qwen14b_nonblank_anchor_case_00000_batches_v6/batch_0001/manifest.json,VERIFIED,
+SEM2,Live v6 segment,1,segment,1 case,049125ee-be77-521d-93ff-c735076605a4,results/semantic/sem2_qwen14b_nonblank_anchor_case_00000_batches_v6/batch_0001/extraction_runs.parquet,VERIFIED,
+SEM2,Live v6 claims,12,claim,1 case / 1 segment,049125ee-be77-521d-93ff-c735076605a4,results/semantic/sem2_qwen14b_nonblank_anchor_case_00000_batches_v6/batch_0001/semantic_claims.parquet,VERIFIED,
+SEM2,Live v6 prompt tokens,2964,token,1 segment,049125ee-be77-521d-93ff-c735076605a4,results/semantic/sem2_qwen14b_nonblank_anchor_case_00000_batches_v6/batch_0001/extraction_runs.parquet,VERIFIED,
+SEM2,Live v6 completion tokens,1106,token,1 segment,049125ee-be77-521d-93ff-c735076605a4,results/semantic/sem2_qwen14b_nonblank_anchor_case_00000_batches_v6/batch_0001/extraction_runs.parquet,VERIFIED,
+SEM2,Live v6 latency,55.42,second,1 segment,049125ee-be77-521d-93ff-c735076605a4,results/semantic/sem2_qwen14b_nonblank_anchor_case_00000_batches_v6/batch_0001/extraction_runs.parquet,VERIFIED,
+SEM2,Batch 50 case: succeeded,33,case,50 planned/executed,4aed448b-929b-564c-a7b8-04b0598577b4,results/semantic/sem2_qwen14b_batches_v6/_partial/batch_0001/1c3eb4a0-f626-4200-8aaa-aa0425b2a1c3/extraction_runs.parquet,VERIFIED,66%
+SEM2,Batch 50 case: failed,17,case,50 planned/executed,4aed448b-929b-564c-a7b8-04b0598577b4,results/semantic/sem2_qwen14b_batches_v6/_partial/batch_0001/1c3eb4a0-f626-4200-8aaa-aa0425b2a1c3/extraction_runs.parquet,VERIFIED,34%
+SEM2,Batch 50: validated claims,218,claim,33 case thành công,4aed448b-929b-564c-a7b8-04b0598577b4,results/semantic/sem2_qwen14b_batches_v6/_partial/batch_0001/1c3eb4a0-f626-4200-8aaa-aa0425b2a1c3/semantic_claims.parquet,VERIFIED,
+SEM2,Batch 50: output truncated,15,case,50 case,4aed448b-929b-564c-a7b8-04b0598577b4,results/semantic/sem2_qwen14b_batches_v6/_partial/batch_0001/1c3eb4a0-f626-4200-8aaa-aa0425b2a1c3/extraction_runs.parquet,VERIFIED,
+SEM2,Batch 50: structured output unsupported,2,case,50 case,4aed448b-929b-564c-a7b8-04b0598577b4,results/semantic/sem2_qwen14b_batches_v6/_partial/batch_0001/1c3eb4a0-f626-4200-8aaa-aa0425b2a1c3/extraction_runs.parquet,VERIFIED,
+Testing,Test methods được định nghĩa,299,test method,tests/,working tree 2026-10-29,tests/,VERIFIED,Đếm tĩnh; không đồng nghĩa tests passed
+Testing,Regression pass/skip hiện tại,TBD,test result,tests/,working tree 2026-10-29,python -m pytest -q,TBD,Không chạy được: No module named pytest

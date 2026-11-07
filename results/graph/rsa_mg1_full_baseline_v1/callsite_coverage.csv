@@ -1,0 +1,7 @@
+language_id,files,callsites,arguments,targets
+javascript,1,85,0,0
+json,10,0,0,0
+python,29,1657,0,0
+shell,54,1544,0,0
+unsupported,279,0,0,0
+yaml,2,0,0,0

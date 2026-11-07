@@ -224,8 +224,8 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
     chosen = client or (MockClaimClient(config) if config.mock else OpenAICompatibleClient(config))
     fingerprint = inference_fingerprint(config, max_segment_tokens=max_segment_tokens)
     context_tokens = estimate_tokens(SYSTEM_PROMPT) + max_segment_tokens + config.max_tokens + 512
-    if context_tokens > 8192:
-        raise ValueError(f"conservative context budget exceeds 8192 tokens: {context_tokens}")
+    if context_tokens > 32768:
+        raise ValueError(f"conservative context budget exceeds 32768 tokens: {context_tokens}")
     if stop_after_cases is not None and stop_after_cases < 1:
         raise ValueError("stop_after_cases must be >= 1")
 

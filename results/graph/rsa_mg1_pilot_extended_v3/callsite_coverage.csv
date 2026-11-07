@@ -1,0 +1,6 @@
+language_id,files,callsites,arguments,targets
+json,1,0,0,0
+python,1,170,192,26
+shell,13,290,242,65
+unsupported,57,0,0,0
+yaml,1,0,0,0

@@ -1,0 +1,11 @@
+extension,language_id,parse_status,file_count,skill_count,entity_count,callsite_count
+.csv,unsupported,unsupported,2,1,0,0
+.json,json,parsed,10,5,3148,0
+.json,unsupported,excluded_evaluation_metadata,47,47,0,0
+.md,unsupported,unsupported,219,100,0,0
+.mjs,javascript,parsed,1,1,285,85
+.py,python,parsed,29,18,3288,1657
+.sh,shell,parse_error,2,2,0,0
+.sh,shell,parsed,52,44,2054,1544
+.txt,unsupported,unsupported,11,10,0,0
+.yaml,yaml,parsed,2,2,118,0

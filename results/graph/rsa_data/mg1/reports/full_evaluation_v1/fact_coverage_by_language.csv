@@ -1,0 +1,15 @@
+fact_family,language_id,record_count,unique_id_count,skill_count,file_count,literal_count,dynamic_unknown_count
+argument,javascript,173,173,1,1,27,146
+argument,python,1979,1979,18,28,851,1128
+argument,shell,1378,1378,44,52,1378,0
+binding,javascript,51,51,1,1,,
+binding,json,1569,1569,5,10,,
+binding,python,976,976,18,29,,
+binding,shell,203,203,40,48,,
+binding,yaml,58,58,2,2,,
+target,javascript,112,112,1,1,11,101
+target,python,694,694,18,28,111,583
+target,shell,293,293,44,52,293,0
+reference,javascript,5,5,1,1,5,0
+reference,python,163,163,18,28,163,0
+reference,shell,85,85,32,32,1,84

@@ -1,0 +1,50 @@
+{
+  "comparison": [
+    {
+      "baseline": 6,
+      "difference": 0,
+      "extended": 6,
+      "metric": "files"
+    },
+    {
+      "baseline": 19,
+      "difference": 17,
+      "extended": 36,
+      "metric": "ast_entities"
+    },
+    {
+      "baseline": 7,
+      "difference": 0,
+      "extended": 7,
+      "metric": "callsites"
+    },
+    {
+      "baseline": 0,
+      "difference": 10,
+      "extended": 10,
+      "metric": "arguments"
+    },
+    {
+      "baseline": 0,
+      "difference": 9,
+      "extended": 9,
+      "metric": "targets"
+    },
+    {
+      "baseline": 0,
+      "difference": 10,
+      "extended": 10,
+      "metric": "bindings"
+    },
+    {
+      "baseline": 0,
+      "difference": 4,
+      "extended": 4,
+      "metric": "references"
+    }
+  ],
+  "dataset_tree_sha256": "af2937646f0c50993a91ce963fbcbeb06d1b427f5810a156c69096e758395802",
+  "interpretation": "Differences measure extraction coverage, not maliciousness accuracy or AST correctness.",
+  "schema_version": "mg1_rsa_comparison_v1",
+  "status": "descriptive_only"
+}

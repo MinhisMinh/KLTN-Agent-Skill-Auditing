@@ -1,0 +1,11 @@
+language_id,extension,parse_status,error_type,classification,file_count,skill_count
+javascript,.mjs,parsed,NONE,covered_or_explicit_other,1,1
+json,.json,parsed,NONE,covered_or_explicit_other,10,5
+python,.py,parsed,NONE,covered_or_explicit_other,29,18
+shell,.sh,parse_error,TreeSitterSyntaxError,parser_failure,2,2
+shell,.sh,parsed,NONE,covered_or_explicit_other,52,44
+unsupported,.csv,unsupported,NONE,not_applicable_document,2,1
+unsupported,.json,excluded_evaluation_metadata,NONE,covered_or_explicit_other,47,47
+unsupported,.md,unsupported,NONE,not_applicable_document,219,100
+unsupported,.txt,unsupported,NONE,not_applicable_document,11,10
+yaml,.yaml,parsed,NONE,covered_or_explicit_other,2,2

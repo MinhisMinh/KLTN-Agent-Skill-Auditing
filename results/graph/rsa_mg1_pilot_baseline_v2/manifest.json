@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "arguments": 0,
+    "ast_entities": 631,
+    "bindings": 0,
+    "callsites": 460,
+    "files": 73,
+    "references": 0,
+    "targets": 0
+  },
+  "created_at_utc": "2026-11-05T10:12:15.825415+00:00",
+  "dataset_tree_sha256": "c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.0"
+  },
+  "evaluation_metadata_excluded_from_features": true,
+  "inventory_manifest_sha256": "38a2d8f61bd1ac982349abe7d770955cc6126a8c2b5c0c73117274a55479ab50",
+  "label_fields_used_for_extraction": false,
+  "mode": "baseline",
+  "outputs": {
+    "annotation_template.csv": "c4d136932308646065ab2c0bb7f7e8a23a8f03324e5b38ff704bae52f838e7f0",
+    "argument_facts.parquet": "72b6db77b55f2bae4266254dd5d0c86cc64d8105c3299879cb7a5cb36bab2347",
+    "ast_entities.parquet": "b9b27685bfd7c01681c6f72d3d80bcb06eb3aaa7a3da9ff5f18217d6fe298ab8",
+    "binding_facts.parquet": "06aa0a3cb0bbf3c187885b50492bc3023832c900d42f6f1ea9015e3b3c9aead8",
+    "binding_resolution_distribution.csv": "2bb814e38a264a515b5447fad9a3efcdc2599a9283e87c9690b50183df7d7183",
+    "callsite_coverage.csv": "37058147b7150cf2da13793cba54b0d5dbacfcb3eaa76d43041f6435205767f3",
+    "callsites.parquet": "7cc85866dee5b49f4c9f50cc1951cdbaeb85f1b2423a4e88c58cc8c3d93b0a30",
+    "extraction_limitations.csv": "8a45a6b7f54b89187e9e2570f8c6a24c55f67fd0b36f43900fae63ee07705af4",
+    "file_coverage.parquet": "f808b62116bce8722515bc4dd99d39ad1479f23f854b9ab6ae1c76448e27b087",
+    "reference_facts.parquet": "c1e0ea5ff9eadd2df0dc86fbe525bd1d2fccffc1e92ab152553bc369089eb92b",
+    "skill_coverage.csv": "3e3af87b88380a9bed3fb014c4f900b658b48a14c6b24c8d270af942b7be8d2a",
+    "target_facts.parquet": "4452f7b3b5cd6dfe4ab2a0ceadadc2a329bb303b2bc219a3dc2d4cd6af098161",
+    "unsupported_unresolved_distribution.csv": "c36c6e83f9d99988f2487fcd3d22199a996ea3a01d631fb08c9b722f2b919adb"
+  },
+  "peak_memory_bytes": null,
+  "runtime_seconds": 0.5684774000001198,
+  "schema_version": "mg1_security_structure_v1",
+  "selected_case_count": 20,
+  "tool_version": "0.1.0"
+}

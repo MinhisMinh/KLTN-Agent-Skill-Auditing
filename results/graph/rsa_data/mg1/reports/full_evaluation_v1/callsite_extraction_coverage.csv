@@ -1,0 +1,9 @@
+language_id,native_ast_kind,callsite_count,with_argument_count,with_argument_percent,with_target_count,with_target_percent,with_both_count,without_argument_count,without_target_count,without_argument_or_target_count,unresolved_callsite_count,interpretation
+javascript,call_expression,83,82,98.79518072289156,67,80.72289156626506,67,1,16,1,12,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"
+javascript,new_expression,2,0,0.0,0,0.0,0,2,2,2,0,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"
+python,Call,1657,1361,82.13639106819554,513,30.959565479782743,513,296,1144,296,139,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"
+shell,command,662,582,87.91540785498489,154,23.26283987915408,154,80,508,80,0,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"
+shell,command_substitution,112,0,0.0,0,0.0,0,112,112,112,0,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"
+shell,expansion,94,0,0.0,0,0.0,0,94,94,94,94,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"
+shell,file_redirect,141,141,100.0,102,72.3404255319149,102,0,39,0,0,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"
+shell,simple_expansion,535,0,0.0,0,0.0,0,535,535,535,535,"absence is non-applicable, unsupported, or unresolved; it is not automatically extraction failure"

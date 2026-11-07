@@ -1,0 +1,3 @@
+case_id,files,ast_entities,callsites,arguments,targets,bindings,references
+rsa_7e87215294b0ca3fa854a8de,3,11,5,0,0,0,0
+rsa_c63472e2cfd3c07f31a8404c,3,8,2,0,0,0,0

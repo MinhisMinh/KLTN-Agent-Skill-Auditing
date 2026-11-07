@@ -10,6 +10,7 @@ from .builder import build_graph
 from .mg1_ast import build_mg1_graph
 from .mg1_multilang import build_mg1_multilang_graph
 from .mg1_multilang_validation import validate_mg1_multilang_directory
+from .rsa_adapter import build_mg1_rsa, compare_mg1_rsa, inventory_rsa_dataset, validate_mg1_rsa
 from .mg2_builder import build_mg2a_operations
 from .mg2a_multilang_builder import build_mg2a_multilang
 from .mg2a_multilang_validation import validate_mg2a_multilang_directory
@@ -67,6 +68,29 @@ def build_parser() -> argparse.ArgumentParser:
         help="validate MG1 multilingual v2 graph, coverage, and callsite artifacts",
     )
     validate_mg1_multilang.add_argument("--graph-dir", type=Path, required=True)
+    rsa_inventory = subparsers.add_parser(
+        "inventory-rsa", help="create a read-only inventory of Runtime Skill Audit packages"
+    )
+    rsa_inventory.add_argument("--dataset-root", type=Path, required=True)
+    rsa_inventory.add_argument("--output-dir", type=Path, required=True)
+    rsa_build = subparsers.add_parser(
+        "build-mg1-rsa", help="run baseline or extended MG1 extraction over an RSA inventory"
+    )
+    rsa_build.add_argument("--inventory-dir", type=Path, required=True)
+    rsa_build.add_argument("--mode", choices=("baseline", "extended"), required=True)
+    rsa_build.add_argument("--output-dir", type=Path, required=True)
+    rsa_build.add_argument("--limit-per-class", type=int)
+    rsa_validate = subparsers.add_parser(
+        "validate-mg1-rsa", help="validate RSA MG1 facts and inventory provenance"
+    )
+    rsa_validate.add_argument("--run-dir", type=Path, required=True)
+    rsa_validate.add_argument("--inventory-dir", type=Path, required=True)
+    rsa_compare = subparsers.add_parser(
+        "compare-mg1-rsa", help="compare descriptive baseline and extended RSA coverage"
+    )
+    rsa_compare.add_argument("--baseline-dir", type=Path, required=True)
+    rsa_compare.add_argument("--extended-dir", type=Path, required=True)
+    rsa_compare.add_argument("--output-dir", type=Path, required=True)
     mg2a = subparsers.add_parser(
         "build-mg2a", help="extract compact MG2A security-operation evidence from MG1"
     )
@@ -300,6 +324,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     elif args.command == "validate-mg1-multilang":
         result = validate_mg1_multilang_directory(args.graph_dir)
+    elif args.command == "inventory-rsa":
+        result = inventory_rsa_dataset(args.dataset_root, args.output_dir)
+    elif args.command == "build-mg1-rsa":
+        result = build_mg1_rsa(
+            inventory_dir=args.inventory_dir,
+            mode=args.mode,
+            output_dir=args.output_dir,
+            limit_per_class=args.limit_per_class,
+        )
+    elif args.command == "validate-mg1-rsa":
+        result = validate_mg1_rsa(args.run_dir, args.inventory_dir)
+    elif args.command == "compare-mg1-rsa":
+        result = compare_mg1_rsa(args.baseline_dir, args.extended_dir, args.output_dir)
     elif args.command == "build-mg2a":
         result = build_mg2a_operations(
             mg1_dir=args.mg1_dir,

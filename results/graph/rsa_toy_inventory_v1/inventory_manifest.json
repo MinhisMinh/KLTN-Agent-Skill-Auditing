@@ -1,0 +1,16 @@
+{
+  "created_at_utc": "2026-11-05T08:46:33.229956+00:00",
+  "dataset_root": "D:\\UIT\\KLTN\\tests\\fixtures\\rsa_toy",
+  "dataset_tree_sha256": "af2937646f0c50993a91ce963fbcbeb06d1b427f5810a156c69096e758395802",
+  "file_count": 6,
+  "outputs": {
+    "evaluation_metadata.parquet": "ff3b10acb3381aaa860c92834f0da8a3cab95d0fc070be4bde0b0ff9358675ea",
+    "files.parquet": "0830fbc9c562aeb99dc3cffdb451b03fe384c66f2f70841d77291b9991a404f5",
+    "skipped_paths.csv": "d1039a1ab4f0406ec4b0e534547ce556ba1e6c8b2782c8362e13240c75a6cca1"
+  },
+  "schema_version": "rsa_inventory_v1",
+  "skill_count": 2,
+  "skills_missing_skill_md": 0,
+  "skipped_path_count": 0,
+  "tool_version": "0.1.0"
+}

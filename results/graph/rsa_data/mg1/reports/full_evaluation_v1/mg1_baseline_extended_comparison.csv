@@ -1,0 +1,8 @@
+metric,baseline,extended,difference,interpretation
+skills,100,100,0,same selected cases
+files,375,375,0,same inventory files
+ast_entities,6418,8893,2475,additional syntax-parent representation for fact evidence
+callsites,3286,3286,0,immutable baseline callsite table retained
+evidence_facts,0,7739,7739,argument+binding+target+reference rows; not detection findings
+runtime_seconds,1.3082451000009314,2.0053608999987773,,manifest-observed wall runtime; environment-specific
+peak_memory_bytes,,,,NOT EVALUATED when null
