@@ -1,0 +1,13 @@
+{
+  "duplicate_operation_id_count": 0,
+  "file_count": 375,
+  "foreign_key_error_count": 0,
+  "invalid_source_span_count": 0,
+  "operation_count": 1285,
+  "parse_error_file_count": 2,
+  "schema_version": "rsa_mg2a_operations_v1",
+  "shell_variable_expansion_count": 629,
+  "skill_count": 100,
+  "status": "valid",
+  "unsupported_file_count": 291
+}

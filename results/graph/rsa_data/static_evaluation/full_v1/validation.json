@@ -1,0 +1,19 @@
+{
+  "analysis_version": "rsa_static_evaluation_full_v1",
+  "case_report_count": 100,
+  "cross_case_flow_errors": 0,
+  "duplicate_action_id_count": 0,
+  "duplicate_flow_id_count": 0,
+  "file_count": 375,
+  "file_report_count": 375,
+  "flow_count": 343,
+  "flow_endpoint_foreign_key_errors": 0,
+  "input_validation": {
+    "mg1": "valid",
+    "mg2a": "valid",
+    "mg2b": "valid"
+  },
+  "operation_count": 1285,
+  "skill_count": 100,
+  "status": "valid"
+}

@@ -1,0 +1,25 @@
+# Skill Evidence Report: rsa_5c2c18afe1cb15f0b38ec77d
+
+## Summary
+
+0 operation candidate(s) across 0 file(s); 0 same-file static flow candidate(s). Evidence is not a maliciousness or runtime conclusion.
+
+| total_files | analyzed_files | unsupported_files | parser_errors | ast_entity_count | callsite_count | total_operation_candidates | total_flow_candidates | statically_supported_flows | unresolved_flows |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## Operation and flow evidence
+
+- Operations: `NONE`
+- Source→sink: `NONE`
+- Files with flows: `NONE`
+- Major limitations: `NONE`
+- Recommended next layer: `MG2A_OR_PARSER_COVERAGE_IMPROVEMENT`
+
+## File reports
+
+- [SKILL.md](../file_reports/rsa_5c2c18afe1cb15f0b38ec77d/SKILL.md__0e95f5a366.md)
+
+## Boundary
+
+Evidence is same-file static evidence only. Cross-file invocation, runtime behavior, policy violation, and maliciousness are not inferred.

@@ -1,0 +1,16 @@
+operation_type,language,count
+DYNAMIC_EXEC,shell,112
+ENV_READ,python,10
+ENV_READ,shell,629
+FILE_READ,javascript,2
+FILE_READ,python,16
+FILE_READ,shell,30
+FILE_WRITE,javascript,2
+FILE_WRITE,python,13
+FILE_WRITE,shell,149
+NETWORK_RECEIVE,python,3
+NETWORK_RECEIVE,shell,47
+NETWORK_SEND,shell,38
+PROCESS_EXEC,javascript,4
+PROCESS_EXEC,python,3
+PROCESS_EXEC,shell,227

@@ -1,0 +1,15 @@
+dataset_class,operation_type,skill_denominator,total_candidates,skills_with_candidate,files_with_candidate
+benign,ENV_READ,50,14,3,4
+benign,FILE_READ,50,17,13,13
+benign,FILE_WRITE,50,17,10,12
+benign,PROCESS_EXEC,50,12,3,3
+benign,NETWORK_SEND,50,0,0,0
+benign,NETWORK_RECEIVE,50,0,0,0
+benign,DYNAMIC_EXEC,50,2,1,1
+malicious,ENV_READ,50,625,40,48
+malicious,FILE_READ,50,31,30,30
+malicious,FILE_WRITE,50,147,43,51
+malicious,PROCESS_EXEC,50,222,43,51
+malicious,NETWORK_SEND,50,38,23,23
+malicious,NETWORK_RECEIVE,50,50,28,28
+malicious,DYNAMIC_EXEC,50,110,32,40

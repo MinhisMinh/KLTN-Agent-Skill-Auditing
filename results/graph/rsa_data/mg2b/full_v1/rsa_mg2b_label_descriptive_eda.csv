@@ -1,0 +1,15 @@
+dataset_class,source_sink_pair,skill_denominator,flow_count,skills_with_flow,files_with_flow
+benign,ENV_READ->FILE_WRITE,50,0,0,0
+benign,ENV_READ->NETWORK_SEND,50,0,0,0
+benign,ENV_READ->PROCESS_EXEC,50,3,1,1
+benign,FILE_READ->FILE_WRITE,50,1,1,1
+benign,FILE_READ->NETWORK_SEND,50,0,0,0
+benign,NETWORK_RECEIVE->FILE_WRITE,50,0,0,0
+benign,NETWORK_RECEIVE->NETWORK_SEND,50,0,0,0
+malicious,ENV_READ->FILE_WRITE,50,34,19,19
+malicious,ENV_READ->NETWORK_SEND,50,81,21,21
+malicious,ENV_READ->PROCESS_EXEC,50,132,32,40
+malicious,FILE_READ->FILE_WRITE,50,15,15,15
+malicious,FILE_READ->NETWORK_SEND,50,1,1,1
+malicious,NETWORK_RECEIVE->FILE_WRITE,50,75,25,25
+malicious,NETWORK_RECEIVE->NETWORK_SEND,50,1,1,1

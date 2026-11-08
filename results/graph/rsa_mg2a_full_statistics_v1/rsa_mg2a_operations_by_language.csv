@@ -1,0 +1,7 @@
+language,file_count,analyzed_file_count,files_with_operations,skills_with_operations,total_operation_candidates,statically_resolved_count,approximate_count,unresolved_count
+javascript,1,1,1,1,8,8,0,0
+json,10,0,0,0,0,0,0,0
+python,29,29,20,15,45,42,3,0
+shell,54,52,52,44,1232,0,188,1044
+unsupported,279,0,0,0,0,0,0,0
+yaml,2,0,0,0,0,0,0,0

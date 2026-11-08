@@ -1,0 +1,8 @@
+stage,metric,count,denominator,percentage
+inventory,skills,100,100,100.0
+inventory,files,375,375,100.0
+MG1,structurally_available_files,94,375,25.066667
+MG2A,files_with_operations,73,375,19.466667
+MG2B,files_with_eligible_endpoints,58,375,15.466667
+MG2B,files_with_flows,50,375,13.333333
+MG2B,eligible_files_without_flow,8,58,13.793103

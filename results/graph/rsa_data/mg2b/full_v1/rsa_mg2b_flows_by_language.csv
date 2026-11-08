@@ -1,0 +1,7 @@
+language_id,file_count,eligible_pair_file_count,analyzed_file_count,flow_file_count,flow_skill_count,source_operation_count,sink_operation_count,flow_candidate_count,statically_supported_flow_count,possible_but_unresolved_flow_count
+javascript,1,1,1,1,1,2,6,1,0,1
+json,10,0,0,0,0,0,0,0,0,0
+python,29,7,7,0,0,29,16,0,0,0
+shell,54,50,50,49,41,706,526,342,22,320
+unsupported,279,0,0,0,0,0,0,0,0,0
+yaml,2,0,0,0,0,0,0,0,0,0

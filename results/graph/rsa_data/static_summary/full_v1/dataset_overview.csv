@@ -1,0 +1,23 @@
+section,metric,value,denominator,percentage,status,interpretation
+inventory,skills,100,100,100.0,VERIFIED,unique case_id rows
+inventory,files,375,375,100.0,VERIFIED,unique inventory file keys
+labels_descriptive_only,benign_skills,50,100,50.0,OBSERVED,not extraction evidence
+labels_descriptive_only,malicious_skills,50,100,50.0,OBSERVED,not extraction evidence
+MG1,baseline_ast_entities,6418,375,NOT_APPLICABLE,OBSERVED,parser entities
+MG1,extended_ast_entities,8893,375,NOT_APPLICABLE,OBSERVED,parser entities plus extension syntax anchors
+MG1,added_extension_anchors,2475,6418,38.563415,OBSERVED,security_structure_evidence:2475
+MG1,callsites,3286,375,NOT_APPLICABLE,OBSERVED,same callsite ID set in Baseline and Extended
+MG1,structural_facts,7739,375,NOT_APPLICABLE,OBSERVED,argument+binding+target+reference
+MG2A,operation_candidates,1285,375,NOT_APPLICABLE,OBSERVED,not confirmed execution
+MG2B,flow_candidates,343,375,NOT_APPLICABLE,OBSERVED,not confirmed runtime flow
+MG2B,flow_evidence_rows,965,343,NOT_APPLICABLE,OBSERVED,bounded static evidence records
+language,files:UNSUPPORTED,279,375,74.4,OBSERVED,inventory file language
+language,files:javascript,1,375,0.266667,OBSERVED,inventory file language
+language,files:json,10,375,2.666667,OBSERVED,inventory file language
+language,files:python,29,375,7.733333,OBSERVED,inventory file language
+language,files:shell,54,375,14.4,OBSERVED,inventory file language
+language,files:yaml,2,375,0.533333,OBSERVED,inventory file language
+coverage,mg1_parse_status:excluded_evaluation_metadata,47,375,12.533333,OBSERVED,unsupported/error is not a safe negative
+coverage,mg1_parse_status:parse_error,2,375,0.533333,OBSERVED,unsupported/error is not a safe negative
+coverage,mg1_parse_status:parsed,94,375,25.066667,OBSERVED,unsupported/error is not a safe negative
+coverage,mg1_parse_status:unsupported,232,375,61.866667,OBSERVED,unsupported/error is not a safe negative

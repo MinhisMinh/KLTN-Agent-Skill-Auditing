@@ -1,0 +1,8 @@
+stage,metric,count,denominator,percentage,interpretation
+MG1,parse_errors,2,375,0.533333,coverage failure; not a safe negative
+MG1,callsites_with_arguments,2166,3286,65.916007,syntactic extraction coverage
+MG1,callsites_with_targets,836,3286,25.441266,target extraction coverage
+MG2A,unresolved_operations,1044,1285,81.245136,requires review; not confirmed behavior
+MG2A,shell_variable_expansions,629,1285,48.949416,origin/sensitivity unresolved
+MG2B,statically_supported_flows,22,343,6.413994,bounded static propagation only
+MG2B,unresolved_flows,321,343,93.586006,uncertainty preserved

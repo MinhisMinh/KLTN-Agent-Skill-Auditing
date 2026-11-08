@@ -1,0 +1,10 @@
+language_id,limitation,count
+javascript,exception_path,1
+javascript,unknown_function_return,1
+shell,shell_command_output_semantics_unresolved,68
+shell,sink_operation_category_approximate,124
+shell,sink_operation_unresolved,218
+shell,source_operation_category_approximate,24
+shell,source_operation_unresolved,318
+shell,special_or_positional_parameter_origin,160
+shell,unsupported_shell_expansion:concatenation,52

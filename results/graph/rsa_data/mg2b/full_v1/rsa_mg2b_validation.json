@@ -1,0 +1,21 @@
+{
+  "cross_case_flow_count": 0,
+  "duplicate_evidence_id_count": 0,
+  "duplicate_flow_id_count": 0,
+  "evidence_count": 965,
+  "file_count": 375,
+  "flow_count": 343,
+  "flow_counts_by_language": {
+    "javascript": 1,
+    "shell": 342
+  },
+  "flow_status_counts": {
+    "POSSIBLE_BUT_UNRESOLVED": 321,
+    "STATICALLY_SUPPORTED": 22
+  },
+  "foreign_key_error_count": 0,
+  "invalid_source_span_count": 0,
+  "schema_version": "rsa_mg2b_flows_v1",
+  "skill_count": 100,
+  "status": "valid"
+}

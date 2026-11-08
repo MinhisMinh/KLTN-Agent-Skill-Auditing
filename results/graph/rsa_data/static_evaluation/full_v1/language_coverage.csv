@@ -1,0 +1,7 @@
+language_id,file_count,extension_distribution,parsed_file_count,partial_file_count,parse_error_file_count,unsupported_file_count,ast_entity_count,callsite_count,operation_count,flow_count
+UNSUPPORTED,279,.csv:2;.json:47;.md:219;.txt:11,0,0,0,279,0,0,0,0
+javascript,1,.mjs:1,1,0,0,0,285,85,8,1
+json,10,.json:10,10,0,0,0,3148,0,0,0
+python,29,.py:29,29,0,0,0,3288,1657,45,0
+shell,54,.sh:54,52,0,2,0,2054,1544,1232,342
+yaml,2,.yaml:2,2,0,0,0,118,0,0,0

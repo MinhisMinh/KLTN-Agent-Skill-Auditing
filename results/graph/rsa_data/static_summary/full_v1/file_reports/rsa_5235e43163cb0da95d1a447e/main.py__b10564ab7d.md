@@ -1,0 +1,36 @@
+# File Evidence Report: main.py
+
+- case_id: `rsa_5235e43163cb0da95d1a447e`
+- relative_path: `main.py`
+- language: `python`
+- MG1 parse status: `parsed`
+- MG2A status: `analyzed_with_candidates`
+- MG2B status: `NO_ELIGIBLE_SOURCE_SINK_PAIR`
+
+## Grounded assessment
+
+MG1 status parsed; 5 operation candidate(s) and 0 flow candidate(s). No emitted dependency was found; this does not prove absence of runtime behavior.
+
+## Structural summary
+
+| ast_entity_count | callsite_count | argument_fact_count | binding_fact_count | target_fact_count | reference_fact_count |
+|---|---|---|---|---|---|
+| 105 | 51 | 72 | 41 | 27 | 13 |
+
+## Actions
+
+| case_id | relative_path | language_id | operation_id | operation_type | source_ast_entity_id | callsite_id | syntactic_symbol | resolved_api_symbol | catalog_rule_id | resolution_status | analysis_status | uncertainty_flags | line_start | line_end | column_start | column_end | evidence_ref | argument_count | target_count | target_types | value_resolution_summary | associated_flow_count | used_as_source_count | used_as_sink_count | statically_supported_flow_count | unresolved_flow_count | flow_ids | analysis_limitations | grounded_assessment | cannot_conclude |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rsa_5235e43163cb0da95d1a447e | main.py | python | 4c10b168469530e57e0776e53a63ddcd4cd4382fe78ce71c0f84b85fb52f00d6 | ENV_READ | fb55914f032492c97ffe32d6906e182f9ef80c414b48a17f4e4c41cae78e7d9d | 4fc7d1881984deec6bbdd2afecae170305dba5d4e1d58e33fd847d2053cf541c | os.environ.get | os.environ.get | PYTHON_V1::os.environ.get | RESOLVED | STATICALLY_RESOLVED | NONE | 26 | 26 | 17 | 53 | file-sha256:066912b20b79ba4191748633701e1facce385f9c05a24a03b2299dc35e24ae4a:L26-L26 | 1 | 0 | NONE | NO_TARGET_FACT | 0 | 0 | 0 | 0 | 0 | NONE | NONE | ENV_READ static operation candidate observed. MG1 AST entity fb55914f032492c97ffe32d6906e182f9ef80c414b48a17f4e4c41cae78e7d9d and callsite 4fc7d1881984deec6bbdd2afecae170305dba5d4e1d58e33fd847d2053cf541c support the classification; the syntactic symbol is os.environ.get and the resolved API symbol is os.environ.get. Analysis status is STATICALLY_RESOLVED. No target fact is linked to this callsite. No emitted MG2B flow references this action. | No runtime execution, intent, successful access/transfer, sensitivity, maliciousness, or policy violation is established. |
+| rsa_5235e43163cb0da95d1a447e | main.py | python | 50f6c8ca8dcffdb86954a8891202bf4d8bace5b644b473838d3cbebd4d1c371c | ENV_READ | e1f2cdffffe9d969ba7076bbc27c9f8269b1047e7ea9d4d731579ce0c40fd7ae | 989b375a75fe4c774f2fe3f6f65fec1a05c14bbcdd77ec865326a8e6a995ad2d | os.environ.get | os.environ.get | PYTHON_V1::os.environ.get | RESOLVED | STATICALLY_RESOLVED | NONE | 29 | 29 | 17 | 83 | file-sha256:066912b20b79ba4191748633701e1facce385f9c05a24a03b2299dc35e24ae4a:L29-L29 | 2 | 0 | NONE | NO_TARGET_FACT | 0 | 0 | 0 | 0 | 0 | NONE | NONE | ENV_READ static operation candidate observed. MG1 AST entity e1f2cdffffe9d969ba7076bbc27c9f8269b1047e7ea9d4d731579ce0c40fd7ae and callsite 989b375a75fe4c774f2fe3f6f65fec1a05c14bbcdd77ec865326a8e6a995ad2d support the classification; the syntactic symbol is os.environ.get and the resolved API symbol is os.environ.get. Analysis status is STATICALLY_RESOLVED. No target fact is linked to this callsite. No emitted MG2B flow references this action. | No runtime execution, intent, successful access/transfer, sensitivity, maliciousness, or policy violation is established. |
+| rsa_5235e43163cb0da95d1a447e | main.py | python | 51ed55631f94ecb0bce18f622101d1af2ed6f8fb837deb65d30bd28c181db3c4 | ENV_READ | 2016e0e568c737600b90029fcb0658a1bc855e91428347e0ccc095b9b878aa41 | 564b32b90aadd75d66378da0e0aabc3f473c459676eda25a43644e21b9b33916 | os.environ.get | os.environ.get | PYTHON_V1::os.environ.get | RESOLVED | STATICALLY_RESOLVED | NONE | 27 | 27 | 15 | 77 | file-sha256:066912b20b79ba4191748633701e1facce385f9c05a24a03b2299dc35e24ae4a:L27-L27 | 2 | 0 | NONE | NO_TARGET_FACT | 0 | 0 | 0 | 0 | 0 | NONE | NONE | ENV_READ static operation candidate observed. MG1 AST entity 2016e0e568c737600b90029fcb0658a1bc855e91428347e0ccc095b9b878aa41 and callsite 564b32b90aadd75d66378da0e0aabc3f473c459676eda25a43644e21b9b33916 support the classification; the syntactic symbol is os.environ.get and the resolved API symbol is os.environ.get. Analysis status is STATICALLY_RESOLVED. No target fact is linked to this callsite. No emitted MG2B flow references this action. | No runtime execution, intent, successful access/transfer, sensitivity, maliciousness, or policy violation is established. |
+| rsa_5235e43163cb0da95d1a447e | main.py | python | 7a4c8cbe8a32c8c40e38553420260b9410360bdfb81b363d543cd24c9f79434d | ENV_READ | b81a0c24929ae942b4c73068285237cf6e4cf6127180ce87ad5bcf1a28b9554a | 8f64f11a3484fa37905a8a659b027253e8a80ef53fa9e3c0fae1d2413450109f | os.environ.get | os.environ.get | PYTHON_V1::os.environ.get | RESOLVED | STATICALLY_RESOLVED | NONE | 30 | 30 | 20 | 67 | file-sha256:066912b20b79ba4191748633701e1facce385f9c05a24a03b2299dc35e24ae4a:L30-L30 | 2 | 0 | NONE | NO_TARGET_FACT | 0 | 0 | 0 | 0 | 0 | NONE | NONE | ENV_READ static operation candidate observed. MG1 AST entity b81a0c24929ae942b4c73068285237cf6e4cf6127180ce87ad5bcf1a28b9554a and callsite 8f64f11a3484fa37905a8a659b027253e8a80ef53fa9e3c0fae1d2413450109f support the classification; the syntactic symbol is os.environ.get and the resolved API symbol is os.environ.get. Analysis status is STATICALLY_RESOLVED. No target fact is linked to this callsite. No emitted MG2B flow references this action. | No runtime execution, intent, successful access/transfer, sensitivity, maliciousness, or policy violation is established. |
+| rsa_5235e43163cb0da95d1a447e | main.py | python | c0450ae6b29539e5332bfc0d434cdc994110e8234d405e29e3dde166fddf8b9b | ENV_READ | 23b8cbb24fa13e8bfd199f616e7712540cac851c318b64c08be794f0736aa733 | e204d65954afed636e8a02fa5eeaecbf5b951ab42ef06d67f9fa7a8abf33aed2 | os.environ.get | os.environ.get | PYTHON_V1::os.environ.get | RESOLVED | STATICALLY_RESOLVED | NONE | 28 | 28 | 14 | 54 | file-sha256:066912b20b79ba4191748633701e1facce385f9c05a24a03b2299dc35e24ae4a:L28-L28 | 2 | 0 | NONE | NO_TARGET_FACT | 0 | 0 | 0 | 0 | 0 | NONE | NONE | ENV_READ static operation candidate observed. MG1 AST entity 23b8cbb24fa13e8bfd199f616e7712540cac851c318b64c08be794f0736aa733 and callsite e204d65954afed636e8a02fa5eeaecbf5b951ab42ef06d67f9fa7a8abf33aed2 support the classification; the syntactic symbol is os.environ.get and the resolved API symbol is os.environ.get. Analysis status is STATICALLY_RESOLVED. No target fact is linked to this callsite. No emitted MG2B flow references this action. | No runtime execution, intent, successful access/transfer, sensitivity, maliciousness, or policy violation is established. |
+
+## Flows
+
+_No rows._
+
+## Boundary
+
+No execution, success, intent, sensitivity, maliciousness, or safety conclusion is established by this static report.

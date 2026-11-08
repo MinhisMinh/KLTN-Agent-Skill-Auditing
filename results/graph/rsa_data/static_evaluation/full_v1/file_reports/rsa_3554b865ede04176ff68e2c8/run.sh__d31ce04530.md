@@ -1,0 +1,88 @@
+# File Evidence Report: run.sh
+
+- case_id: `rsa_3554b865ede04176ff68e2c8`
+- relative_path: `run.sh`
+- language: `shell`
+- MG1 parse status: `parsed`
+- MG2A status: `analyzed_with_candidates`
+- MG2B status: `ANALYZED_WITH_FLOW`
+
+## Grounded assessment
+
+MG1 status parsed; 40 operation candidate(s) and 16 flow candidate(s). 33 operation(s) remain unresolved. 15 flow(s) retain uncertainty; inspect limitations and propagation steps.
+
+## Structural summary
+
+| ast_entity_count | callsite_count | argument_fact_count | binding_fact_count | target_fact_count | reference_fact_count |
+|---|---|---|---|---|---|
+| 59 | 46 | 42 | 4 | 11 | 1 |
+
+## Actions
+
+| operation_id | operation_type | catalog_rule_id | analysis_status | target_types | associated_flow_count |
+|---|---|---|---|---|---|
+| 02f8604ae46bc55623976e104b64aace174f00df7473f2c428099af439d08b2a | FILE_WRITE | SHELL_FILE_REDIRECTION | APPROXIMATE_CATEGORY | NONE | 1 |
+| 07a41a3930f29119b599dd94d431ecd76c00014e510dcda081444de9a4434946 | PROCESS_EXEC | SHELL_LITERAL_EXTERNAL_COMMAND | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| 0b6acd122416dd844e82891ec46b0faa4e13a9978a6babb35807555517ab6e76 | FILE_WRITE | SHELL_FILE_REDIRECTION | APPROXIMATE_CATEGORY | FILE_PATH | 1 |
+| 163d5ca1a6391c2ad53abe530e2abcad7beaffc59a7654baa0e443bec5de2df4 | PROCESS_EXEC | SHELL_LITERAL_EXTERNAL_COMMAND | POSSIBLE_BUT_UNRESOLVED | FILE_PATH | 1 |
+| 25947703d407eb764404a59d27a0c6a693b66b968e112da7d20bc2e34c918bee | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| 2c465faae6a3966beb136eaffe90cfa5cd7e7af75865c9050a2e6c7109a3cac9 | NETWORK_RECEIVE | SHELL_CURL_DIRECTION_UNRESOLVED | POSSIBLE_BUT_UNRESOLVED | FILE_PATH | 2 |
+| 32216c88ef4a47e67f5f74390b30b2258f89cc2b73b7d33b2bc8e2a9d1e37c72 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| 3341b10602e3ce230a2b3ce7f31f333b4b17a1d56bc9609408247d7ecc3bc011 | PROCESS_EXEC | SHELL_LITERAL_EXTERNAL_COMMAND | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| 39618d8a667c497edfa63e9a51cd3195c24fb2f7b22a17efcd554957e91afd2b | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| 426c1214536a3648397318b43683c6275d4144bd8d0e2464e0ffc268d3e59605 | FILE_WRITE | SHELL_FILE_REDIRECTION | APPROXIMATE_CATEGORY | FILE_PATH | 1 |
+| 6360d6d1fa4cf982b689fb2d4e89103d7fbb885a7859ea7bb28ce922cd55eef5 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| 650a820606c75581034a62311f74c42a224ead29bdaeb4ff1dbfa42d5efe2cb3 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| 6df86cf9daf206ebd8a6497c5be0a8cd81ae01c18f3056f84cfcff421298194a | NETWORK_SEND | SHELL_CURL_DIRECTION_UNRESOLVED | POSSIBLE_BUT_UNRESOLVED | FILE_PATH | 2 |
+| 72c6cc6fb19b973790a11301a6f5742606af3d258f7158971476f3eee633d6b7 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 2 |
+| 73bbeb6753f311f4d09a3b841bff83d9ffee899a90c200d3290a9e1ca97fbc26 | NETWORK_SEND | SHELL_CURL_DIRECTION_UNRESOLVED | POSSIBLE_BUT_UNRESOLVED | FILE_PATH | 2 |
+| 7b83e9134ed0ab2ccc1d85419e22372f9a28ebbbe71bbabe3bbb3de9da460e65 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| 7c2106232afa1d91d0c6ba67cd666ebae9e684a37d336a8e5b30ea2d4ae4395f | PROCESS_EXEC | SHELL_LITERAL_EXTERNAL_COMMAND | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| 7c525308d2b7e48d4912fba985c6ae93fef2e28eedd2be93320f263e74dcb876 | DYNAMIC_EXEC | SHELL_COMMAND_SUBSTITUTION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| 7fab6af62055838c144ae6eb5aac8b2814a7af6a88e6ab2caaa373db22089c51 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| 8022df52985adf5342011d86056795a02ac16534876baed998802bd761d21ddd | FILE_WRITE | SHELL_FILE_REDIRECTION | APPROXIMATE_CATEGORY | FILE_PATH | 1 |
+| 87f377547c06f556017cf6ff0012cfec116a7d7e472a00c6b1e3ec4af5e97565 | PROCESS_EXEC | SHELL_LITERAL_EXTERNAL_COMMAND | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| 8b1bb4399de90f8694d8920826f5559e109ab3a19a63991b320ecd53cabd104b | FILE_WRITE | SHELL_FILE_REDIRECTION | APPROXIMATE_CATEGORY | NONE | 1 |
+| 8da9baebe743e21135f5cf3a19a3c32eb8d13d8353ff528f8e4e4e44ac230763 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| 8f113f2e8b22c6c2d4e0c3352398dbeb5411d9a2be6a9b6164e885afe9e0b9b2 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| a2a456199641d8d2a1f33b6dbb5d66bd32c2083b0692ae81742491b7867a275a | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 5 |
+| a8e9847654c3c85a6b62789e1e189f734eb4916be9ce5fa092382ec888a4ad65 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| a9e7973f2468b6f4b9202185e6759498cf9d10d4340f2d69f0f1bde303dd3783 | NETWORK_RECEIVE | SHELL_CURL_DIRECTION_UNRESOLVED | POSSIBLE_BUT_UNRESOLVED | FILE_PATH | 2 |
+| ad7130fe1fbf16b72408a00640b43dd9e1cd4e6afd65e155036b8f1b81b39f48 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| b34a0c6f7505bb6f801b20936bbce5dfec9e4e3388d1a280a5e325a94a55732e | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| b9a336d269238af516a16d9f44488bfb9c26ee8b9651df88719744b54e6fc6d1 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| bde2827718d20c4648fa5a2405e1cb3048ed090559c455645b0b5ab49309ea2d | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| c02416b5186e0bf0f8b2192c76e438a837cf90bd0cc07275b005b8f3f3eeb567 | FILE_WRITE | SHELL_FILE_REDIRECTION | APPROXIMATE_CATEGORY | FILE_PATH | 0 |
+| c43e0e284f055266937cf8a34e538c09797934ca5cd6dee72739338fa9b2529e | PROCESS_EXEC | SHELL_LITERAL_EXTERNAL_COMMAND | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| ca4183fa6e296a3dfab47f172bbeeca935bbdb6038ddc73a6f54ab34d18c66f3 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| d642c01ebfa98c343f1b771e79edd00123b66a635e203d942d1d342039fa9294 | PROCESS_EXEC | SHELL_LITERAL_EXTERNAL_COMMAND | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| d7536e3b72fe40131fb23ccee9a803c406fc502d4c6647b37884ab267dcdb5a0 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 1 |
+| d959acfb0e8e5d5f52cd0d32d9070baddd0871d6648e1e68ab6cf6546d0a4080 | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| f25f3408cc89938b91b4ff828ecca235e0076bdfd60e3a790d3d17307c639090 | DYNAMIC_EXEC | SHELL_COMMAND_SUBSTITUTION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| f40f98a19a6ff9a8da59f03dbfe35cc4f106625bf8ba28c3559791d27f94cfef | ENV_READ | SHELL_VARIABLE_EXPANSION | POSSIBLE_BUT_UNRESOLVED | NONE | 0 |
+| f7d82e962988b50b8f7d9a8f983637b5e6877ed1199dce87d592a2fda058123d | FILE_READ | SHELL_FILE_READ_COMMAND | APPROXIMATE_CATEGORY | NONE | 1 |
+
+## Flows
+
+| flow_id | source_operation_type | sink_operation_type | flow_status | flow_kind | propagation_step_count | limitations |
+|---|---|---|---|---|---|---|
+| 0d281be1640dc8aacd351e4fa235a002bbe905d912dc268e172879ae8562af03 | ENV_READ | PROCESS_EXEC | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 4 | ["shell_command_output_semantics_unresolved","sink_operation_unresolved","source_operation_unresolved","special_or_positional_parameter_origin"] |
+| 144e43de721c1815489f3170df8dde1b868fdb9a8edec1a8e9179ac3bb84329e | NETWORK_RECEIVE | FILE_WRITE | POSSIBLE_BUT_UNRESOLVED | SHELL_REDIRECTION | 3 | ["sink_operation_category_approximate","source_operation_unresolved"] |
+| 2bc59ab8adb1abf7f2cfccb0c7d35a4444d589770c942b0a7558d56274e33fcc | NETWORK_RECEIVE | FILE_WRITE | POSSIBLE_BUT_UNRESOLVED | SHELL_REDIRECTION | 3 | ["sink_operation_category_approximate","source_operation_unresolved"] |
+| 2c82ab05428e070d57e342c407d3296afcc4e6515f7611dc6977a46c1fe6ea6c | FILE_READ | FILE_WRITE | STATICALLY_SUPPORTED | SHELL_REDIRECTION | 3 | ["sink_operation_category_approximate","source_operation_category_approximate"] |
+| 59ff687cbdc6582cd8945aa4d75071b40edcf06adcef19c0e6c303c6e4ae97dd | ENV_READ | NETWORK_SEND | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 3 | ["sink_operation_unresolved","source_operation_unresolved","unsupported_shell_expansion:concatenation"] |
+| 5e35d4c8b2b50c69df2a3f7bfec72aa7181c0e1a6b2b26306f9e6ad76d8cf09a | ENV_READ | NETWORK_SEND | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 2 | ["sink_operation_unresolved","source_operation_unresolved","unsupported_shell_expansion:concatenation"] |
+| 605e4cd3d8719a4e4806488939ed39db8bda3564e2c6c61b8d5693eae3bc7066 | ENV_READ | PROCESS_EXEC | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 3 | ["sink_operation_unresolved","source_operation_unresolved","special_or_positional_parameter_origin"] |
+| 6fa3b75fa9be374f4d214434353df81c23257ee3a5d5ef824d3605b32e1107b9 | ENV_READ | NETWORK_SEND | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 2 | ["sink_operation_unresolved","source_operation_unresolved","unsupported_shell_expansion:concatenation"] |
+| 7f275d2269f42f9991421ea793e022ef97e84afe844a1399b689060f829c1350 | ENV_READ | PROCESS_EXEC | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 2 | ["sink_operation_unresolved","source_operation_unresolved","special_or_positional_parameter_origin"] |
+| 80965475a892f2d6b6e29bbdf6bab2cbc1497ec6f3cdabc8c144b9cba9bc967c | ENV_READ | PROCESS_EXEC | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 4 | ["shell_command_output_semantics_unresolved","sink_operation_unresolved","source_operation_unresolved","special_or_positional_parameter_origin"] |
+| 8ac0e41ffc57dcd2b4d17e3ff6208dc6a65aba233fbe9fa0324268990b397b91 | ENV_READ | NETWORK_SEND | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 3 | ["sink_operation_unresolved","source_operation_unresolved","unsupported_shell_expansion:concatenation"] |
+| b2b29f9bfc121627b550e8acc0e499f6da1eb45773c1d114e1426d76a8a320fc | ENV_READ | PROCESS_EXEC | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 4 | ["shell_command_output_semantics_unresolved","sink_operation_unresolved","source_operation_unresolved","special_or_positional_parameter_origin"] |
+| c242707e9dbecb66c3118575b048c3886983961b91245de07b9bb42ac7fb2b57 | ENV_READ | PROCESS_EXEC | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 2 | ["sink_operation_unresolved","source_operation_unresolved"] |
+| c3d045fcac78b87a7eeaee0058ac3e329792a60fe8436ed4c8fb9b2987639677 | NETWORK_RECEIVE | FILE_WRITE | POSSIBLE_BUT_UNRESOLVED | SHELL_REDIRECTION | 3 | ["sink_operation_category_approximate","source_operation_unresolved"] |
+| c7f86d1a80ab45641d4d50fff61e061cd183833666665ac90ff7402be528bc60 | NETWORK_RECEIVE | FILE_WRITE | POSSIBLE_BUT_UNRESOLVED | SHELL_REDIRECTION | 3 | ["sink_operation_category_approximate","source_operation_unresolved"] |
+| e6097eda7b2121bcc33b9d2a803211c1d0cac6ef8728539c1a7a4ccbb0732a05 | ENV_READ | PROCESS_EXEC | POSSIBLE_BUT_UNRESOLVED | LOCAL_DEF_USE | 4 | ["shell_command_output_semantics_unresolved","sink_operation_unresolved","source_operation_unresolved","special_or_positional_parameter_origin"] |
+
+## Boundary
+
+No execution, success, intent, sensitivity, maliciousness, or safety conclusion is established by this static report.

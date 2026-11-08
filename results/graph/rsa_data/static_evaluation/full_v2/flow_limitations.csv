@@ -1,0 +1,10 @@
+limitation,count,flow_denominator,percentage
+source_operation_unresolved,318,343,92.71137
+sink_operation_unresolved,218,343,63.556851
+special_or_positional_parameter_origin,160,343,46.64723
+sink_operation_category_approximate,124,343,36.151603
+shell_command_output_semantics_unresolved,68,343,19.825073
+unsupported_shell_expansion:concatenation,52,343,15.16035
+source_operation_category_approximate,24,343,6.997085
+exception_path,1,343,0.291545
+unknown_function_return,1,343,0.291545

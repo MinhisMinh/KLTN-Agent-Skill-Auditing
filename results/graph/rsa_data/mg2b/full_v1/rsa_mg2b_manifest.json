@@ -1,0 +1,70 @@
+{
+  "analysis_budgets": {
+    "max_ast_nodes": 100000,
+    "max_candidate_pairs": 10000,
+    "max_propagation_depth": 256,
+    "max_source_bytes": 16777216,
+    "max_statements": 10000
+  },
+  "contains_confirmed_exfiltration": false,
+  "contains_confirmed_remote_execution": false,
+  "counts": {
+    "by_language": {
+      "javascript": 1,
+      "shell": 342
+    },
+    "by_status": {
+      "POSSIBLE_BUT_UNRESOLVED": 321,
+      "STATICALLY_SUPPORTED": 22
+    },
+    "eligible_pair_files": 58,
+    "evidence": 965,
+    "files": 375,
+    "flows": 343,
+    "operations": 1285,
+    "sink_operations": 548,
+    "skills": 100,
+    "source_operations": 737
+  },
+  "created_at_utc": "2026-11-07T16:53:18.184118+00:00",
+  "dataset_tree_sha256": "c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "input_directories": {
+    "inventory": "D:\\UIT\\KLTN\\results\\graph\\rsa_inventory_v1",
+    "mg1": "D:\\UIT\\KLTN\\results\\graph\\rsa_mg1_full_extended_v2",
+    "mg2a": "D:\\UIT\\KLTN\\results\\graph\\rsa_mg2a_full_statistics_v1"
+  },
+  "input_hashes": {
+    "inventory_files.parquet": "2fc785848738c6ea436e290593de1e652fa936354f9e88c4c9589b6dff35bbca",
+    "inventory_manifest.json": "38a2d8f61bd1ac982349abe7d770955cc6126a8c2b5c0c73117274a55479ab50",
+    "mg1_file_coverage.parquet": "d2a93e0fbd22308e2a2383e9f423697e4522ccf498a3a1d0d1545e5689f033c0",
+    "mg1_manifest.json": "4d7eeaf7e46f301f34e8d3f14386fdf1c5eed75ff51a945285a5c3c8d0e2752d",
+    "mg2a_manifest.json": "f089496922d23f966443fede86fe5238ef389c271842c66ae0229a854cb98970",
+    "mg2a_operations.parquet": "ab925f15dd1696fe607c7b51c02176b0234cf85093dd1bfb9b23e6055eedf6b9"
+  },
+  "label_fields_used_for_extraction": false,
+  "outputs": {
+    "rsa_mg2b_analysis_limitations.csv": "bc0d4d9e8bc53c69c92d7683bdeb456c52827493aa50451c96504633a69a8491",
+    "rsa_mg2b_flow_candidates.parquet": "e053ade1ca79655e9ddfce2ff9af2a197d2c636c4b7b11fa4788020e45098acb",
+    "rsa_mg2b_flow_evidence.parquet": "9ecc7c9fe1a61265ce6f9f92ae5b9956a4825c3cf08076682c66d94d97ca65c2",
+    "rsa_mg2b_flows_by_file.csv": "0ed88736f2ce51ce68e36efd244544461f56e692bf0bca408b3ea801e5160d97",
+    "rsa_mg2b_flows_by_language.csv": "f7807ab18e23790d34ff04709c3d3a7205255ecaf707fbe4268f59eac0876d73",
+    "rsa_mg2b_flows_by_skill.csv": "dd79a19a337a40e30955d6355b748618fd658132c7bec363d989429775310715",
+    "rsa_mg2b_label_descriptive_eda.csv": "ed7abf6add11d4d5a0a5c76a324868a8cbca27aacfbb49f6eb74378c504de2f0",
+    "rsa_mg2b_report.md": "7ba944f798b1f4df70cdad0fe2b2170a7d0df60de5f2c33f7c489e1acd0ee8a0",
+    "rsa_mg2b_review_queue.csv": "5ea6b04c3c38bbf766518f9693a13fe9cda2eb7816e73dc900541cc1cdf08885",
+    "rsa_mg2b_source_sink_distribution.csv": "bb5a08c0744d70cec2d4b9e6c15e980424e153f5585545ad87f08a440caafeb8",
+    "rsa_mg2b_status_distribution.csv": "8abb4a0dd7eff3b837713891a5071a7552a5f85e98a59077cfc6e118c1497e6f"
+  },
+  "peak_memory_bytes": null,
+  "rsa_skill_code_executed": false,
+  "rule_version": "rsa_mg2b_rules_v1",
+  "runtime_seconds": 1.8822471000021324,
+  "schema_version": "rsa_mg2b_flows_v1",
+  "semantic_boundary": "static intraprocedural per-file candidate relationships only",
+  "tool_version": "0.1.0"
+}
