@@ -1,0 +1,11 @@
+{
+  "contains_risk_prediction": false,
+  "contains_runtime_behavior": false,
+  "edge_count": 3300,
+  "fusion_status": "DELTA_ONLY",
+  "input_ioc_sha256": "4a7813f2570c9d5c1fd3a781e11db509edef1372242eaea11a0500d92d021dad",
+  "input_vt_sha256": "49c8cf61be975a3dedca0d503cdc69cf11c7d7714a3f8b2d8fd50337434e092c",
+  "node_count": 3318,
+  "schema_version": "ioc_graph_delta_v1",
+  "validation_status": "pending_independent_validation"
+}

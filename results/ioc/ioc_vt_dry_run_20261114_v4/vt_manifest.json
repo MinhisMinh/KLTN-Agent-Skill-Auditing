@@ -1,0 +1,32 @@
+{
+  "api_requests": 0,
+  "cache_hits": 0,
+  "contains_api_keys": false,
+  "eligible_count": 260,
+  "failovers": 0,
+  "file_upload_count": 0,
+  "input": "results\\ioc\\ioc_offline_pilot_20261114_v4\\ioc_records.parquet",
+  "key_slots": [],
+  "mode": "DRY_RUN",
+  "output_artifacts": {
+    "enrichment_validation.json": {
+      "sha256": "d69dbea3fbca0d95944d7c12d8665df23bfdb305ab9dcf1f970ed948bd9b9b13",
+      "size_bytes": 108
+    },
+    "pipeline_events.jsonl": {
+      "sha256": "4c028913c658134759915d894a3b5de4a26b0956be5c51306778ff0b83da75eb",
+      "size_bytes": 241995
+    },
+    "vt_enrichment.parquet": {
+      "sha256": "f2f3293df324d66d7f217f61163a042ad554c15e096dab1c493438c166c24987",
+      "size_bytes": 19466
+    }
+  },
+  "rate_limits": 0,
+  "record_count": 389,
+  "run_id": "ioc_vt_dry_run_20261114_v4",
+  "schema_version": "vt_enrichment_v1",
+  "skipped_count": 129,
+  "url_submission_count": 0,
+  "validation_status": "valid"
+}

@@ -346,6 +346,18 @@
 - **Consequences:** V2 IDs are intentionally not comparable to v1 IDs. V1 remains independently readable/validatable. RSA Full v2 has zero duplicate argument/binding IDs and preserves the complete v1 argument semantic multiset; false Python bindings are removed.
 - **Evidence:** `docs/mg1_security_structure_v2.md`; `src/auditor/graph/mg1_security_contracts.py`; `src/auditor/graph/mg1_security_structure.py`; `tests/test_graph_mg1_security_structure.py`; `results/graph/rsa_mg1_full_extended_v2/`.
 
+## DEC-2026-035 — Add IOC evidence and opt-in threat-intelligence as a separate graph delta
+
+- **Date:** 2026-11-14
+- **Status:** Proposed; implementation, mocked tests, offline pilot, dry-run and independent validation complete
+- **Owner:** TBD
+- **Supersedes:** None
+- **Context:** Semantic claims and code operations do not preserve normalized network indicators or time-scoped external threat-intelligence metadata, while external lookup itself has privacy/quota implications.
+- **Options considered:** Embed IOC fields in existing MG2 artifacts; treat every URL regex hit as executed/malicious; publish a provenance-preserving IOC contract and separately gated threat-intelligence delta.
+- **Decision and rationale:** Keep MG/SEM artifacts immutable. Publish `ioc_records_v1`, `vt_enrichment_v1`, and `ioc_graph_delta_v1`; require exact source provenance and unique case/path/span links; default VT to offline dry-run; prohibit uploads/submissions and separate static, threat-intelligence, and runtime semantics.
+- **Consequences:** IOC evidence can be independently validated and later fused without changing source graph status. Live VT remains explicit opt-in; human-verified IOC accuracy, symbolic endpoint resolution, public-suffix completeness, canonical fusion, and runtime confirmation remain TBD.
+- **Evidence:** `docs/ioc_threat_intelligence_methodology.md`; `docs/architecture_multiview.md`; `src/auditor/ioc/`; `tests/test_ioc_*.py`; `results/ioc/ioc_offline_pilot_20261114_v4/`; `results/ioc/ioc_vt_dry_run_20261114_v4/`; `results/ioc/ioc_graph_delta_pilot_20261114_v4/`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

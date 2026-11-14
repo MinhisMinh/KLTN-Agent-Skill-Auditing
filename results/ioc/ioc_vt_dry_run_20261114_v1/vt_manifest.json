@@ -1,0 +1,18 @@
+{
+  "api_requests": 0,
+  "cache_hits": 0,
+  "contains_api_keys": false,
+  "eligible_count": 1062,
+  "failovers": 0,
+  "file_upload_count": 0,
+  "input": "results\\ioc\\ioc_offline_pilot_20261114_v1\\ioc_records.parquet",
+  "key_slots": [],
+  "mode": "DRY_RUN",
+  "rate_limits": 0,
+  "record_count": 1098,
+  "run_id": "ioc_vt_dry_run_20261114_v1",
+  "schema_version": "vt_enrichment_v1",
+  "skipped_count": 36,
+  "url_submission_count": 0,
+  "validation_status": "pending_independent_validation"
+}

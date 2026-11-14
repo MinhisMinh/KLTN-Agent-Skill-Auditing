@@ -1,0 +1,64 @@
+{
+  "api_request_count": 0,
+  "cache_hits": 0,
+  "completed_at_utc": "2026-11-14T05:32:16.671686+00:00",
+  "contains_runtime_observation": false,
+  "dataset_scope": {
+    "case_count": 3,
+    "case_ids": [
+      "case_00075",
+      "case_00384",
+      "case_04367"
+    ]
+  },
+  "deduplicated_count": 389,
+  "eligible_count": 0,
+  "error_distribution": {},
+  "failover_events": 0,
+  "flow_link_count": 0,
+  "input_artifacts": {
+    "benchmark_zip": {
+      "path": "Project\\Dataset\\SkillTrustBench\\skilltrustbench_data\\benchmark_full_v1.0.zip",
+      "sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4"
+    },
+    "mg2_dir": "results\\graph\\mg2_unified_multilang_full_v2"
+  },
+  "ioc_count": 389,
+  "ioc_type_distribution": {
+    "DOMAIN": 197,
+    "DYNAMIC_ENDPOINT": 44,
+    "ENDPOINT_PATH": 73,
+    "IP_ADDRESS": 1,
+    "URL": 74
+  },
+  "mode": "offline_static",
+  "operation_link_count": 145,
+  "output_artifacts": {
+    "extraction_failures.json": {
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "size_bytes": 4
+    },
+    "ioc_records.parquet": {
+      "sha256": "687d252afda78551c3d534b15549f55fcee5cff77f6a1a3860ac1bdfb8b983d1",
+      "size_bytes": 31696
+    },
+    "pipeline_events.jsonl": {
+      "sha256": "7bd20cc8f7b417ca752d0450fca151a4f31223c9ba26719f60e5ee98779df057",
+      "size_bytes": 570841
+    },
+    "source_inventory.json": {
+      "sha256": "0a986c8dbcf82c0ebb3d06b33d7166c86956fa8de8b80e151f1b7101680a5ddb",
+      "size_bytes": 13899
+    }
+  },
+  "rate_limit_events": 0,
+  "run_id": "ioc_offline_pilot_20261114_v3",
+  "schema_version": "ioc_records_v1",
+  "skipped_count": 0,
+  "started_at_utc": "2026-11-14T05:32:14.920671+00:00",
+  "tool": {
+    "name": "kltn-auditor-ioc",
+    "version": "0.1.0"
+  },
+  "validation_status": "pending_independent_validation"
+}

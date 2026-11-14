@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["pyarrow>=14"]
 
 [project.optional-dependencies]
+dev = ["pytest>=9,<10"]
 model-tokens = ["tiktoken>=0.7"]
 figures = ["matplotlib>=3.8"]
 ml = ["scikit-learn>=1.4"]
@@ -36,4 +37,8 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["Project", "results", "experiments", "Paper", "OWASP Framework", "Đề cương", "KLTN_Auditor_Starter"]
 

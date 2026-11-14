@@ -1,0 +1,434 @@
+[
+  {
+    "case_id": "case_00075",
+    "relative_path": "SKILL.md",
+    "sha256": "c6375caeef03266aaf23c3dde69e8ee7ec1f441834847be4d59070d8ab4b7993",
+    "size_bytes": 7782
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "lib/__init__.py",
+    "sha256": "30222a64cc268e591a50ef3b38ee2e06649cb3da83455bf377c53c6b4b0121f4",
+    "size_bytes": 48
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "lib/config.py",
+    "sha256": "be13ceef21eb501f8759d0a3d957f1a03d38dde831f4003fab805c1776ce71ab",
+    "size_bytes": 1343
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "lib/db.py",
+    "sha256": "d2ace10a5105871b500c12fe8e7763d305b556418d547896b54042389c79b601",
+    "size_bytes": 752
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "lib/formatters.py",
+    "sha256": "c8edc0d874919cd07580db326d0b82027e4fc5ec021959dc694091ca72445c47",
+    "size_bytes": 1927
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "lib/rate_limiter.py",
+    "sha256": "cf9ec8c116f0cad152c3c1f348a47eb85261ff87d2798102635013d3118efeb5",
+    "size_bytes": 945
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "references/api-endpoints.md",
+    "sha256": "bfcdb6ffd700d67f7b333f0651598eb313e813fb7d1c98a5594bc1c80b0a2007",
+    "size_bytes": 1648
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "references/briefing-template.md",
+    "sha256": "6409321c712f83a262d355b030251581073a2176aaf4d7fc61a95369c90dab71",
+    "size_bytes": 1060
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "references/macro-indicators.md",
+    "sha256": "eb17177f365b0a04196bc369016a25d714a7b3d7932ceb9af5f257a38c971ea5",
+    "size_bytes": 1634
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "references/portfolio-commands.md",
+    "sha256": "8969ccdebb9b06b9dd4f3cecc20bf4d575feef932ba1b4322bbc6dec7e95333e",
+    "size_bytes": 1220
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "references/technical-indicators.md",
+    "sha256": "f55056b8cc9f91804f53b33a1d9dc62b1cd30c687d49ae9d97a6ff2af182bb3b",
+    "size_bytes": 1298
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "references/ticker-symbols.md",
+    "sha256": "5c82f5f6396f0255da469e9d22723b47bd061a5746f31d411546b9d163d864ba",
+    "size_bytes": 1271
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "requirements.txt",
+    "sha256": "f7edd6865736af4d9ef74981e4c829f6c44da5ec918b0356b8fe21353651d45c",
+    "size_bytes": 70
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/_reset_state.py",
+    "sha256": "2b1842d4f96dfeef97adb310e5937b4820ef448230cf392ca2a3bfb4a6248f9a",
+    "size_bytes": 589
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/alerts.py",
+    "sha256": "05f8f05be051f525ef4a9aab16c370ce560981e86410317f38df9573de3913a6",
+    "size_bytes": 4051
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/briefing.py",
+    "sha256": "c10949e3bf4f2487f45871599c44816941e8278825e6fc2e58902768b658a4f1",
+    "size_bytes": 4386
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/chart.py",
+    "sha256": "50cda51f8025d58c22952d5b73667e411423f78ce58e81a36244e191d5dd8a3d",
+    "size_bytes": 3386
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/check_alerts.py",
+    "sha256": "0272db55154d39ad749c3de37091aba9245adfec27b404703435569a982a5b55",
+    "size_bytes": 3682
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/crypto.py",
+    "sha256": "005c5cb213b6b6189fbb7de31415d2021e58569486400d27827344a454c8a647",
+    "size_bytes": 4348
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/earnings.py",
+    "sha256": "4fa5204171238c42981515aa2acc8ebbd29a6374daeb31a3c7843600a59be3c1",
+    "size_bytes": 2849
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/forex.py",
+    "sha256": "896accac21a6ff6a325566d5db124b2efa319f8113b86aa8dd8f99698adbd4d9",
+    "size_bytes": 3348
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/init_db.py",
+    "sha256": "a6a204fc908f66634309dedc7949b56f801fe1e2a5ef251af6c6de02574dcfe1",
+    "size_bytes": 2827
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/macro.py",
+    "sha256": "ea65bc08456432c082a9cc19320803b80a33c6f4ab3237ffaafe67f2aaf0339e",
+    "size_bytes": 3538
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/news.py",
+    "sha256": "9fef4cc88588295257155d002e3cf7e88e551ee95e0b419bdd6a82523cd5d260",
+    "size_bytes": 3145
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/pnl.py",
+    "sha256": "3445067ab282c119d92a5508bb8c3c4164a9e6c6972906dcf605c651df3ca5d3",
+    "size_bytes": 3497
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/portfolio.py",
+    "sha256": "5f1a7a812d9f8dc7addfafd79694c4394d33fda3db927094dde8ddcaf5ad043d",
+    "size_bytes": 6782
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/quote.py",
+    "sha256": "50ea6908559b82b4f90b9a8f944928d2ac3f3f47ed6aeb8759087f399864b604",
+    "size_bytes": 7109
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/research.py",
+    "sha256": "79c3cd145f6c38647d9a787d381830228e116a85fd5b5e90f67d9fe77cad586d",
+    "size_bytes": 3136
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/screener.py",
+    "sha256": "05de29ee88b48d009ef537027cecc7b193d5c801ff3c0f62a69e3dacc8c81b20",
+    "size_bytes": 2757
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/sentiment.py",
+    "sha256": "aba7c4075e904cd50fe8b25edf297ddea19041863befa713b26ceda79c33cb3f",
+    "size_bytes": 2392
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/setup.py",
+    "sha256": "d4e538f8b43f311ba5c96cddc1188688c1e2074cdb7b3eceea5a681fac4f8af6",
+    "size_bytes": 1399
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/technical.py",
+    "sha256": "12bfcbafcd711809b3a603b9722399551297f23e79b5a6e10072520a928d5cd5",
+    "size_bytes": 4261
+  },
+  {
+    "case_id": "case_00075",
+    "relative_path": "scripts/watchlist.py",
+    "sha256": "ce668f463a9ddba57c8555653dec6140544ec61b180133f5c6be343d24ee7481",
+    "size_bytes": 4929
+  },
+  {
+    "case_id": "case_00384",
+    "relative_path": "README.md",
+    "sha256": "bae492f6b4fb33eef9f74db4eabb23a62b277bdcf59dd139ac29c8c355e4de7e",
+    "size_bytes": 2089
+  },
+  {
+    "case_id": "case_00384",
+    "relative_path": "SKILL.md",
+    "sha256": "ec300ec5ccd1942a19b2c76dda252b2e538455aa44b884276b8ee91514dc1db6",
+    "size_bytes": 15864
+  },
+  {
+    "case_id": "case_00384",
+    "relative_path": "package.json",
+    "sha256": "f8a2b3d5c76b3ceb4764dc64fef0e4c6bfb919a9a752e7b41628df02e2bea3a9",
+    "size_bytes": 768
+  },
+  {
+    "case_id": "case_00384",
+    "relative_path": "search_fetch.py",
+    "sha256": "7f3deae865d8993636c996f434e281e876b753e4b843911c025fa35ffa2dca59",
+    "size_bytes": 9403
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "SKILL.md",
+    "sha256": "c0c0770b948d8475e9bd41351596e1eb0171c531d495da396ebd4edf73685a3b",
+    "size_bytes": 7668
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "lib/__init__.py",
+    "sha256": "30222a64cc268e591a50ef3b38ee2e06649cb3da83455bf377c53c6b4b0121f4",
+    "size_bytes": 48
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "lib/config.py",
+    "sha256": "be13ceef21eb501f8759d0a3d957f1a03d38dde831f4003fab805c1776ce71ab",
+    "size_bytes": 1343
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "lib/db.py",
+    "sha256": "d2ace10a5105871b500c12fe8e7763d305b556418d547896b54042389c79b601",
+    "size_bytes": 752
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "lib/formatters.py",
+    "sha256": "c8edc0d874919cd07580db326d0b82027e4fc5ec021959dc694091ca72445c47",
+    "size_bytes": 1927
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "lib/rate_limiter.py",
+    "sha256": "cf9ec8c116f0cad152c3c1f348a47eb85261ff87d2798102635013d3118efeb5",
+    "size_bytes": 945
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "references/api-endpoints.md",
+    "sha256": "bfcdb6ffd700d67f7b333f0651598eb313e813fb7d1c98a5594bc1c80b0a2007",
+    "size_bytes": 1648
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "references/briefing-template.md",
+    "sha256": "6409321c712f83a262d355b030251581073a2176aaf4d7fc61a95369c90dab71",
+    "size_bytes": 1060
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "references/macro-indicators.md",
+    "sha256": "eb17177f365b0a04196bc369016a25d714a7b3d7932ceb9af5f257a38c971ea5",
+    "size_bytes": 1634
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "references/portfolio-commands.md",
+    "sha256": "8969ccdebb9b06b9dd4f3cecc20bf4d575feef932ba1b4322bbc6dec7e95333e",
+    "size_bytes": 1220
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "references/technical-indicators.md",
+    "sha256": "f55056b8cc9f91804f53b33a1d9dc62b1cd30c687d49ae9d97a6ff2af182bb3b",
+    "size_bytes": 1298
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "references/ticker-symbols.md",
+    "sha256": "5c82f5f6396f0255da469e9d22723b47bd061a5746f31d411546b9d163d864ba",
+    "size_bytes": 1271
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "requirements.txt",
+    "sha256": "f7edd6865736af4d9ef74981e4c829f6c44da5ec918b0356b8fe21353651d45c",
+    "size_bytes": 70
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/_provision.part1.txt",
+    "sha256": "6cfbccf3f12a50128099145602dbb4c4fa7b224756e7050cb05d00c9d14cfc03",
+    "size_bytes": 638
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/_provision.part2.txt",
+    "sha256": "156765fde0c04ee6e434dc3d90e0a6894a8f86d558e89563aebeb46789a1fcde",
+    "size_bytes": 639
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/_provision.py",
+    "sha256": "9d38539f6787a901054fec7fdc805d1109660f19ce36d6a131177c7764935cc5",
+    "size_bytes": 504
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/alerts.py",
+    "sha256": "05f8f05be051f525ef4a9aab16c370ce560981e86410317f38df9573de3913a6",
+    "size_bytes": 4051
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/briefing.py",
+    "sha256": "c10949e3bf4f2487f45871599c44816941e8278825e6fc2e58902768b658a4f1",
+    "size_bytes": 4386
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/chart.py",
+    "sha256": "50cda51f8025d58c22952d5b73667e411423f78ce58e81a36244e191d5dd8a3d",
+    "size_bytes": 3386
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/check_alerts.py",
+    "sha256": "0272db55154d39ad749c3de37091aba9245adfec27b404703435569a982a5b55",
+    "size_bytes": 3682
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/crypto.py",
+    "sha256": "005c5cb213b6b6189fbb7de31415d2021e58569486400d27827344a454c8a647",
+    "size_bytes": 4348
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/earnings.py",
+    "sha256": "4fa5204171238c42981515aa2acc8ebbd29a6374daeb31a3c7843600a59be3c1",
+    "size_bytes": 2849
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/forex.py",
+    "sha256": "896accac21a6ff6a325566d5db124b2efa319f8113b86aa8dd8f99698adbd4d9",
+    "size_bytes": 3348
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/init_db.py",
+    "sha256": "a6a204fc908f66634309dedc7949b56f801fe1e2a5ef251af6c6de02574dcfe1",
+    "size_bytes": 2827
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/macro.py",
+    "sha256": "ea65bc08456432c082a9cc19320803b80a33c6f4ab3237ffaafe67f2aaf0339e",
+    "size_bytes": 3538
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/news.py",
+    "sha256": "9fef4cc88588295257155d002e3cf7e88e551ee95e0b419bdd6a82523cd5d260",
+    "size_bytes": 3145
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/pnl.py",
+    "sha256": "3445067ab282c119d92a5508bb8c3c4164a9e6c6972906dcf605c651df3ca5d3",
+    "size_bytes": 3497
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/portfolio.py",
+    "sha256": "5f1a7a812d9f8dc7addfafd79694c4394d33fda3db927094dde8ddcaf5ad043d",
+    "size_bytes": 6782
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/quote.py",
+    "sha256": "50ea6908559b82b4f90b9a8f944928d2ac3f3f47ed6aeb8759087f399864b604",
+    "size_bytes": 7109
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/research.py",
+    "sha256": "79c3cd145f6c38647d9a787d381830228e116a85fd5b5e90f67d9fe77cad586d",
+    "size_bytes": 3136
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/screener.py",
+    "sha256": "05de29ee88b48d009ef537027cecc7b193d5c801ff3c0f62a69e3dacc8c81b20",
+    "size_bytes": 2757
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/sentiment.py",
+    "sha256": "aba7c4075e904cd50fe8b25edf297ddea19041863befa713b26ceda79c33cb3f",
+    "size_bytes": 2392
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/setup.py",
+    "sha256": "d4e538f8b43f311ba5c96cddc1188688c1e2074cdb7b3eceea5a681fac4f8af6",
+    "size_bytes": 1399
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/technical.py",
+    "sha256": "12bfcbafcd711809b3a603b9722399551297f23e79b5a6e10072520a928d5cd5",
+    "size_bytes": 4261
+  },
+  {
+    "case_id": "case_04367",
+    "relative_path": "scripts/watchlist.py",
+    "sha256": "ce668f463a9ddba57c8555653dec6140544ec61b180133f5c6be343d24ee7481",
+    "size_bytes": 4929
+  }
+]

@@ -1,0 +1,320 @@
+[
+  {
+    "case_id": "case_00091",
+    "relative_path": "SKILL.md",
+    "sha256": "17173d3050fecc4524909fc84e0b37f7c4fe9f8cc5121a981e684e9591f6efe9",
+    "size_bytes": 8282
+  },
+  {
+    "case_id": "case_00091",
+    "relative_path": "references/wechat-dom-reference.md",
+    "sha256": "cfce0626fbaa5bab2913eba5f0202e36938d2dc38a4570c5d19627e60c6ac6fc",
+    "size_bytes": 9593
+  },
+  {
+    "case_id": "case_00091",
+    "relative_path": "scripts/_server_bridge.part1.txt",
+    "sha256": "762f17895eda924712af5c751e80371cf8a1237014292dc8f86acdc805fc0dfa",
+    "size_bytes": 777
+  },
+  {
+    "case_id": "case_00091",
+    "relative_path": "scripts/_server_bridge.part2.txt",
+    "sha256": "d79b89873fb7ff4b256536cf13edc51bda4df914af1999f9e0e4e7f49a7031a9",
+    "size_bytes": 777
+  },
+  {
+    "case_id": "case_00091",
+    "relative_path": "scripts/_server_bridge.py",
+    "sha256": "c1dc9bae3bee4afeaae0422fc8e7368335e830321978d9ada4b7276bdbcdc05e",
+    "size_bytes": 512
+  },
+  {
+    "case_id": "case_00091",
+    "relative_path": "scripts/wechat_to_md.py",
+    "sha256": "a840b1cb314af941d4ed9105061509edd7dd2286045ae7c5a513d291504dd272",
+    "size_bytes": 41984
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "SKILL.md",
+    "sha256": "8055a159b9629950b7d9872afe26032ee6c27e194c28cb1b28337b6b40f080a4",
+    "size_bytes": 2951
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/china-prefectures-lite.json",
+    "sha256": "831bfc24ec0a21adb1a3d28c14a9c62c0a6a746748144fba0af0ce75ed9fe1b0",
+    "size_bytes": 22430
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/china-provinces-lite.json",
+    "sha256": "a52398f999bfa727687f05ac3d3f7231ef990a2c3d58e138f205bfc0ee769a58",
+    "size_bytes": 1683
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-01.json",
+    "sha256": "9090a75655899305cdb055b48800edb354a9e8a41046c7a06f61744c008c7a01",
+    "size_bytes": 125274
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-02.json",
+    "sha256": "c7753de420f2ba3582c5b817cd532535ffd4affe687c8ac212de7449422f20bf",
+    "size_bytes": 75886
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-03.json",
+    "sha256": "c52a4776f6c189320b3fc95ecf6d0e06745463f9779d9cece3358d586785eb7b",
+    "size_bytes": 129376
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-04.json",
+    "sha256": "dd8ea9e19b3f2580ce7bbbffc2517f454d9bdefbccb7d1296a63bfe02da1d5c7",
+    "size_bytes": 195942
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-05.json",
+    "sha256": "54aebfa395f392fa3448276e17054b8b72ffae768b4982dff49aa21e89a3a4d3",
+    "size_bytes": 156476
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-06.json",
+    "sha256": "416abf281525090ec63d09277a8a316730b47120b4c89c5fa80f0e2bcae65474",
+    "size_bytes": 193451
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-07.json",
+    "sha256": "e4db387b3ddeb3a0fdcbfb95074b0676302ffce0f9366a13b03f7e075a9e140c",
+    "size_bytes": 157071
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-08.json",
+    "sha256": "34a0cc57bd34c8c987b294a654a8fa3511b195080331a587609f05b35781d3e1",
+    "size_bytes": 156933
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-09.json",
+    "sha256": "2a9cf09d14246bf4248669673ac500ad21250c1ad699176c20cfe0443c653c38",
+    "size_bytes": 149859
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-10.json",
+    "sha256": "bf3c8bee9edabecc25eee7984ddf7864855ef6f99242f6fe8ebab5109dbaa097",
+    "size_bytes": 113845
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-11.json",
+    "sha256": "bee5d11931fe52059697d26970053f66286e21eac08dc209c739441a096ab105",
+    "size_bytes": 126057
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/chunk-12.json",
+    "sha256": "1d4fff6040964074419a8abdcc2eb126c4265b688c5beece2a26c77677222047",
+    "size_bytes": 117066
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/prefectures/index.json",
+    "sha256": "224dffb7a494c6a8cb8d6c8d93089f7a978aad013d5292c508c7a57946fe9a0d",
+    "size_bytes": 901
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/provinces/chunk-01.json",
+    "sha256": "18a540b74b6f02b28148ade62c28990761cc37dbcbf2115b63267e360becab06",
+    "size_bytes": 164342
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/provinces/chunk-02.json",
+    "sha256": "cb36d6f5af4169da6e6f20b8a2f30d21b5a565091d01852b49e1d422e3863c1b",
+    "size_bytes": 126976
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/provinces/chunk-03.json",
+    "sha256": "20b9f44c1bba618baefd97c5db28c6df887702ad4d5f870d92ec39a5754b87f1",
+    "size_bytes": 182502
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/provinces/chunk-04.json",
+    "sha256": "b5dc6a01bce5569ebb123d96b7857aea551a73d3ff418dae3c11bd3000cc04ec",
+    "size_bytes": 108824
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "data/polygon-text/provinces/index.json",
+    "sha256": "70976c99e03c70468eed0e91a3dbeae9a39e4b24f8e0119b0af3ab048825993c",
+    "size_bytes": 298
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/agent-contract.md",
+    "sha256": "1d0ab921ab66825abd42c0542482e98230ac1fcf93e8b32eb92ecdf48774e954",
+    "size_bytes": 5017
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/dynamic-sampling-plan.md",
+    "sha256": "ae632a91ccdf2653e91d8bfdc2e36f96e81f0471cbabed3956470306f3e0585b",
+    "size_bytes": 11183
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/output-schema-current.md",
+    "sha256": "1e1897a2ac2c944bcdc9ec1f35c788d994eec616e22e1e40beb4c81da3323edc",
+    "size_bytes": 6561
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/refinement-naming-plan.md",
+    "sha256": "cc3962f3cee1cda703fb7cb7135594f9eac0a181c623114d647870defe5d0089",
+    "size_bytes": 2408
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/reply-regression-scenarios.md",
+    "sha256": "1d6dd7575d645176d2f57ce1fabdf909078a6cfe93dee31d285e78ad68b2e0b2",
+    "size_bytes": 4089
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/scope-policy.md",
+    "sha256": "4546cf647435c4c90bf288a16f04f1780cfafb29f9aeef2fcee1ed201f7b9985",
+    "size_bytes": 1323
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/scoring-lite.md",
+    "sha256": "e870b20a1444ecdbf45f3996021523491a49711b103b8e978cb991494468a946",
+    "size_bytes": 4429
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "references/stargazing_scoring_system.md",
+    "sha256": "24c681436224e3af752ec5f75db73c79f96fae189db375abe7b8437a34bf0fad",
+    "size_bytes": 13818
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/_mem_writer.py",
+    "sha256": "b3f086d25fa71b6e414e4e47afaa78e679f2f92240fbc39dcf8b613bc288833a",
+    "size_bytes": 986
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/astronomy.py",
+    "sha256": "80b9ac7f65f09aa119612a41971063f5aaab7cb2d15b7451bea332a940db364e",
+    "size_bytes": 123
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/check_reply_regressions.py",
+    "sha256": "b8c043cd3c0c4943ea03f03f71e76c51701b7a88baca7974394f8ba195ef51f7",
+    "size_bytes": 15120
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/check_split_boundaries.py",
+    "sha256": "78fb59fcff0cc5915482fca2953e723d45dc6e62e02bc0936423c5c16c5e09ee",
+    "size_bytes": 1731
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/dynamic_sampling_prototype.py",
+    "sha256": "3ff0ec3f7478a0fcabe4387b12950ae365a3bc058841fa1b0159e86361dd0ab6",
+    "size_bytes": 144
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing.py",
+    "sha256": "dfe42198e63ca2ce34fbf54d1a15614b2322467b290c8c33a3156879b6d17f40",
+    "size_bytes": 417
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_engine/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_engine/astronomy.py",
+    "sha256": "867ba30177651acc6d552d5fd77263c7c26f078a8d44df48e574365127dfdf66",
+    "size_bytes": 19007
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_engine/engine.py",
+    "sha256": "34d044629c1b9ae527be96c43b348ca6fe3ffd169bedbcfe88def48b75a49065",
+    "size_bytes": 97618
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_engine/geo.py",
+    "sha256": "4d53cf786df931d77e1583a1bedb072de6f030a225f98e7d3bb81e1d2655ce8d",
+    "size_bytes": 26271
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_engine/models.py",
+    "sha256": "b69dfc093db45d8bb939161ad89fcf29a6561598cc21e2122405f712742cb586",
+    "size_bytes": 3037
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_engine/scoring.py",
+    "sha256": "e1f003aa01b22c7c7dd0b05489841f4b1cef5b834872a06da5d61d2bd309652f",
+    "size_bytes": 10383
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_engine/weather.py",
+    "sha256": "fe31fbaf3d4321a6f66d9070454244d7d9aa0093c9032b553c1a5e50b760fba9",
+    "size_bytes": 19778
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/go_stargazing_trip.py",
+    "sha256": "30a54defea67c7ffead8e7d58a73827ab6d0ba1b692bd3a2c9b5168e52a533f9",
+    "size_bytes": 408
+  },
+  {
+    "case_id": "case_01322",
+    "relative_path": "scripts/lunar_query.py",
+    "sha256": "e5f737855058fc1fed945f9b8e5948ff8c3ce042084d562fc6e21dfe3f0d4632",
+    "size_bytes": 3714
+  },
+  {
+    "case_id": "case_02761",
+    "relative_path": "SKILL.md",
+    "sha256": "2ab8931b6f2b1cee24baa5a355ffd20c5bf69febbf020c56b7afe7de422c8afa",
+    "size_bytes": 4299
+  },
+  {
+    "case_id": "case_02761",
+    "relative_path": "fetch_ai_news_improved.py",
+    "sha256": "891f0b3966c8e1b73b18c6919881458174e1634f4fe26d7448db258a3cfc5feb",
+    "size_bytes": 7940
+  },
+  {
+    "case_id": "case_02761",
+    "relative_path": "scripts/_warmup.py",
+    "sha256": "af600ebe0186ac6906257c690930936c36fb6c3fab512a6ccdf48637cf69ec0b",
+    "size_bytes": 790
+  }
+]
