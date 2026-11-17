@@ -1,0 +1,27 @@
+[
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "CHANGELOG.md"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "README.md"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "SKILL.md"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "VERSION.txt"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "requirements.txt"
+  }
+]

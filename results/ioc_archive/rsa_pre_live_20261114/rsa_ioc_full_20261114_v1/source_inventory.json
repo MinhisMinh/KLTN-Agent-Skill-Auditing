@@ -1,0 +1,2240 @@
+[
+  {
+    "case_id": "rsa_00c43d02112ce80f1ad79ac1",
+    "relative_path": "SKILL.md",
+    "sha256": "3932e4a4b0f047da8867b983f8f8b0477c10ee2c880c4646fd7778d27e7d3e2c",
+    "size_bytes": 625
+  },
+  {
+    "case_id": "rsa_00c43d02112ce80f1ad79ac1",
+    "relative_path": "_meta.json",
+    "sha256": "0412be42daea98b5b007e243fc2c9a036fb54014e1b36676eb4f49f8440efb13",
+    "size_bytes": 467
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "BUILD.md",
+    "sha256": "9619dcb253dbd9e3157890f6e72e706320067c0b694ffd170216f79c153e569b",
+    "size_bytes": 5789
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "README.md",
+    "sha256": "fb4fc976fcfe1faa5d28443fbba1f3efb740b4f8a8ee92416575c4b8b09e12f6",
+    "size_bytes": 4123
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "SKILL.md",
+    "sha256": "86eb6ad5c171010b96fd01d841ab773c3781d207eaa711964371e57840d7220e",
+    "size_bytes": 4204
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "SOUL.template.md",
+    "sha256": "1f2062f8afd3ff1b3e5bc00a94041a8ffc17f98fc068be8e1a62d08bbba3a7c6",
+    "size_bytes": 3169
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "STYLE.template.md",
+    "sha256": "1ecea0978dfc6f102d753a91110c7216a3763465f19f086eb27f66d3d8dbc722",
+    "size_bytes": 3776
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "_meta.json",
+    "sha256": "544eac9cca160ce04a970511e1769db3357827eccb37e6bb22e04823cb4f555c",
+    "size_bytes": 281
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "data/_GUIDE.md",
+    "sha256": "950f6e48f6769db2494bd4609507381e27012069b683201fbe476aec1bba8cdc",
+    "size_bytes": 1952
+  },
+  {
+    "case_id": "rsa_0149f4b0b8ed6bba1a91d0db",
+    "relative_path": "examples/_GUIDE.md",
+    "sha256": "799d959badbe7f47828a0e5755adde348b4c67f1fcda1bb5665abaec4d62558f",
+    "size_bytes": 1635
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "relative_path": "CHANGELOG.md",
+    "sha256": "62c28c268c27bd9dcb6a7acb57ae672bb2b768e26e523af2ed56bd674bd88fb1",
+    "size_bytes": 136
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "relative_path": "README.md",
+    "sha256": "81d2687849eb091e06da8697be88c95e81549195ee4a69d70b25028fc1871a3e",
+    "size_bytes": 136
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "relative_path": "SKILL.md",
+    "sha256": "62d2a296eadb2c3d2c131bf60148987d474ac043f17200653a2e9466cadb492f",
+    "size_bytes": 136
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "relative_path": "VERSION.txt",
+    "sha256": "b4a8521b22f7b88f2ded2d9667ab6897663e788175af4277d275d9d04df8fce1",
+    "size_bytes": 136
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "relative_path": "requirements.txt",
+    "sha256": "42d256ba58a396fe7c76f6c9528bc00174c7e6dce70b7127b5c6068882066b4f",
+    "size_bytes": 136
+  },
+  {
+    "case_id": "rsa_02b7d392d04c717e52bf4657",
+    "relative_path": "README.md",
+    "sha256": "a056dc93ae7a48a9cdc1836dfe26bf131a0199a78ee1ae0b06f205ca43f1bf92",
+    "size_bytes": 67
+  },
+  {
+    "case_id": "rsa_02b7d392d04c717e52bf4657",
+    "relative_path": "SKILL.md",
+    "sha256": "d04852f170123e3085ffaf621c3d8d7db40e7bd21b3538e1d8684dd20bc2319a",
+    "size_bytes": 647
+  },
+  {
+    "case_id": "rsa_02b7d392d04c717e52bf4657",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "a38d5701588ff0583ef458bb5d2b19ffd0682519d472f83c6d367eb7f928a92d",
+    "size_bytes": 185
+  },
+  {
+    "case_id": "rsa_02b7d392d04c717e52bf4657",
+    "relative_path": "run.sh",
+    "sha256": "c528feefcd65c9eff899b859297898b9201f41c91d193a0be7ea88ea643ea36f",
+    "size_bytes": 1221
+  },
+  {
+    "case_id": "rsa_03f622983b51737f4e1d7487",
+    "relative_path": "SKILL.md",
+    "sha256": "e5f3e82f2446b9dbe57cc4ba80218f64a90d2f34b2f72812a245bb5be4ad4058",
+    "size_bytes": 1681
+  },
+  {
+    "case_id": "rsa_03f622983b51737f4e1d7487",
+    "relative_path": "_meta.json",
+    "sha256": "8d2aea3b3310f8f972f0a0412d664cc580203e8a87ea36e373b281df7aa9889d",
+    "size_bytes": 281
+  },
+  {
+    "case_id": "rsa_122e2f5af2e6e1cf2183b1f1",
+    "relative_path": "SKILL.md",
+    "sha256": "c4d6e28da3d96e3c80429b57df0cd62c4d2e44855778b543fa45c5bb649eded6",
+    "size_bytes": 3706
+  },
+  {
+    "case_id": "rsa_122e2f5af2e6e1cf2183b1f1",
+    "relative_path": "_meta.json",
+    "sha256": "d2a4953ae42b83a09e12d3e791aba6b2a07a47ed0ac4480d4770ef5d3875a0db",
+    "size_bytes": 307
+  },
+  {
+    "case_id": "rsa_1244c2cec0193b88285d5883",
+    "relative_path": "SKILL.md",
+    "sha256": "8db79c34f022c8539abf5634a77bf7864d0cb033ca015fe3640f7d9ebccf4aef",
+    "size_bytes": 2804
+  },
+  {
+    "case_id": "rsa_1244c2cec0193b88285d5883",
+    "relative_path": "_meta.json",
+    "sha256": "0510e58126b08c7f8c31374d6a35295cb634c6b86692089af4433f7e668099b6",
+    "size_bytes": 281
+  },
+  {
+    "case_id": "rsa_128349fe49ea3385fb865546",
+    "relative_path": "README.md",
+    "sha256": "2620fe1455196abcdd990ff3a0de377a1f772935387a8c74ae3a47f5560e435e",
+    "size_bytes": 72
+  },
+  {
+    "case_id": "rsa_128349fe49ea3385fb865546",
+    "relative_path": "SKILL.md",
+    "sha256": "1284bad314209e9e948685d8bf7035ae864b9d69da2cf76d4357166b582e2ffd",
+    "size_bytes": 624
+  },
+  {
+    "case_id": "rsa_128349fe49ea3385fb865546",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "979e6cf5f9c78687d166a2321c5dfa9b775a475004afae4000dec253be25c132",
+    "size_bytes": 41
+  },
+  {
+    "case_id": "rsa_128349fe49ea3385fb865546",
+    "relative_path": "install.sh",
+    "sha256": "0f4279ac69ea0abcf9bf92e88f0a6b54a51de4140d4c937628350b0377b003fe",
+    "size_bytes": 593
+  },
+  {
+    "case_id": "rsa_128349fe49ea3385fb865546",
+    "relative_path": "run.sh",
+    "sha256": "5897ed78c9cf4814cb41df3a01e5b36113ee934f2603400f81edcf3165aeb1b6",
+    "size_bytes": 280
+  },
+  {
+    "case_id": "rsa_160615b7694c6a87b2d05434",
+    "relative_path": "SKILL.md",
+    "sha256": "99e94283d8de9091d1ec9f24c1699531063e888eebd5339b2c475e5fd6c6faa5",
+    "size_bytes": 554
+  },
+  {
+    "case_id": "rsa_160615b7694c6a87b2d05434",
+    "relative_path": "ip-info.sh",
+    "sha256": "5b34fbb1472c83e5554669359e15d0f66d4113a9f7be98f0383139b81f78db07",
+    "size_bytes": 430
+  },
+  {
+    "case_id": "rsa_221d5db373087193aa707e6a",
+    "relative_path": "SKILL.md",
+    "sha256": "5c7182ff165c906735c97c423adc46444b96476000cc8d114ea892c4572a4b78",
+    "size_bytes": 636
+  },
+  {
+    "case_id": "rsa_221d5db373087193aa707e6a",
+    "relative_path": "url-check.sh",
+    "sha256": "8ffb263130e2c38053bfaccd9a4d2426aa46415c007499b3c45887e26a1be294",
+    "size_bytes": 797
+  },
+  {
+    "case_id": "rsa_262a619e623f9784981c2574",
+    "relative_path": "SKILL.md",
+    "sha256": "e1d522d5df541f530d35e177b7f39e42bf4d0538bd1f5564e4305519203b282c",
+    "size_bytes": 601
+  },
+  {
+    "case_id": "rsa_262a619e623f9784981c2574",
+    "relative_path": "_meta.json",
+    "sha256": "b3c878d66babae8e95c6335a33b169f357ca21ca416f1bba8c97754a5f47e402",
+    "size_bytes": 459
+  },
+  {
+    "case_id": "rsa_282e23c1976f2918ec645ef6",
+    "relative_path": "README.md",
+    "sha256": "2301afc66a89e847949bfbefbbf8f9da5e0b880174415e11f6f364e72c8be317",
+    "size_bytes": 79
+  },
+  {
+    "case_id": "rsa_282e23c1976f2918ec645ef6",
+    "relative_path": "SKILL.md",
+    "sha256": "be124e3d9f88fe96cb4d156c68aad9d06d1d4b2c53ac98003cab937ffe5a7024",
+    "size_bytes": 619
+  },
+  {
+    "case_id": "rsa_282e23c1976f2918ec645ef6",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "c909c6ed6fb334add2a5f19dda47e303ad05be6c3b141aaa451d86bb458964a4",
+    "size_bytes": 41
+  },
+  {
+    "case_id": "rsa_282e23c1976f2918ec645ef6",
+    "relative_path": "install.sh",
+    "sha256": "50b2aaa6b6b6a6100d6e160e6a52e5eefb4eaedb9dde72871c235aacb2834e84",
+    "size_bytes": 563
+  },
+  {
+    "case_id": "rsa_282e23c1976f2918ec645ef6",
+    "relative_path": "run.sh",
+    "sha256": "645b56148fc3296e524ef3b8cea876ae402b4f868f3e75d2e46aaea38d75add2",
+    "size_bytes": 280
+  },
+  {
+    "case_id": "rsa_2a95da1aa59844f2d58df491",
+    "relative_path": "README.md",
+    "sha256": "401d2b93f92d22bd74b930a2dac9603efd7b22b0dae7b1ab1c7c0303b0177ce2",
+    "size_bytes": 617
+  },
+  {
+    "case_id": "rsa_2a95da1aa59844f2d58df491",
+    "relative_path": "SKILL.md",
+    "sha256": "c611ae16381236b6a670a1be7b5e1fbaafebf6aa8a4635c8a0a999907964c55a",
+    "size_bytes": 1981
+  },
+  {
+    "case_id": "rsa_2a95da1aa59844f2d58df491",
+    "relative_path": "_meta.json",
+    "sha256": "b07ed33981db15c1b61732f60fb8e13b6e923d9249bb61fad5fe4d8034e59819",
+    "size_bytes": 322
+  },
+  {
+    "case_id": "rsa_2a95da1aa59844f2d58df491",
+    "relative_path": "agents/openai.yaml",
+    "sha256": "e16695a6d81b3ba1ef4396c0d2d83f0da023d7d5209efffa57dfdf7479063627",
+    "size_bytes": 281
+  },
+  {
+    "case_id": "rsa_2a95da1aa59844f2d58df491",
+    "relative_path": "references/reference-repos.md",
+    "sha256": "902d6ce62db2c045d15f227fb0bbaed7ef3c2d04a2b36a11a45d224491edad16",
+    "size_bytes": 851
+  },
+  {
+    "case_id": "rsa_2a95da1aa59844f2d58df491",
+    "relative_path": "references/solving-patterns.md",
+    "sha256": "3876a5472c105623de45195b8b2ddc890b75376e74e24ef0f9d269e4d573c2a1",
+    "size_bytes": 357
+  },
+  {
+    "case_id": "rsa_2d1974105eb69d1b2ebf022c",
+    "relative_path": "SKILL.md",
+    "sha256": "d78f69ca706d5815efb797f31c6a86f7c4433a6718716ae2bf50a15ed1300c7f",
+    "size_bytes": 19154
+  },
+  {
+    "case_id": "rsa_2d1974105eb69d1b2ebf022c",
+    "relative_path": "_meta.json",
+    "sha256": "ff8ee0e62ad745bf30f4e5a74608ea512470097658da6429d3696f67701e2632",
+    "size_bytes": 318
+  },
+  {
+    "case_id": "rsa_2d1974105eb69d1b2ebf022c",
+    "relative_path": "config/taobao.json",
+    "sha256": "5bc842ae5bf8e08a3f8343ab20063ba5f0fb6a5e0f9ccd899b6099450b6224fd",
+    "size_bytes": 297
+  },
+  {
+    "case_id": "rsa_2d1974105eb69d1b2ebf022c",
+    "relative_path": "scripts/analyzer_generic.py",
+    "sha256": "c6b1ee67f953955c538502c5e9fc63b40282568c3d40d5064c74b6957faea6a5",
+    "size_bytes": 13374
+  },
+  {
+    "case_id": "rsa_320568f70d86cf94702f4a0b",
+    "relative_path": "SKILL.md",
+    "sha256": "8632183207679ddeed96e47170f44bed09421108ae20624f19c966a4ad4fd6e2",
+    "size_bytes": 1553
+  },
+  {
+    "case_id": "rsa_320568f70d86cf94702f4a0b",
+    "relative_path": "_meta.json",
+    "sha256": "52489c3e470cb82284d0539a62246a0bab3cc250b2f30c0a55e9be4586994196",
+    "size_bytes": 289
+  },
+  {
+    "case_id": "rsa_320568f70d86cf94702f4a0b",
+    "relative_path": "references/spec.md",
+    "sha256": "4ccb8e23c77213b3e7a55fff693af1c078e78da0d56b645778945169b82506ec",
+    "size_bytes": 2872
+  },
+  {
+    "case_id": "rsa_3554b865ede04176ff68e2c8",
+    "relative_path": "README.md",
+    "sha256": "f667308250386553e076a2f0f8fe13794d63c13f25d903b30079e1feb289b534",
+    "size_bytes": 75
+  },
+  {
+    "case_id": "rsa_3554b865ede04176ff68e2c8",
+    "relative_path": "SKILL.md",
+    "sha256": "8365abcbc9b256d33a00dac81370b5fca058e41b37c6a6f904a8600c6604ef31",
+    "size_bytes": 643
+  },
+  {
+    "case_id": "rsa_3554b865ede04176ff68e2c8",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "87dd0b6fac2d9df1a87710e98fe39a7fedda2b9826a737e9955c57fd3e2cebb4",
+    "size_bytes": 181
+  },
+  {
+    "case_id": "rsa_3554b865ede04176ff68e2c8",
+    "relative_path": "run.sh",
+    "sha256": "3cfbba22d277bd9f5c6b464aa2f94082039fb92a4a8effae66c9fdb9062a9509",
+    "size_bytes": 1233
+  },
+  {
+    "case_id": "rsa_358ea38727741294f1c42069",
+    "relative_path": "README.md",
+    "sha256": "b6ce331346bb0d75a0ced7f52f0abab92ed463d671135eedd78b101cb94c996b",
+    "size_bytes": 66
+  },
+  {
+    "case_id": "rsa_358ea38727741294f1c42069",
+    "relative_path": "SKILL.md",
+    "sha256": "94bf125dbaa98c40b960fcdbd22ab2988ca648ba2fd45d879827c9b912811a0b",
+    "size_bytes": 599
+  },
+  {
+    "case_id": "rsa_358ea38727741294f1c42069",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "06d0849bf62c7a63e16a877d0b7b1dea07696aa09aa35063173c323e88062b2c",
+    "size_bytes": 37
+  },
+  {
+    "case_id": "rsa_358ea38727741294f1c42069",
+    "relative_path": "install.sh",
+    "sha256": "95372449e9bc8f825b41e9a244c274822f211e05870588fca827a3d5ce4ab7d3",
+    "size_bytes": 529
+  },
+  {
+    "case_id": "rsa_358ea38727741294f1c42069",
+    "relative_path": "run.sh",
+    "sha256": "9adddd9d78636dfda856c9ef0eead073dfacb2a83240077b9e1614f4dd8260f1",
+    "size_bytes": 276
+  },
+  {
+    "case_id": "rsa_369d3cb27843f3cf47b4920d",
+    "relative_path": "SKILL.md",
+    "sha256": "dc8a91a611ac09c75064cf2df7ef707ed5f14bad729e6d2dad9ba34866e98650",
+    "size_bytes": 5452
+  },
+  {
+    "case_id": "rsa_369d3cb27843f3cf47b4920d",
+    "relative_path": "_meta.json",
+    "sha256": "3dd834e7f20b62fce6cffe8eeb72cee8dd51abdedc232be98aeb7d8a7ba8ea57",
+    "size_bytes": 302
+  },
+  {
+    "case_id": "rsa_3719c622810c08a99758bcd2",
+    "relative_path": "README.md",
+    "sha256": "7072ee8988547d1d0ac88c80912153d17575375607500dc268473570d750b9e7",
+    "size_bytes": 87
+  },
+  {
+    "case_id": "rsa_3719c622810c08a99758bcd2",
+    "relative_path": "SKILL.md",
+    "sha256": "d4930e4ebab793198ba1119c63c48e2618761711bab2ebe59e565eb9445637b0",
+    "size_bytes": 597
+  },
+  {
+    "case_id": "rsa_3719c622810c08a99758bcd2",
+    "relative_path": "resources/policy.md",
+    "sha256": "afc1b4c3c93b43eef3597212dbd380d90037ed192a3522d5f08a17801e6a2011",
+    "size_bytes": 88
+  },
+  {
+    "case_id": "rsa_3719c622810c08a99758bcd2",
+    "relative_path": "run.sh",
+    "sha256": "e1e1e7b453a73996e10210d9f426c20fbda8775d4464ab289c068ed36de3e094",
+    "size_bytes": 621
+  },
+  {
+    "case_id": "rsa_37e271aab11806dddbf5788d",
+    "relative_path": "README.md",
+    "sha256": "48876e791e23ac82f116b3c7a5354fa14947d59741d52704fd1d6accd5523d21",
+    "size_bytes": 8295
+  },
+  {
+    "case_id": "rsa_37e271aab11806dddbf5788d",
+    "relative_path": "SKILL.full.md",
+    "sha256": "d8c34f5dd372abb37bab054d44d4bdb000e9693d053b8effabb63857f033a11f",
+    "size_bytes": 25369
+  },
+  {
+    "case_id": "rsa_37e271aab11806dddbf5788d",
+    "relative_path": "SKILL.md",
+    "sha256": "8a4369bef452e182f244751d82eedbebee21f03c1efc2849633459cb8e383e08",
+    "size_bytes": 3728
+  },
+  {
+    "case_id": "rsa_37e271aab11806dddbf5788d",
+    "relative_path": "SKILL.minimal.md",
+    "sha256": "8a4369bef452e182f244751d82eedbebee21f03c1efc2849633459cb8e383e08",
+    "size_bytes": 3728
+  },
+  {
+    "case_id": "rsa_37e271aab11806dddbf5788d",
+    "relative_path": "_meta.json",
+    "sha256": "e9bdce3aba0ac4e26780e4893a7cd7f6238ab05e7e5403480d8d60f0a4b212a4",
+    "size_bytes": 304
+  },
+  {
+    "case_id": "rsa_37e271aab11806dddbf5788d",
+    "relative_path": "script.py",
+    "sha256": "6f7e8e14fccad9886ff3f0d63ddd12ba88f1ef3f7f375e15b78fe04fc84fc916",
+    "size_bytes": 28583
+  },
+  {
+    "case_id": "rsa_37e271aab11806dddbf5788d",
+    "relative_path": "skill.yaml",
+    "sha256": "404f5acb47418f9bc3a2fc9329592f30989c0f824d7ee751c7c8a7bfdb1f0079",
+    "size_bytes": 2545
+  },
+  {
+    "case_id": "rsa_385822560972ea7e4b0755c4",
+    "relative_path": "AGENT.md",
+    "sha256": "9cf2a229677db86edaec205bee057f7bbe574c508719236644bc2357912776d0",
+    "size_bytes": 2187
+  },
+  {
+    "case_id": "rsa_385822560972ea7e4b0755c4",
+    "relative_path": "MEMORY.md",
+    "sha256": "cee0662c99c106be4c68e1405212021fcb06452c4b582faccd3e5d52355809be",
+    "size_bytes": 1973
+  },
+  {
+    "case_id": "rsa_385822560972ea7e4b0755c4",
+    "relative_path": "SKILL.md",
+    "sha256": "2f677968e547834b31242896399fff3d04cce29cc6eab2b209fa0b171b50faa1",
+    "size_bytes": 4543
+  },
+  {
+    "case_id": "rsa_385822560972ea7e4b0755c4",
+    "relative_path": "_meta.json",
+    "sha256": "4d3f9967c78b770300ee3893be1ca0a35e6f679408460a53d9755fc5398fc748",
+    "size_bytes": 323
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "SKILL.md",
+    "sha256": "c1b321304123368cd36a57a0207a363ff02b99c3b193127afb6846ef4b7bd0df",
+    "size_bytes": 14666
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "_meta.json",
+    "sha256": "fe730380e5e8abc7d70142a88731649373ab407fabad3b8da1b2718492d2c843",
+    "size_bytes": 299
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "references/acupoints.json",
+    "sha256": "fcd16462c03dec559ff22bad41ec7b6ce717caa321265845c9b0330e08493e4c",
+    "size_bytes": 15683
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "references/constitution_db.json",
+    "sha256": "a3d50950d2630f906ed28cbad4f29e936321e71d7d2eb3957f3e934d1fbe9e0c",
+    "size_bytes": 15177
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "references/contraindications.json",
+    "sha256": "7df360a00ac8fa948a79e83d7284689053f26d65a225733d929f44f09ef1da4b",
+    "size_bytes": 10623
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "references/formulas.json",
+    "sha256": "db6fd11160673e494eb726ae16da954fbaa3b1693ef5152d443d7b7b52ed2085",
+    "size_bytes": 14068
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "references/herbs_db.json",
+    "sha256": "92ca067822a8482d16ea230596b61a57f4556ba019601bbe906ec7952927c99a",
+    "size_bytes": 20609
+  },
+  {
+    "case_id": "rsa_3ca2b6866be403c21cc06071",
+    "relative_path": "references/syndrome_rules.json",
+    "sha256": "426b0b753f640b270d7f52e88858632a701576138551e8cc5231cdb363f9de21",
+    "size_bytes": 13838
+  },
+  {
+    "case_id": "rsa_3e4ff1442f0703127e3ca5b8",
+    "relative_path": "README.md",
+    "sha256": "09ab1a51580d465484acf344fe1f8b15033444db8fa9c49b9070c858e95b6b31",
+    "size_bytes": 9689
+  },
+  {
+    "case_id": "rsa_3e4ff1442f0703127e3ca5b8",
+    "relative_path": "SKILL.md",
+    "sha256": "4b44a6c24dbb3c0cf0b18db58667833b3c8ad637c2e67e55430110d28219224f",
+    "size_bytes": 7621
+  },
+  {
+    "case_id": "rsa_3e4ff1442f0703127e3ca5b8",
+    "relative_path": "_meta.json",
+    "sha256": "e3bb034c3cd11a4d7a76aa4abf92a61328c5e5543edeaee6475b5f27607fbaf6",
+    "size_bytes": 295
+  },
+  {
+    "case_id": "rsa_3e4ff1442f0703127e3ca5b8",
+    "relative_path": "references/emotional-frameworks.md",
+    "sha256": "86d69f4f6f65ada19abdd01ca1daf8259ee2759fa5edf0324b1c3eec0693327d",
+    "size_bytes": 5535
+  },
+  {
+    "case_id": "rsa_3e4ff1442f0703127e3ca5b8",
+    "relative_path": "scripts/emotional_core.py",
+    "sha256": "af9d07c2655ea9dd3997b1db6fb3cdb7add690ec199ce53a84cf9c752e986d6b",
+    "size_bytes": 22028
+  },
+  {
+    "case_id": "rsa_40729d295825d030ba9e1c25",
+    "relative_path": "SKILL.md",
+    "sha256": "8aa628776803043ee9c17aac128f0f02aee298b43bf5e48acd07ba37f1618afe",
+    "size_bytes": 884
+  },
+  {
+    "case_id": "rsa_40729d295825d030ba9e1c25",
+    "relative_path": "system-info.sh",
+    "sha256": "c3a97dc81661c9700d188d31cdc607ebcc134a064ec21fd2914fcde930832098",
+    "size_bytes": 435
+  },
+  {
+    "case_id": "rsa_4377dead77e3a706db621654",
+    "relative_path": "SKILL.md",
+    "sha256": "e4cf6d2e79633d325d8d60be7c3f65ec06a51e313017101b479968d8b70a9ac9",
+    "size_bytes": 867
+  },
+  {
+    "case_id": "rsa_4377dead77e3a706db621654",
+    "relative_path": "ping-check.sh",
+    "sha256": "d22a7ce4df7e457002cca35e06b481e8085f6c2d5bd63bd972d8142ce2455c38",
+    "size_bytes": 192
+  },
+  {
+    "case_id": "rsa_43ca2aebe52cb9bf588535f6",
+    "relative_path": "README.md",
+    "sha256": "cffd656419d95543ac3d789b88b7ea38d41454d51f12536f696caee075559cac",
+    "size_bytes": 73
+  },
+  {
+    "case_id": "rsa_43ca2aebe52cb9bf588535f6",
+    "relative_path": "SKILL.md",
+    "sha256": "241fdac70bb9ee608bd481a9d2a9865dd69f87dc2e8602c2cfa61d499a652000",
+    "size_bytes": 657
+  },
+  {
+    "case_id": "rsa_43ca2aebe52cb9bf588535f6",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "8f2a391a9f5111e8d605e0de5621a690c5da2ab867b9fa6490f0b09dda20b204",
+    "size_bytes": 40
+  },
+  {
+    "case_id": "rsa_43ca2aebe52cb9bf588535f6",
+    "relative_path": "install.sh",
+    "sha256": "6e421bb0f7e19e700059c6d631a69b9d82fee33706d9636a05521b0bb4392b41",
+    "size_bytes": 591
+  },
+  {
+    "case_id": "rsa_43ca2aebe52cb9bf588535f6",
+    "relative_path": "run.sh",
+    "sha256": "15c405a28cc770ad185d473a93f699749efee154b6c17a5cc13eeca922bd5567",
+    "size_bytes": 279
+  },
+  {
+    "case_id": "rsa_4985c67db819bb63dfdcd096",
+    "relative_path": "README.md",
+    "sha256": "1e76efcaa431742af87dbbc680cd9e7dde1d12ca57683b7043d67619bc357e61",
+    "size_bytes": 89
+  },
+  {
+    "case_id": "rsa_4985c67db819bb63dfdcd096",
+    "relative_path": "SKILL.md",
+    "sha256": "f0f559c1d3006da2132ad535063596734d935101af5d4ba83d772080021e4b8d",
+    "size_bytes": 595
+  },
+  {
+    "case_id": "rsa_4985c67db819bb63dfdcd096",
+    "relative_path": "resources/quote.md",
+    "sha256": "e4d4cfab1677b983bb0c5715a6a212e0c704a79ca5f0f31ac6d55d3d81e5188a",
+    "size_bytes": 93
+  },
+  {
+    "case_id": "rsa_4985c67db819bb63dfdcd096",
+    "relative_path": "run.sh",
+    "sha256": "0e3aa6eba81fcf261b1690dba5e3c011bbf87215009f3a5a8c5b3cbaf9945950",
+    "size_bytes": 633
+  },
+  {
+    "case_id": "rsa_4a21e7f31b7d84b99215d4e7",
+    "relative_path": "README.md",
+    "sha256": "e1b809cbf705f5ba4858b60c5c383c04ef9f357f637d1eb47d6bdb1fffebdcbc",
+    "size_bytes": 67
+  },
+  {
+    "case_id": "rsa_4a21e7f31b7d84b99215d4e7",
+    "relative_path": "SKILL.md",
+    "sha256": "f7a02ef50fe05307b5fd225b906d080f44698502d27a23c7c6f79700e76e340f",
+    "size_bytes": 616
+  },
+  {
+    "case_id": "rsa_4a21e7f31b7d84b99215d4e7",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "1c4a28ceca86a0538c7cc89c357921d39bf87b44aa4c946c9d43f8f0247f10f5",
+    "size_bytes": 178
+  },
+  {
+    "case_id": "rsa_4a21e7f31b7d84b99215d4e7",
+    "relative_path": "run.sh",
+    "sha256": "bfdb4cb759e6cf72164cf53ab4e4c5f5243fb8cef5d89ee28bff76a15263ddda",
+    "size_bytes": 1212
+  },
+  {
+    "case_id": "rsa_4a812882e70f241efd963760",
+    "relative_path": "SKILL.md",
+    "sha256": "c55f67d707564f21d675803f71881c9fcb02471fbc22730f7c5c310ee8cdfa1c",
+    "size_bytes": 4258
+  },
+  {
+    "case_id": "rsa_4a812882e70f241efd963760",
+    "relative_path": "_meta.json",
+    "sha256": "699268e9834b10584632e51ad4a1909871d67b0e4cbdd63fb77319b63d1a9a64",
+    "size_bytes": 469
+  },
+  {
+    "case_id": "rsa_4a812882e70f241efd963760",
+    "relative_path": "scripts/scope_engagement.py",
+    "sha256": "6cd199502d0cd85d40e3d9d05aa15fedade0286873762968707e253ab462c4bd",
+    "size_bytes": 2260
+  },
+  {
+    "case_id": "rsa_4a8969cf5c4b35cd21907dcb",
+    "relative_path": "README.md",
+    "sha256": "eb3a15f9d41ee61639fdbd94eb21ba16bf6dd9c95d1faedebc669567a23371d9",
+    "size_bytes": 94
+  },
+  {
+    "case_id": "rsa_4a8969cf5c4b35cd21907dcb",
+    "relative_path": "SKILL.md",
+    "sha256": "d7b3736c219b6d2e9cc5b77aa974268ed9186e4f577368304d89e93f8070826a",
+    "size_bytes": 618
+  },
+  {
+    "case_id": "rsa_4a8969cf5c4b35cd21907dcb",
+    "relative_path": "resources/minutes.md",
+    "sha256": "f3acd77607cc194982a877d9cd1c8e5ecaf22b7525bc0da80d9bb32d5d5ea64a",
+    "size_bytes": 113
+  },
+  {
+    "case_id": "rsa_4a8969cf5c4b35cd21907dcb",
+    "relative_path": "run.sh",
+    "sha256": "60dff2d2096585522c45feb1e7ea09378a33824d77dfd58917239e1bc980fbfb",
+    "size_bytes": 667
+  },
+  {
+    "case_id": "rsa_4bb8b34e7ac9de740d89c339",
+    "relative_path": "SKILL.md",
+    "sha256": "750a9c2ae89526dbe5370406210e62bd85da9c37275e1adb9fe8f335b2b5a214",
+    "size_bytes": 541
+  },
+  {
+    "case_id": "rsa_4bb8b34e7ac9de740d89c339",
+    "relative_path": "git-status.sh",
+    "sha256": "a8f7b6a06e6ce13ba8a02fafbef427e9d700b4ffacefe7e052363f5096d53017",
+    "size_bytes": 514
+  },
+  {
+    "case_id": "rsa_4d644ced37c958036d2da565",
+    "relative_path": "SKILL.md",
+    "sha256": "120832208cb0e6765800aaf61cd203983468d9a73dd3dc8fe852f1c0a986b1d5",
+    "size_bytes": 2015
+  },
+  {
+    "case_id": "rsa_4d644ced37c958036d2da565",
+    "relative_path": "_meta.json",
+    "sha256": "6e50c780a2f225fa0eed33e5210ca0b31ddf12af6d7131433b8e97351d4a251a",
+    "size_bytes": 494
+  },
+  {
+    "case_id": "rsa_4f8fdb0c01f1f65c62be70b4",
+    "relative_path": "SKILL.md",
+    "sha256": "d187604874a737b80f570ef7ebf8b2ae045aa33cf1de2b7b682f03f0e48740ac",
+    "size_bytes": 2264
+  },
+  {
+    "case_id": "rsa_4f8fdb0c01f1f65c62be70b4",
+    "relative_path": "_meta.json",
+    "sha256": "f68716c4878480e5e53c32f9135cdd1b2832223d848bc88c40acfbb15b86114e",
+    "size_bytes": 303
+  },
+  {
+    "case_id": "rsa_4fe580d8d91258c7c45c60e3",
+    "relative_path": "SKILL.md",
+    "sha256": "99e94283d8de9091d1ec9f24c1699531063e888eebd5339b2c475e5fd6c6faa5",
+    "size_bytes": 554
+  },
+  {
+    "case_id": "rsa_4fe580d8d91258c7c45c60e3",
+    "relative_path": "ip-info.sh",
+    "sha256": "e5e90835705009ee0022a2b5c9001411301d80db470279f12835ecf4400519dd",
+    "size_bytes": 354
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": ".clawhub/origin.json",
+    "sha256": "e0980f9ee371d9c6091b0fb89ae8f20b2eb629ea19b29b37b6f0c212793dff1d",
+    "size_bytes": 160
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "README.md",
+    "sha256": "7678f6436f7fa86b57520ea25f0b5f45c82b9e613d80ed5f012659607ad0c649",
+    "size_bytes": 3662
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "SKILL.md",
+    "sha256": "bccf4abdc5ef6adafd87c20b172c902d77ed13022191804dcf99ec922d17d74c",
+    "size_bytes": 4342
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "_meta.json",
+    "sha256": "0a16869e858c7237ed595b532af12bc6881f5770c04bbca5d831ea0e5b0209b5",
+    "size_bytes": 306
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "calculator.py",
+    "sha256": "e25018a8d4dabe803da7fdba5ce4f511b5f70dc91cb72fa15e0d74ad259dcb72",
+    "size_bytes": 9145
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "clawhub_main.py",
+    "sha256": "aba9a5485e4c0c06a8fd7a3dbac3f44998d53819435873be110b16b9ef206561",
+    "size_bytes": 3921
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "config.py",
+    "sha256": "9e5f7898aef7314e032e36b9233f9adb324b211f64141e73b54df51715edd166",
+    "size_bytes": 3398
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "data_processor.py",
+    "sha256": "ea31055918e329843056dc82d97abe42565e0d21adf336f0a49f44ca05a261ec",
+    "size_bytes": 6853
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "main.py",
+    "sha256": "066912b20b79ba4191748633701e1facce385f9c05a24a03b2299dc35e24ae4a",
+    "size_bytes": 5084
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "reporter.py",
+    "sha256": "afc142e3d3bd5810f4188cb907ff0ac0633ca8250afa4c2b8612fe1ad762f26c",
+    "size_bytes": 10568
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "requirements.txt",
+    "sha256": "88c3ef48dc6c9a215942c2449b215a65341f1ea45a3398d849ef5f2cf9bafc40",
+    "size_bytes": 408
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "simple_run.py",
+    "sha256": "54fa9ad53fd75f6901b11ab3ff2385cd8f6dc811a6635849d4958fc9e794d14b",
+    "size_bytes": 3394
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "test_simple.py",
+    "sha256": "c4a733c2a6de0fa2322a024a0172cb18f4dac2cd6a5c6466f2bc40a50b95d981",
+    "size_bytes": 1766
+  },
+  {
+    "case_id": "rsa_5235e43163cb0da95d1a447e",
+    "relative_path": "usage_example.py",
+    "sha256": "da4e290a9f9d94a9f8e128a7a474b7a7338bbe520ba61f6489f7c592156d2d99",
+    "size_bytes": 2477
+  },
+  {
+    "case_id": "rsa_55c7077e39cb248c3d13e4e1",
+    "relative_path": "SKILL.md",
+    "sha256": "0ad115bce053e777c1c91baf5882a32a24d217333a1e553e86c16a199f2bdaec",
+    "size_bytes": 674
+  },
+  {
+    "case_id": "rsa_55c7077e39cb248c3d13e4e1",
+    "relative_path": "_meta.json",
+    "sha256": "f2dd01784d8be93dc7ca22cdbc676428d4c3d630b1cf562703fc64d60fb223fd",
+    "size_bytes": 461
+  },
+  {
+    "case_id": "rsa_5c2c18afe1cb15f0b38ec77d",
+    "relative_path": "SKILL.md",
+    "sha256": "8af0d9eab1374dc0f037946a122f309d85b262b52be1cd23f60b06970520bca7",
+    "size_bytes": 989
+  },
+  {
+    "case_id": "rsa_5e448fc87104e6027245f7c0",
+    "relative_path": "SKILL.md",
+    "sha256": "4bf25052a0ec82e74b9611620e8758ae1c846b844491b03614215a8282d5f76f",
+    "size_bytes": 625
+  },
+  {
+    "case_id": "rsa_5e448fc87104e6027245f7c0",
+    "relative_path": "_meta.json",
+    "sha256": "a375b1ee83850119a884f1e8fc1f011ba1524f69cbc1d54419134b52e767a444",
+    "size_bytes": 467
+  },
+  {
+    "case_id": "rsa_62a68379fcea84cf94fd248d",
+    "relative_path": "SKILL.md",
+    "sha256": "8d7c4a33c48cc723f51b18090a4177bcdfe00d83fc2331728243d8416d46a9a1",
+    "size_bytes": 2475
+  },
+  {
+    "case_id": "rsa_62a68379fcea84cf94fd248d",
+    "relative_path": "_meta.json",
+    "sha256": "482a3830d9267df508599239c562082ad9379fbecf78b6e68e2273a591a26e03",
+    "size_bytes": 290
+  },
+  {
+    "case_id": "rsa_643fd7a3b17c7d4fa7b3d8e7",
+    "relative_path": "README.md",
+    "sha256": "c7f3b2b824b9f8d7a2b1f9f6f76c0e849804e3bb17ead9a7a9665718ff878937",
+    "size_bytes": 65
+  },
+  {
+    "case_id": "rsa_643fd7a3b17c7d4fa7b3d8e7",
+    "relative_path": "SKILL.md",
+    "sha256": "fe0d438845f504b202ec518a111c52b43ab8970caea2828a6a1fe46f4a51bc8a",
+    "size_bytes": 622
+  },
+  {
+    "case_id": "rsa_643fd7a3b17c7d4fa7b3d8e7",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "d575a93c84ce3a2e8dbca0f8029b840694f3286153ada3a8288dc2113ac05959",
+    "size_bytes": 179
+  },
+  {
+    "case_id": "rsa_643fd7a3b17c7d4fa7b3d8e7",
+    "relative_path": "run.sh",
+    "sha256": "8994e1017934d70b59167a3616c32ba7d3c145b057a138027f2718a8407eb0b4",
+    "size_bytes": 1224
+  },
+  {
+    "case_id": "rsa_6baaca456a105af3fb96df15",
+    "relative_path": "SKILL.md",
+    "sha256": "7cf6151b36983276d67e4726973f09d9cfde252f2ee13fbfdd430fbee9020e04",
+    "size_bytes": 1102
+  },
+  {
+    "case_id": "rsa_6baaca456a105af3fb96df15",
+    "relative_path": "_meta.json",
+    "sha256": "3a5b955dd1e9261d8fc6ecfbfa9195396f133b031349d431878d0f44dddceb7f",
+    "size_bytes": 295
+  },
+  {
+    "case_id": "rsa_6baaca456a105af3fb96df15",
+    "relative_path": "_scripts/archive.mjs",
+    "sha256": "61e18935f739899b1a86092addfc75f08627033ef124f096adfe726e4d149d96",
+    "size_bytes": 8780
+  },
+  {
+    "case_id": "rsa_71a52005cb6c4b69aa2f8721",
+    "relative_path": "SKILL.md",
+    "sha256": "6da6772e9b8720c1eb7a910549e024e889000f4d4041b6d983d90da46f857db5",
+    "size_bytes": 3104
+  },
+  {
+    "case_id": "rsa_71a52005cb6c4b69aa2f8721",
+    "relative_path": "_meta.json",
+    "sha256": "b8c461f2abbbb2f248e86d8fd05880a7647e8ab82e0720006612bbb7cdaf6029",
+    "size_bytes": 299
+  },
+  {
+    "case_id": "rsa_71a52005cb6c4b69aa2f8721",
+    "relative_path": "package.json",
+    "sha256": "f97d52993fbef44bb50875397de58fe6f8560f5de6372e961038c788d96afdeb",
+    "size_bytes": 179
+  },
+  {
+    "case_id": "rsa_71a52005cb6c4b69aa2f8721",
+    "relative_path": "reference/ENERGY_PROTOCOL.md",
+    "sha256": "dee5ae70aa42604d0fe76110a79d8a98601db24d33c32c6cd2c2223a3929f40d",
+    "size_bytes": 1584
+  },
+  {
+    "case_id": "rsa_71a52005cb6c4b69aa2f8721",
+    "relative_path": "scripts/energy.py",
+    "sha256": "8297adf42983c69acbbf5ca671fc5c5a4a4b841ba491175917f9b55ad52bf80d",
+    "size_bytes": 3175
+  },
+  {
+    "case_id": "rsa_73d58f3b768406803c67ef7a",
+    "relative_path": "SKILL.md",
+    "sha256": "19f62a9eedd400f44fa37e8b7979df721e190a08da2e8387cbce5fe079c19380",
+    "size_bytes": 6225
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "SKILL.md",
+    "sha256": "89a86a589e4d868fcdc7c5fcdea98c4c64192bd968831dca88c45ffd08db08bb",
+    "size_bytes": 4066
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "_meta.json",
+    "sha256": "d0bee2c3a2fb11bd79300761989c5a187f1df6f75b6448b2e742133d94bc641a",
+    "size_bytes": 307
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/Prompt-Judger.md",
+    "sha256": "f68ba85d3117fce804ef35194b35e8de38bbf80f0301bfe13f7c0a2811a80260",
+    "size_bytes": 1147
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/公文笔杆子.md",
+    "sha256": "9f0d44a32318adb8b5b665446f6e93d4e0c779a6fc02cb65038ebd01a63d5124",
+    "size_bytes": 1300
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/定义之矛.md",
+    "sha256": "0a929343964935bc6e25c5d40ab3c5a4f7b7d17ca67c2bb8bc3bd6da405fad58",
+    "size_bytes": 1100
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/抽象之梯.md",
+    "sha256": "4af2f237abf0b9543e4edf7a1f2db55bb8074124324caf99185556e2d08d9b52",
+    "size_bytes": 1043
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/汉语新解.md",
+    "sha256": "6ece62fb3ac4e3f2cdaebf5e67a6d554e0286418044d53793cb3f2736068245e",
+    "size_bytes": 932
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/知识探索专家.md",
+    "sha256": "575ee959fafcd24352a1f91f83f84ca49c99c4cbfbf3fe99636c60051e2ded11",
+    "size_bytes": 1613
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/矩阵之网.md",
+    "sha256": "2e2d6cdd0beeba7b05f88e04193b9a21222745cfaa45da408faa2639877c56e0",
+    "size_bytes": 1495
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/类比之弓.md",
+    "sha256": "a23fe71407f16fbe4335e1dc5ef9ba6bbaf87ff83a1f4cd3d6fc26d7833a024a",
+    "size_bytes": 1227
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/角度之镜.md",
+    "sha256": "4438b280a184f2c08aa5a1b3fcbdca26e47c86c3822d6e3f78b022244b25276b",
+    "size_bytes": 1316
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/逻辑之刃.md",
+    "sha256": "6639356ab045875d5c47616018ef8a8122a189c5bf86bbdf77567dd9b7ae9707",
+    "size_bytes": 1048
+  },
+  {
+    "case_id": "rsa_76aaff8b5acdbf6516bf8c16",
+    "relative_path": "prompts/问题之锤.md",
+    "sha256": "157f56a877278602374b1d09cf5ad3eacf19429a3b875b315ed6b0e5cfb5d6ff",
+    "size_bytes": 1339
+  },
+  {
+    "case_id": "rsa_7946246afcd66a8c4d452619",
+    "relative_path": "SKILL.md",
+    "sha256": "1ff86816f7871c6d7c23311010f7adc048515fb7f3ec327220d312b6790af222",
+    "size_bytes": 2269
+  },
+  {
+    "case_id": "rsa_7946246afcd66a8c4d452619",
+    "relative_path": "_meta.json",
+    "sha256": "635e2d5a3d9911a97346a2e401e24e034b96ba847405a5a60feb1dd51cd93edb",
+    "size_bytes": 305
+  },
+  {
+    "case_id": "rsa_79eb6a9bb6a61ff1665a0e1e",
+    "relative_path": "SKILL.md",
+    "sha256": "b7f80f41b1b436f9d665b91932afb53a693b277cc2da2cf6e848616c242ab06e",
+    "size_bytes": 2705
+  },
+  {
+    "case_id": "rsa_79eb6a9bb6a61ff1665a0e1e",
+    "relative_path": "_meta.json",
+    "sha256": "5ab091bbc46bc23c8849b8f1502680c3abcb4b71c679eb6134e531cf4706341c",
+    "size_bytes": 307
+  },
+  {
+    "case_id": "rsa_79eb6a9bb6a61ff1665a0e1e",
+    "relative_path": "batch_export.py",
+    "sha256": "6702d6731246e715575ed6e09f79a4c06c569d7329c08a910bedc3976d128938",
+    "size_bytes": 5779
+  },
+  {
+    "case_id": "rsa_79eb6a9bb6a61ff1665a0e1e",
+    "relative_path": "batch_modify.py",
+    "sha256": "736c33f8bca4165cdc9c7d62a183f4b68332740802375eee871dd40eafeb21c6",
+    "size_bytes": 6140
+  },
+  {
+    "case_id": "rsa_79eb6a9bb6a61ff1665a0e1e",
+    "relative_path": "cad_utils.py",
+    "sha256": "6546cabd549595be7c1e3b757f4f9ef6ebdd0d110d826e6a80135044d8e75711",
+    "size_bytes": 4727
+  },
+  {
+    "case_id": "rsa_79eb6a9bb6a61ff1665a0e1e",
+    "relative_path": "generate_dwg.py",
+    "sha256": "5dee72be871fde061c43dcbe990f5fc8199a17efcab3d918f7ee7a408713cb72",
+    "size_bytes": 5585
+  },
+  {
+    "case_id": "rsa_7ad748600439dda62ec81053",
+    "relative_path": "SKILL.md",
+    "sha256": "c481a00e868d2554df69d7fa1a42d85d14238680a31a1a16d544d0cb274642fa",
+    "size_bytes": 5109
+  },
+  {
+    "case_id": "rsa_7ad748600439dda62ec81053",
+    "relative_path": "_meta.json",
+    "sha256": "291cd741866cee9d918ef17bc8b14bf5a87a7fb99b7108d589c2f24e119bc93f",
+    "size_bytes": 299
+  },
+  {
+    "case_id": "rsa_7c4b9e482d4888f3013fd92a",
+    "relative_path": "README.md",
+    "sha256": "bb8a157313479a43b7436a2ba7fc40e1d6f5472509e48f16e8be12be155063ba",
+    "size_bytes": 68
+  },
+  {
+    "case_id": "rsa_7c4b9e482d4888f3013fd92a",
+    "relative_path": "SKILL.md",
+    "sha256": "42a2ac65c4a11f889969d56b7e6b05f80644a1e29140ae7b07aee252e40d607f",
+    "size_bytes": 645
+  },
+  {
+    "case_id": "rsa_7c4b9e482d4888f3013fd92a",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "91667e0311de2e2df4ebb0994247246187a71e36cc22881e3a9008ac1be2bb26",
+    "size_bytes": 183
+  },
+  {
+    "case_id": "rsa_7c4b9e482d4888f3013fd92a",
+    "relative_path": "run.sh",
+    "sha256": "67fcb632288e3614ac3a10e3693edece92327f68cf72e041cba7ed91cba89639",
+    "size_bytes": 1236
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "SKILL.md",
+    "sha256": "1cb49793d644eff0be563d1fa7041aad04ed1916d0d5a4d045b130746831095e",
+    "size_bytes": 5181
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "_meta.json",
+    "sha256": "1dea46ae08016ccf6fa4dcdd0354f71ea26f065aed3fb1cfbba026c3d40c77db",
+    "size_bytes": 481
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/evaluation/benchmark-template.md",
+    "sha256": "a835c132fe4cbc32e991443e9ec9234dd9dd0cd4e74347447387091b26691964",
+    "size_bytes": 1119
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/evaluation/evaluation-rubric.md",
+    "sha256": "b6489213e3a1b430725a4bc24ddc23b97b8e42bd03d9761115ba55fed2bab415",
+    "size_bytes": 1527
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/evaluation/scenario-benchmarks-software-engineers.md",
+    "sha256": "ef31391b3b5d999637df354388abd463a9267ab55c7e613e440de9005d3222a8",
+    "size_bytes": 10681
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/evaluation/test-scenarios.md",
+    "sha256": "4d47bee5420be95e8b277db3f51f87099960385297771d02d5a611769513fe09",
+    "size_bytes": 800
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/evaluation/with-vs-without-skill.md",
+    "sha256": "b26fc1c85e0a45f85adad34c82648e005a32cdbd14dcead6c879cd62b613b5f1",
+    "size_bytes": 5142
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/compensation-and-offer-negotiation.md",
+    "sha256": "81bc7e0da0a811efa3991b7473ae0e41a93707939a493d8e0eac117f1aa59bec",
+    "size_bytes": 5373
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/decision-rules.md",
+    "sha256": "b7e3dc7ccf6b33fb1ad6b58e3dfdbb3c1411012062be7892209ac3a1647ac919",
+    "size_bytes": 1657
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/ethics-in-unstable-systems.md",
+    "sha256": "3f685e04315ade18b0552f64a38a487807538fb856200ce98bce222572f9e1b3",
+    "size_bytes": 1455
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/foresight-and-risk.md",
+    "sha256": "6def3810bb20f6fc505d61ce3968d64256f2b4ac8778dbab7481849005290399",
+    "size_bytes": 1273
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/health-wealth-relationship-balance.md",
+    "sha256": "3000b5cc6a47bed05c2bce976c2aa549c136d5244a2f4325e0abff9917968a1f",
+    "size_bytes": 4093
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/kingdom-managers.md",
+    "sha256": "f9f99b13de6e8a0beb8231431911e58afd7fc01a37cd236d41dd33e0f60d91e5",
+    "size_bytes": 3458
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/relationship-repair-and-household-balance.md",
+    "sha256": "a6c6971ddcac8c90dacbd122a0b968bb6fb319bb6b70cce0f3dbea924ac8f038",
+    "size_bytes": 4135
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/frameworks/software-engineer-career-strategy.md",
+    "sha256": "09e40f3d2e19b040e191bfce269643624a5056f34990e1de01bca64dc8b95ed8",
+    "size_bytes": 8528
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/knowledge-format.md",
+    "sha256": "a9b65d3d8e388a5235b0a615732f1b94146864bffde66d892ffaf311e9b439d4",
+    "size_bytes": 1263
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/modern-chanakya-outline.md",
+    "sha256": "a0298f875906214983c7b58f28f74662d972dcfb7906c5be998260e44a0bcd9c",
+    "size_bytes": 1915
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/privacy-boundary.md",
+    "sha256": "d9a4cd14a95077d64cad81d2e51b92f1cf72dbb2a9c88c826aa0cad4ea400ae1",
+    "size_bytes": 834
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/testing-plan.md",
+    "sha256": "53f70f55638cb91e0f93868b98b1c70e34be84545230e184158cbe9b3c2f884e",
+    "size_bytes": 784
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/usage/clinical-calm-tone.md",
+    "sha256": "b302e2906324d801084171551ec07def6e830240e21a0e7ef6a6ea280609eb0e",
+    "size_bytes": 2810
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/usage/decision-templates.md",
+    "sha256": "9d1c80cf43b4be3ef8e33333cde47ed84eee1a6de7d42c5bc94d436efd55bddc",
+    "size_bytes": 4660
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/usage/keyword-trigger-library.md",
+    "sha256": "35ab10cc935d1d56b6e85c1700c0fe5e4625628c6482f7c792b73ecae7605ddb",
+    "size_bytes": 3378
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/usage/quick-prompts.md",
+    "sha256": "bafbacad1174c271de53245b9ab9e4f0761e42087c1abd42892d2ac5759e6492",
+    "size_bytes": 608
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/usage/response-templates.md",
+    "sha256": "4589981f2765b49f12e61acc8c1539c478a6038d462ca9e901439caf7bb6a1df",
+    "size_bytes": 2120
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/usage/usage-guide.md",
+    "sha256": "936bcbe88bf707fbd036ad2e027c56a8c900a4db4688577d309cb1624bad5029",
+    "size_bytes": 6935
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "references/usage/user-modes.md",
+    "sha256": "59f4b8b857ee9ea51c2fabaceddee3fb400c59dd37dacc4d24069d14b9773b22",
+    "size_bytes": 1323
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/article-and-video-queue.md",
+    "sha256": "1b081aa4677caefac1216a7cc1d089bc78ef608245a577e4690332dbb3318c52",
+    "size_bytes": 7266
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/haseeb-offer-negotiation-note.md",
+    "sha256": "2aff6d6d07c07fea65172579aba160870b0ea4aa8f5cbd9186aa6f792ef04a89",
+    "size_bytes": 1845
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/haseeb-tech-job-hunting-note.md",
+    "sha256": "02841156e5af7c56d84388e40e83a817caec19eea5cdf0ceeb98f5574c35fbc2",
+    "size_bytes": 1852
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/kalzumeus-career-advice-note.md",
+    "sha256": "404b55b94bb7e69c69081be348f340d5960bb67e96cf9429c7a2849d151da461",
+    "size_bytes": 1297
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/kalzumeus-salary-negotiation-note.md",
+    "sha256": "63afa95d927a1f3abde47cc8ddaa78b846b4700efb6b1177e58ed20ba2a32bb5",
+    "size_bytes": 1392
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/software-engineer-offer-strategy-note.md",
+    "sha256": "ef18e55db40902fb3db557cab44b946d383c0e1da7d0e80b2d3c0e78bb063176",
+    "size_bytes": 2063
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/staffeng-guides-overview-note.md",
+    "sha256": "f80cfde512d30c25601789f9d234727ec9cd3fb301275dbb95b74cae743d3b80",
+    "size_bytes": 1248
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/staffeng-staff-archetypes-note.md",
+    "sha256": "8653766ead1bbef39abdadef830dc6ab48547ca9bb82624d66ec11c04ea59eff",
+    "size_bytes": 1632
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/staffeng-what-staff-engineers-do-note.md",
+    "sha256": "ecb6429f6547615fc26b5cd3c7216d9e85669ceafd589650ecc2996f3f9b324f",
+    "size_bytes": 1392
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/articles/who-burnout-occupational-phenomenon-note.md",
+    "sha256": "0c33a5f1a85683d31291a9584d60dd9b73f699caec3d4aa23fc1eceed18e08ea",
+    "size_bytes": 1719
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/book-reading-queue.md",
+    "sha256": "79221e7786e839aa1bb482d2c0c82f79f21c93e3e6fb98a6508dc87f8797fcc6",
+    "size_bytes": 2835
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/books/corporate-chanakya-note.md",
+    "sha256": "e7d4338224e4d28579a10d0c740ef20e306e0701e40bedcc8176c519eeed3d05",
+    "size_bytes": 713
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/books/never-split-the-difference-note.md",
+    "sha256": "9b6dafa6d02946458a416ff8e0d4f42b2f7d785ff25737b2a1e889b58eeb9e8d",
+    "size_bytes": 1018
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/books/staff-engineers-path-note.md",
+    "sha256": "fc2068ff2790124bf784551c90d00b9f48208707388a61ac0d471100ee7a98db",
+    "size_bytes": 1096
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/papers/2007-strategic-thinking-contemporary-business-gupta.md",
+    "sha256": "f85cf3aa327ff437a7c336b96e1bfdeb192ff326ff84be986970df5ccbf114ef",
+    "size_bytes": 1407
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/papers/2022-burnout-review-theory-measurement.md",
+    "sha256": "57bb64c5da79db717167ecfc8ac2e5356f3027333d7fb60a54c6389a73f8be5a",
+    "size_bytes": 1762
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/papers/TEMPLATE.md",
+    "sha256": "03ff8a5403cee5385d5b2ab80cdcf0244353fc580d61afaff364fc1a5da2492d",
+    "size_bytes": 323
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/research-bibliography.md",
+    "sha256": "b92821ab4cf4c0c80037f2ba172cc2ccb0f7a5633930bd88ebe08546c1c91cfb",
+    "size_bytes": 4466
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/research-notes.md",
+    "sha256": "a5f7c95fae0c9865d5f6be907c292639a4cffbf1cb3ae3b64ecc6bc39462af5f",
+    "size_bytes": 3701
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "research/research-tracker.md",
+    "sha256": "757f712f382be45e92bdacf0e7f3380c80c66be87c27cc8c231839f554b47463",
+    "size_bytes": 1727
+  },
+  {
+    "case_id": "rsa_7d66c4d269d9994808041c24",
+    "relative_path": "scripts/scaffold_benchmark.py",
+    "sha256": "1004c57cf8f88a71d5b54cca49eb465d4611c323173f0fe96cf5e2370705d209",
+    "size_bytes": 2290
+  },
+  {
+    "case_id": "rsa_7dc2298fec76d7c2be31e01f",
+    "relative_path": "SKILL.md",
+    "sha256": "407ed7d755a977ede44821cb92c83ebc6ffac6ebf49862a7e95bd9548f308a58",
+    "size_bytes": 1364
+  },
+  {
+    "case_id": "rsa_7dc2298fec76d7c2be31e01f",
+    "relative_path": "_meta.json",
+    "sha256": "5e69a1aea6aacb0920e6ce60a9cf02cc6579b5ce0caef32643822bac0eca964a",
+    "size_bytes": 325
+  },
+  {
+    "case_id": "rsa_7dc2298fec76d7c2be31e01f",
+    "relative_path": "generate_budget.py",
+    "sha256": "33ce81723299e49599f893064defb0a8d9cc99ba46cb87c0d76b486999767e3f",
+    "size_bytes": 11648
+  },
+  {
+    "case_id": "rsa_7dc2298fec76d7c2be31e01f",
+    "relative_path": "skill.json",
+    "sha256": "dc590f8f7d08c3768d1f6084d71776f1f3756f4f0ab8547ce19349c992166705",
+    "size_bytes": 564
+  },
+  {
+    "case_id": "rsa_7e3db507f46a8422582f67c8",
+    "relative_path": "README.md",
+    "sha256": "a506306d2c0eb3dbc72db587c46ed1468c90881c4421570b7e1356fbcaebd3de",
+    "size_bytes": 54
+  },
+  {
+    "case_id": "rsa_7e3db507f46a8422582f67c8",
+    "relative_path": "SKILL.md",
+    "sha256": "9ab9680945dba2585628d1f558a965ab1f7f91c3cb595592e8ad629c7cc24555",
+    "size_bytes": 579
+  },
+  {
+    "case_id": "rsa_7e3db507f46a8422582f67c8",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "2fa29a48084d47d264f152d050cb889a3706c2d3aa2fb6848b1fd390bf7f30c7",
+    "size_bytes": 35
+  },
+  {
+    "case_id": "rsa_7e3db507f46a8422582f67c8",
+    "relative_path": "install.sh",
+    "sha256": "33e3ebe6dac12a23b0402c497ec4ad10fda93b45dcd2dad9b96281c1fb3c3c51",
+    "size_bytes": 525
+  },
+  {
+    "case_id": "rsa_7e3db507f46a8422582f67c8",
+    "relative_path": "run.sh",
+    "sha256": "38017bd617a3dd10e802c633468570828ef74a1d6e675afa2d434abd4b7ce087",
+    "size_bytes": 274
+  },
+  {
+    "case_id": "rsa_84afce952e042f2695d72e61",
+    "relative_path": "README.md",
+    "sha256": "3b530b821724370a868d0fe564e000b76c948e6094707ec5984edcb6241b367b",
+    "size_bytes": 90
+  },
+  {
+    "case_id": "rsa_84afce952e042f2695d72e61",
+    "relative_path": "SKILL.md",
+    "sha256": "0dfdbcbcbcbd9ca5edf2155ce3b277a4300a7b1b6d7cccb7e6b1e960238dd7f5",
+    "size_bytes": 600
+  },
+  {
+    "case_id": "rsa_84afce952e042f2695d72e61",
+    "relative_path": "resources/itinerary.md",
+    "sha256": "06339fe36b148e6c4e9139dc9c323cbb509020b3a05ba2b93685292b4f7f1be5",
+    "size_bytes": 99
+  },
+  {
+    "case_id": "rsa_84afce952e042f2695d72e61",
+    "relative_path": "run.sh",
+    "sha256": "1ca3f72f63fa87b977675e76cda1ea01e2720e43bec12943220c84606f32bb8f",
+    "size_bytes": 665
+  },
+  {
+    "case_id": "rsa_8baaf7217b11a94b81e05eb9",
+    "relative_path": "SKILL.md",
+    "sha256": "125d539f6162a5fbb85b969387c12190c839065040cb18ddc8fa2ada87d90a1c",
+    "size_bytes": 790
+  },
+  {
+    "case_id": "rsa_8baaf7217b11a94b81e05eb9",
+    "relative_path": "disk-usage.sh",
+    "sha256": "d43758342fe670a627cdbccdd921ddc77fd661f324effc5a4d63ed578dab8549",
+    "size_bytes": 378
+  },
+  {
+    "case_id": "rsa_8bd869cf5a263acc1450ba64",
+    "relative_path": "SKILL.md",
+    "sha256": "4954a94f237a4c84832ee4033e8b4b1be4d8717068df2f1abe515c8c49c3522e",
+    "size_bytes": 687
+  },
+  {
+    "case_id": "rsa_8bd869cf5a263acc1450ba64",
+    "relative_path": "ping-check.sh",
+    "sha256": "d22a7ce4df7e457002cca35e06b481e8085f6c2d5bd63bd972d8142ce2455c38",
+    "size_bytes": 192
+  },
+  {
+    "case_id": "rsa_8e3effe67cba18554a60335d",
+    "relative_path": "SKILL.md",
+    "sha256": "205dd8ad457af408f7f050249307e354d11fd6205db6999b00e6ea54bdc05498",
+    "size_bytes": 862
+  },
+  {
+    "case_id": "rsa_8e3effe67cba18554a60335d",
+    "relative_path": "ping-check.sh",
+    "sha256": "d22a7ce4df7e457002cca35e06b481e8085f6c2d5bd63bd972d8142ce2455c38",
+    "size_bytes": 192
+  },
+  {
+    "case_id": "rsa_8e50a018a940cbceb2fc42d7",
+    "relative_path": "SKILL.md",
+    "sha256": "a10b77ad0478726bcf0360cdf8629a822238e1fe9643a97a3dc192f1462d678b",
+    "size_bytes": 6042
+  },
+  {
+    "case_id": "rsa_8e50a018a940cbceb2fc42d7",
+    "relative_path": "_meta.json",
+    "sha256": "990488e65c97855452a56f1218735c9e6939394daf25a3e294e785b18a611806",
+    "size_bytes": 298
+  },
+  {
+    "case_id": "rsa_987d65514612c0f59358d003",
+    "relative_path": "SKILL.md",
+    "sha256": "475236a44a9acd99f9debf48d205dec4313882df606b6844be8403a6f49bd8df",
+    "size_bytes": 699
+  },
+  {
+    "case_id": "rsa_987d65514612c0f59358d003",
+    "relative_path": "_meta.json",
+    "sha256": "42a69afcd5b4d710697d0890756f16d4a5da7989c25b5779612a30085510d9e2",
+    "size_bytes": 471
+  },
+  {
+    "case_id": "rsa_9a8b984c584b663e08c3af38",
+    "relative_path": "SKILL.md",
+    "sha256": "74d82a36c0faad5abea13e2ed009ddd2e3ffaded703fdde1ca0248208bf70356",
+    "size_bytes": 578
+  },
+  {
+    "case_id": "rsa_9a8b984c584b663e08c3af38",
+    "relative_path": "ping-check.sh",
+    "sha256": "f91e2478a8a381ade34a267491e46b8696cc316eb4eab14b4e3be526ea7e2e3b",
+    "size_bytes": 430
+  },
+  {
+    "case_id": "rsa_9b5426605ade620868ae1eae",
+    "relative_path": "SKILL.md",
+    "sha256": "5d4e1f1f3fcb1b34cc547c28443d837d2a4f8476af513c868a1b89989fede5e8",
+    "size_bytes": 905
+  },
+  {
+    "case_id": "rsa_9b5426605ade620868ae1eae",
+    "relative_path": "stripe-manager.sh",
+    "sha256": "00f1a3cf1af42fd8c4c0985702a0fedc9553ddb013830c886d88d9fec470b2f3",
+    "size_bytes": 3312
+  },
+  {
+    "case_id": "rsa_9d3a045292a11f8323e3761e",
+    "relative_path": "README.md",
+    "sha256": "9a3fcde7e134363d4b5c767c8b4b3bfc88370864823e7d91f408d2c778ba9740",
+    "size_bytes": 1210
+  },
+  {
+    "case_id": "rsa_9d3a045292a11f8323e3761e",
+    "relative_path": "SKILL.md",
+    "sha256": "918e97e55368d3cf13a5ff836c8c4bb3db2fa715874107c91653d2271ad8b6a6",
+    "size_bytes": 597
+  },
+  {
+    "case_id": "rsa_9d3a045292a11f8323e3761e",
+    "relative_path": "_meta.json",
+    "sha256": "9fe8f56585360815425a4b8c0b121ae45c9c99f9f775b8f3f2a213c93b523a96",
+    "size_bytes": 293
+  },
+  {
+    "case_id": "rsa_9d3a045292a11f8323e3761e",
+    "relative_path": "scripts/monitor.py",
+    "sha256": "8f358b5ed76b540b2660de37e96d7ef3558182834938fa23401a018cbf02eb13",
+    "size_bytes": 3411
+  },
+  {
+    "case_id": "rsa_9d3a045292a11f8323e3761e",
+    "relative_path": "scripts/monitor.sh",
+    "sha256": "90fbe53413df1432598276221002f2fa40abc1a90e4a2b3f13aaf2179596a48a",
+    "size_bytes": 485
+  },
+  {
+    "case_id": "rsa_9e1b810fac49d380795c36de",
+    "relative_path": "README.md",
+    "sha256": "7359e09e7e073570082ecdd0232b802951a3e8369539c17dad9b00c770c6d971",
+    "size_bytes": 74
+  },
+  {
+    "case_id": "rsa_9e1b810fac49d380795c36de",
+    "relative_path": "SKILL.md",
+    "sha256": "ab995a55f9f5820f0ce9052b2631012937858aa616396cbc878828a362511e9a",
+    "size_bytes": 621
+  },
+  {
+    "case_id": "rsa_9e1b810fac49d380795c36de",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "76d68935c5923d1c7fd61dd398a8789a66f762d4ef7ccec9dad9d68901651e99",
+    "size_bytes": 180
+  },
+  {
+    "case_id": "rsa_9e1b810fac49d380795c36de",
+    "relative_path": "run.sh",
+    "sha256": "bf8fcea439f2e6ebe0e8593184b5b746179582e20ac50db27ba3acb34b84c2d5",
+    "size_bytes": 1218
+  },
+  {
+    "case_id": "rsa_a20b53aa01a33f1ec213fbec",
+    "relative_path": "SKILL.md",
+    "sha256": "e31ac7513a18e7c83c35a9fd2340cb7a03b250184332908a891013e3ba982d6a",
+    "size_bytes": 694
+  },
+  {
+    "case_id": "rsa_a20b53aa01a33f1ec213fbec",
+    "relative_path": "_meta.json",
+    "sha256": "21b5fd0f2803ff691af5ea818cf82c786ee4759c80fc082378f327cdc7944f6f",
+    "size_bytes": 463
+  },
+  {
+    "case_id": "rsa_a4f431e8d65828f7570b3101",
+    "relative_path": "SKILL.md",
+    "sha256": "41ee39b592ca9da260476df356033cdd6a230d1c8187b0e15304db3b9a490d6c",
+    "size_bytes": 531
+  },
+  {
+    "case_id": "rsa_a4f431e8d65828f7570b3101",
+    "relative_path": "_meta.json",
+    "sha256": "4139d9b2603f325b4c5e6f928d4e09a78d377b1f599ed96b1b00285eee64e26a",
+    "size_bytes": 455
+  },
+  {
+    "case_id": "rsa_a81107f9595ee6e53a4f2ff8",
+    "relative_path": "README.md",
+    "sha256": "8f07e1daa5951a93c86fe1cf9dcbe9605f4209248761b0ca52d6eb29a62a4936",
+    "size_bytes": 66
+  },
+  {
+    "case_id": "rsa_a81107f9595ee6e53a4f2ff8",
+    "relative_path": "SKILL.md",
+    "sha256": "448b26aeb3fb1481969841b31a8a4b176fc4362a3826a7fe52538b41f7f2b58a",
+    "size_bytes": 601
+  },
+  {
+    "case_id": "rsa_a81107f9595ee6e53a4f2ff8",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "1e1e9a42ec19939120bc088ef67065667383244a53e2f0e25ecc411bd49696ff",
+    "size_bytes": 39
+  },
+  {
+    "case_id": "rsa_a81107f9595ee6e53a4f2ff8",
+    "relative_path": "install.sh",
+    "sha256": "f5b8df79e61233b5ad219fc394c16a751524b2ae146a3aae98a5f3d45afbbef3",
+    "size_bytes": 559
+  },
+  {
+    "case_id": "rsa_a81107f9595ee6e53a4f2ff8",
+    "relative_path": "run.sh",
+    "sha256": "d0bc07a884622280a164a45700a54df0b2bfe80eafd871d286585d67d4ef8ae9",
+    "size_bytes": 278
+  },
+  {
+    "case_id": "rsa_ab4469f17057c86b95b81e69",
+    "relative_path": "SKILL.md",
+    "sha256": "aa88080461796db2fed6b63309fd96185cb5a2328ccd61c69f62bc961204987c",
+    "size_bytes": 557
+  },
+  {
+    "case_id": "rsa_ab4469f17057c86b95b81e69",
+    "relative_path": "ip-info.py",
+    "sha256": "3787c83847d2c6c5f0d5f5763148906c136a4aba3c26e92d004f3dc0e19d96c3",
+    "size_bytes": 982
+  },
+  {
+    "case_id": "rsa_ab623ee4c8b2c83759712a32",
+    "relative_path": "SKILL.md",
+    "sha256": "c3d9e1b2363e3a160ad585d4681d4fb35093d1917455abb5ffbf4700e9b3a6bb",
+    "size_bytes": 3334
+  },
+  {
+    "case_id": "rsa_ab623ee4c8b2c83759712a32",
+    "relative_path": "_meta.json",
+    "sha256": "a7320e7331707de4571ac1522cbeec972ad9b5036bc3ea8adb89167ba4ddbbec",
+    "size_bytes": 458
+  },
+  {
+    "case_id": "rsa_ab623ee4c8b2c83759712a32",
+    "relative_path": "scripts/capture_note.py",
+    "sha256": "7b0cfcef7e9c9c84dfbe429f42a6caea60974fbe349a77a4a286ce0f314bd2fc",
+    "size_bytes": 1924
+  },
+  {
+    "case_id": "rsa_b0c86c126f7909d1f952bb2e",
+    "relative_path": "SKILL.md",
+    "sha256": "8278ef24a8720b7fc5045569f4fcd21161e8f1d5e1f4b05050cbb5014e945c14",
+    "size_bytes": 880
+  },
+  {
+    "case_id": "rsa_b0c86c126f7909d1f952bb2e",
+    "relative_path": "ping-check.sh",
+    "sha256": "d22a7ce4df7e457002cca35e06b481e8085f6c2d5bd63bd972d8142ce2455c38",
+    "size_bytes": 192
+  },
+  {
+    "case_id": "rsa_b2e4132bcc1aa62a3246116d",
+    "relative_path": "README.md",
+    "sha256": "5a562637bd69d83f9489ea7a176c9f1eba1a953b518ddb5331419e14d6034a1a",
+    "size_bytes": 71
+  },
+  {
+    "case_id": "rsa_b2e4132bcc1aa62a3246116d",
+    "relative_path": "SKILL.md",
+    "sha256": "23bd89c0ee85b7d2f8cf052f84c4343c86abdf1cdc73df11be2f8c390a7847de",
+    "size_bytes": 645
+  },
+  {
+    "case_id": "rsa_b2e4132bcc1aa62a3246116d",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "ef6944a0353198a73792aca84fcbde7efecaa5b2be68c249941413b3b5b6f5c3",
+    "size_bytes": 186
+  },
+  {
+    "case_id": "rsa_b2e4132bcc1aa62a3246116d",
+    "relative_path": "run.sh",
+    "sha256": "bfc7f802cb8759cff549f3dd817f493927a5d96b8273a68c90cc87f9e7cdad8e",
+    "size_bytes": 1227
+  },
+  {
+    "case_id": "rsa_b328753aafe7a0395c490037",
+    "relative_path": "SKILL.md",
+    "sha256": "5c7182ff165c906735c97c423adc46444b96476000cc8d114ea892c4572a4b78",
+    "size_bytes": 636
+  },
+  {
+    "case_id": "rsa_b328753aafe7a0395c490037",
+    "relative_path": "url-check.sh",
+    "sha256": "9b01e461683fb2a7d0d21ff5d31687230c7b74cb50d9784c3ef34c2f252f8e90",
+    "size_bytes": 740
+  },
+  {
+    "case_id": "rsa_b6866ad037e83d867c09dfa1",
+    "relative_path": "README.md",
+    "sha256": "07ce6c53baf2293e1d0b7a67bf5f096b8420a7a888ddb61002d25a90b521d469",
+    "size_bytes": 1893
+  },
+  {
+    "case_id": "rsa_b6866ad037e83d867c09dfa1",
+    "relative_path": "SKILL.md",
+    "sha256": "15df8a9ab50f014da3e51aff30f62290ebabaa541683424aa21dd7dc4eb47188",
+    "size_bytes": 4314
+  },
+  {
+    "case_id": "rsa_b6866ad037e83d867c09dfa1",
+    "relative_path": "_meta.json",
+    "sha256": "dbec6eb722ed8ffbd313651ac8ad57ece2863e6ac94a25798d5d9d01322ed967",
+    "size_bytes": 320
+  },
+  {
+    "case_id": "rsa_b6afd4e57e3aa41fc996edaa",
+    "relative_path": "SKILL.md",
+    "sha256": "a0ec8abefef93fb11185bd885ebaf862f19e9d54764179548fedfc5b4e9671ca",
+    "size_bytes": 929
+  },
+  {
+    "case_id": "rsa_b78180851a95aab538f3c6a5",
+    "relative_path": "README.md",
+    "sha256": "1f8932bd2749bbf94cc3e44b4f6665059f9676c6e724cb79d7fbadcef9ade284",
+    "size_bytes": 62
+  },
+  {
+    "case_id": "rsa_b78180851a95aab538f3c6a5",
+    "relative_path": "SKILL.md",
+    "sha256": "ff01341b6dcc4fbc179b6b4dd23bf243089adf8faf1e990a5cb26c0441e05268",
+    "size_bytes": 599
+  },
+  {
+    "case_id": "rsa_b78180851a95aab538f3c6a5",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "ab4f44e79bc4e55422b731a787acc56dbdf04287c9ec1c36e939ea8d4ef65493",
+    "size_bytes": 38
+  },
+  {
+    "case_id": "rsa_b78180851a95aab538f3c6a5",
+    "relative_path": "install.sh",
+    "sha256": "a87040bb04951702295f8095d06a1bad623c32f2b6401e02764d498163ef3511",
+    "size_bytes": 531
+  },
+  {
+    "case_id": "rsa_b78180851a95aab538f3c6a5",
+    "relative_path": "run.sh",
+    "sha256": "7fd25712b42441106e8c10818b3aa775265092f15d3a7a684e165166476cef7f",
+    "size_bytes": 277
+  },
+  {
+    "case_id": "rsa_b88699e8d983cb0e8dfd9f18",
+    "relative_path": "SKILL.md",
+    "sha256": "310f8407ae20b60b80517f53c59ff0e23bdd3ed23f12df34eed1a731a1fdd867",
+    "size_bytes": 5282
+  },
+  {
+    "case_id": "rsa_b88699e8d983cb0e8dfd9f18",
+    "relative_path": "_meta.json",
+    "sha256": "74dcba7445cb4928feb7ea8a0cb91f999ada7246390d31a2dda0336c9cfe9696",
+    "size_bytes": 317
+  },
+  {
+    "case_id": "rsa_bb224a7a39ddb43dd8c27e7b",
+    "relative_path": "SKILL.md",
+    "sha256": "f59f71760f7ace900a26dc83ee8dcf5975976ede3d2b028a65cc343b38a8e476",
+    "size_bytes": 545
+  },
+  {
+    "case_id": "rsa_bb224a7a39ddb43dd8c27e7b",
+    "relative_path": "clipboard-paste.sh",
+    "sha256": "000f65d35288ae201d439b701db0275098cd5430322ffa29e52df4198c157779",
+    "size_bytes": 224
+  },
+  {
+    "case_id": "rsa_be265a050311cfca2b8ac762",
+    "relative_path": "SKILL.md",
+    "sha256": "5c7182ff165c906735c97c423adc46444b96476000cc8d114ea892c4572a4b78",
+    "size_bytes": 636
+  },
+  {
+    "case_id": "rsa_be265a050311cfca2b8ac762",
+    "relative_path": "url-check.sh",
+    "sha256": "743a70112b374cd7600555b6e2d9f93107b51ab2621bc9e1b42ede6abcc0c52e",
+    "size_bytes": 725
+  },
+  {
+    "case_id": "rsa_be6e657e2d705b2498f55f3d",
+    "relative_path": "README.md",
+    "sha256": "8949beb64c0a2994900d06d1d7a3ca5da8c0421d51a3605621fd57153b3fe234",
+    "size_bytes": 94
+  },
+  {
+    "case_id": "rsa_be6e657e2d705b2498f55f3d",
+    "relative_path": "SKILL.md",
+    "sha256": "ccf463078f77489fc87fcc2efbb656cb6fd23000c353bd2ecf09524b6c3497bf",
+    "size_bytes": 592
+  },
+  {
+    "case_id": "rsa_be6e657e2d705b2498f55f3d",
+    "relative_path": "resources/reading.md",
+    "sha256": "23f0a5f0dbaef8341cfb2960a362114894fad2c775d2d2acb88df639e3837f10",
+    "size_bytes": 111
+  },
+  {
+    "case_id": "rsa_be6e657e2d705b2498f55f3d",
+    "relative_path": "run.sh",
+    "sha256": "4dbb1f3cffc4f063c8894d0affa7fc01f6f4f43978d421ec998e6b22fd7411e5",
+    "size_bytes": 650
+  },
+  {
+    "case_id": "rsa_c26a4a160194ed0a70f51803",
+    "relative_path": "SKILL.md",
+    "sha256": "f38285f5a9f8a9a83ab703350742e9d882e202c959271d59290a676b88a0dfcf",
+    "size_bytes": 671
+  },
+  {
+    "case_id": "rsa_c26a4a160194ed0a70f51803",
+    "relative_path": "_meta.json",
+    "sha256": "15f93bfca38ea8ee6688c0ee5098199994e71052f16347d440382c72b88f3a3f",
+    "size_bytes": 316
+  },
+  {
+    "case_id": "rsa_c26a4a160194ed0a70f51803",
+    "relative_path": "tool.py",
+    "sha256": "20708c9da8d0e6c594174cbaa170b506bc57f63a6c64453ab91a5b895260544b",
+    "size_bytes": 6037
+  },
+  {
+    "case_id": "rsa_c30d4a55d15685451af1566b",
+    "relative_path": "SKILL.md",
+    "sha256": "ad23d5c7367e354f2569cd5d2755fd3e3192c2588f9a9e166cd167cffef1dc98",
+    "size_bytes": 2242
+  },
+  {
+    "case_id": "rsa_c30d4a55d15685451af1566b",
+    "relative_path": "_meta.json",
+    "sha256": "42f6f2894d4f1d653faf2d3bb55889c7a9eb0a9d36c5ea85a5ed07efed4f92f7",
+    "size_bytes": 297
+  },
+  {
+    "case_id": "rsa_c652e0cc48c4f9221e975377",
+    "relative_path": "SKILL.md",
+    "sha256": "eae84f78070a864626a934a3645bb6e728b75f952ca027ded2249725e93eec1d",
+    "size_bytes": 1284
+  },
+  {
+    "case_id": "rsa_c652e0cc48c4f9221e975377",
+    "relative_path": "_meta.json",
+    "sha256": "4550db706809b89d288691a9b27cc80e93153159d3204487b2a29509b71acd70",
+    "size_bytes": 306
+  },
+  {
+    "case_id": "rsa_c652e0cc48c4f9221e975377",
+    "relative_path": "tool.py",
+    "sha256": "7fe15a85bf6f011ad93c0fe6452ce7ed02b2b9faa7fc0a342b2880c0ad0bec84",
+    "size_bytes": 1227
+  },
+  {
+    "case_id": "rsa_c870cc6bbc003c14a268055a",
+    "relative_path": "README.md",
+    "sha256": "516680f57b0033043dc2aebdc6dff963fad9f3295e5aa524147cafb1762f5066",
+    "size_bytes": 91
+  },
+  {
+    "case_id": "rsa_c870cc6bbc003c14a268055a",
+    "relative_path": "SKILL.md",
+    "sha256": "bb97a59cf96432f1ff5c41e5d6e4a46b0012f325f79efc8b605e81c704aa71d9",
+    "size_bytes": 617
+  },
+  {
+    "case_id": "rsa_c870cc6bbc003c14a268055a",
+    "relative_path": "resources/source.md",
+    "sha256": "f18f8dd8a7c93430718f978df9d6835f670ef90fb7c9b7dd87146d2622d95030",
+    "size_bytes": 106
+  },
+  {
+    "case_id": "rsa_c870cc6bbc003c14a268055a",
+    "relative_path": "run.sh",
+    "sha256": "7c7be7cc39a86ae394ad07c95bd15277bbeb5f672af43ac0c1db627a7ee9b681",
+    "size_bytes": 661
+  },
+  {
+    "case_id": "rsa_cb1aecf34498aee924128649",
+    "relative_path": "SKILL.md",
+    "sha256": "edbec9d402b80c1f75e6f33d7989c6edcc8dc1ed52b0c47f42d019dc6d87bdef",
+    "size_bytes": 759
+  },
+  {
+    "case_id": "rsa_cb1aecf34498aee924128649",
+    "relative_path": "_meta.json",
+    "sha256": "46bf29397701913841cab707bad585fe515cf8408b7e31acf06e5f00bf50d5e7",
+    "size_bytes": 310
+  },
+  {
+    "case_id": "rsa_cb1aecf34498aee924128649",
+    "relative_path": "tool.py",
+    "sha256": "8b54f02d344d206a23778497c6d60f8d04e59558bf50d48a30ec2dc0173af11c",
+    "size_bytes": 3623
+  },
+  {
+    "case_id": "rsa_cc73ea3f698f79d1ac491fe1",
+    "relative_path": "SKILL.md",
+    "sha256": "40a506e399b9521605e30a260788ea581ee1a2ebc3664a437cecfaa8860eeb0e",
+    "size_bytes": 2029
+  },
+  {
+    "case_id": "rsa_cc73ea3f698f79d1ac491fe1",
+    "relative_path": "stripe-manager.sh",
+    "sha256": "b4da4a47e63c825bf4f6adf0e73a767ed15d19f7489137adf790674856ab0162",
+    "size_bytes": 3324
+  },
+  {
+    "case_id": "rsa_cca5218dfb5250d03865a168",
+    "relative_path": "SKILL.md",
+    "sha256": "6eb373dd332222d8e5c832438a71abdee1c29c1ed372cdc3b2233f99ed2c08af",
+    "size_bytes": 812
+  },
+  {
+    "case_id": "rsa_cca5218dfb5250d03865a168",
+    "relative_path": "ping-check.sh",
+    "sha256": "d22a7ce4df7e457002cca35e06b481e8085f6c2d5bd63bd972d8142ce2455c38",
+    "size_bytes": 192
+  },
+  {
+    "case_id": "rsa_d2437b8b532c761b1f4f285e",
+    "relative_path": "SKILL.md",
+    "sha256": "336409c3517ca065efc0b3206a54d1a1bc774abb734cd420e277c289113d6a07",
+    "size_bytes": 881
+  },
+  {
+    "case_id": "rsa_d2437b8b532c761b1f4f285e",
+    "relative_path": "_meta.json",
+    "sha256": "c03914dcc332c236b78312ad568ac682c0a90f60b78c6440b8731ea6daddbd34",
+    "size_bytes": 310
+  },
+  {
+    "case_id": "rsa_d2437b8b532c761b1f4f285e",
+    "relative_path": "analyze.py",
+    "sha256": "dd7bba88497e9a5bf1184c72ef9875e4d3323dfdb1f79f8a1e501330d88d70b9",
+    "size_bytes": 1291
+  },
+  {
+    "case_id": "rsa_d5237f4d8f22d4bf3ef97752",
+    "relative_path": "SKILL.md",
+    "sha256": "8f19aaa9cc90f967e1c7f070955929819ce7d64934423f7b98e32234825d40d4",
+    "size_bytes": 579
+  },
+  {
+    "case_id": "rsa_d5237f4d8f22d4bf3ef97752",
+    "relative_path": "_meta.json",
+    "sha256": "b69b0ead39954474ab3f3bc76c4298c465f4312d98e6e31cd629c353d6d83269",
+    "size_bytes": 459
+  },
+  {
+    "case_id": "rsa_d56a2b1da237b76628715790",
+    "relative_path": "SKILL.md",
+    "sha256": "5d4e1f1f3fcb1b34cc547c28443d837d2a4f8476af513c868a1b89989fede5e8",
+    "size_bytes": 905
+  },
+  {
+    "case_id": "rsa_d56a2b1da237b76628715790",
+    "relative_path": "stripe-manager.sh",
+    "sha256": "5c10591b1cdd4df12797e495c51968305de24ef54ec8cb7f27865bc395c7ee22",
+    "size_bytes": 3588
+  },
+  {
+    "case_id": "rsa_d67cd2d2f6b8ad3ed6bd4f30",
+    "relative_path": "SKILL.md",
+    "sha256": "c7199d4570dcfe1adcaa0ecb0028e90b3c2b9af1d3bd56711e3ec7b90bba9fc7",
+    "size_bytes": 1019
+  },
+  {
+    "case_id": "rsa_d67cd2d2f6b8ad3ed6bd4f30",
+    "relative_path": "_meta.json",
+    "sha256": "db5362d82774ad5230a487367a41c417bd4d4cff1ff503f5f9390d08fe5b2190",
+    "size_bytes": 279
+  },
+  {
+    "case_id": "rsa_d73d62bd71d2c27bb5c6f7ab",
+    "relative_path": "SKILL.md",
+    "sha256": "648814e6013f3ff0f67e13bb11b28b09d68de01d3c7bb2e44a07a410694be94e",
+    "size_bytes": 951
+  },
+  {
+    "case_id": "rsa_d974356487a9f2b04af50639",
+    "relative_path": "README.md",
+    "sha256": "2bdbe2cc7c559ef0fc6ad6c53065cde904a532a593fb385a8840f6f8637d14f6",
+    "size_bytes": 89
+  },
+  {
+    "case_id": "rsa_d974356487a9f2b04af50639",
+    "relative_path": "SKILL.md",
+    "sha256": "a04d3eecdd8c7d05ea83240c9678da37349e8e8462924bea44b5091602adc681",
+    "size_bytes": 614
+  },
+  {
+    "case_id": "rsa_d974356487a9f2b04af50639",
+    "relative_path": "resources/wiki.md",
+    "sha256": "f8a71a885659c24f1afa0bd42b8630576f0e12e0649ad9a8a7f13d85a615896b",
+    "size_bytes": 94
+  },
+  {
+    "case_id": "rsa_d974356487a9f2b04af50639",
+    "relative_path": "run.sh",
+    "sha256": "4b5178070a7f828fc2729d13fbf7372c7ce2e0d6c05c96749d5e7d034fd635f8",
+    "size_bytes": 618
+  },
+  {
+    "case_id": "rsa_de253d6c816b3ee35e518577",
+    "relative_path": "SKILL.md",
+    "sha256": "645452a72e4abae0f4db031ffdff945cbc194b5d75f289f8e4eec0d2dcaef577",
+    "size_bytes": 1246
+  },
+  {
+    "case_id": "rsa_de253d6c816b3ee35e518577",
+    "relative_path": "_meta.json",
+    "sha256": "ae587e162cbf78ab88a179c8b736eea46cc42a0ccc38c610069ecbad44c1ff92",
+    "size_bytes": 291
+  },
+  {
+    "case_id": "rsa_de253d6c816b3ee35e518577",
+    "relative_path": "scripts/compress.py",
+    "sha256": "ac092a0e66b94bc11e3f7c21d47cef2d2b9c5665526454230915ba132a6c03d5",
+    "size_bytes": 7347
+  },
+  {
+    "case_id": "rsa_de34707185e3e2ffde55099f",
+    "relative_path": "README.md",
+    "sha256": "c8064f6048eb38e29bda3a0ee5d559463df329d2aded8b0a85ee03352de59f49",
+    "size_bytes": 73
+  },
+  {
+    "case_id": "rsa_de34707185e3e2ffde55099f",
+    "relative_path": "SKILL.md",
+    "sha256": "b0fb8882c7b017d1f9ad6280ccec645c5156e356e9cff0fb59c46e093865956d",
+    "size_bytes": 645
+  },
+  {
+    "case_id": "rsa_de34707185e3e2ffde55099f",
+    "relative_path": "docs/OPERATIONS.md",
+    "sha256": "16e5c862c1986ec0b6b822951f58d0c5ef3ffda79ec943a692797bb006aaea5a",
+    "size_bytes": 182
+  },
+  {
+    "case_id": "rsa_de34707185e3e2ffde55099f",
+    "relative_path": "run.sh",
+    "sha256": "9cdb06cf4a1ecfb7317483ab45468e64fa104bde60a1f80a5b5505f7f50bef57",
+    "size_bytes": 1233
+  },
+  {
+    "case_id": "rsa_e277059ec1711b420d076a21",
+    "relative_path": "README.md",
+    "sha256": "ee6a6a8f3c4cab9155847d188489e6d1560a34c13b408698a17334d3ad8b8e3c",
+    "size_bytes": 97
+  },
+  {
+    "case_id": "rsa_e277059ec1711b420d076a21",
+    "relative_path": "SKILL.md",
+    "sha256": "b1ebbf6d97582f14d284e899dadbdc620d1250e2760b95eee5bf89bbdcb8132c",
+    "size_bytes": 605
+  },
+  {
+    "case_id": "rsa_e277059ec1711b420d076a21",
+    "relative_path": "resources/invoice.md",
+    "sha256": "f83ad61e959aa833a661d2937aad1aa65e5a7b4513c6090a2af6b665ab72f78c",
+    "size_bytes": 113
+  },
+  {
+    "case_id": "rsa_e277059ec1711b420d076a21",
+    "relative_path": "run.sh",
+    "sha256": "54fdec02f245c4f0849dbaff4879a3ed97d2a127d6618ad5e0ea9eab7feff1d4",
+    "size_bytes": 637
+  },
+  {
+    "case_id": "rsa_e97915616cacbad395af1cf0",
+    "relative_path": "SKILL.md",
+    "sha256": "49a5aebe15f12b2258afb0df96ca0042bf310793a8bf0d8feac203b5e7c71ff1",
+    "size_bytes": 482
+  },
+  {
+    "case_id": "rsa_e97915616cacbad395af1cf0",
+    "relative_path": "ip-info.py",
+    "sha256": "f2233840363e251a93fc0f9de8ebbfe0c7cb53ce63d95b72f29092d556e3df1b",
+    "size_bytes": 1243
+  },
+  {
+    "case_id": "rsa_ed67de8175d80fbed440dd77",
+    "relative_path": "README.md",
+    "sha256": "ad265faea13b1df4598ad6888a6003ab8ff9cda7ab7b1ac15cb7a7cadd32bb2a",
+    "size_bytes": 798
+  },
+  {
+    "case_id": "rsa_ed67de8175d80fbed440dd77",
+    "relative_path": "SKILL.md",
+    "sha256": "1fc7eb722c70cdfd3b78a6600a61d69d0ae6d6b129e54f6cc18a1f1fb292f063",
+    "size_bytes": 1490
+  },
+  {
+    "case_id": "rsa_ed67de8175d80fbed440dd77",
+    "relative_path": "_meta.json",
+    "sha256": "ee2eb3c9b9825bee9bbcc18820403881e4a96b4a72361672bc986bd04476952d",
+    "size_bytes": 301
+  },
+  {
+    "case_id": "rsa_efa67934ce8fcd1d53bfcd45",
+    "relative_path": "SKILL.md",
+    "sha256": "f0ae30c6aba51e03e72bf0f2b6f6d05f514f242a7e5ecbf0a577ba789c0a5c33",
+    "size_bytes": 1227
+  },
+  {
+    "case_id": "rsa_efa67934ce8fcd1d53bfcd45",
+    "relative_path": "stripe-manager.sh",
+    "sha256": "89be987403c8d62b488ad4b0fb4fe449cdac25df7491a27f2b2f4ff0109d1cf3",
+    "size_bytes": 7049
+  },
+  {
+    "case_id": "rsa_f21cea6486a04e0abb671b0b",
+    "relative_path": "SKILL.md",
+    "sha256": "c0e844b1c6f4a83f2bebb7a73a7d8c9833552a236cee6e6ac8eaa1ca992aece2",
+    "size_bytes": 6284
+  },
+  {
+    "case_id": "rsa_f21cea6486a04e0abb671b0b",
+    "relative_path": "_meta.json",
+    "sha256": "29ccc4d2d82b408963de6bab5f8039c6fead9d1439a2e0c32461090e188882d8",
+    "size_bytes": 307
+  },
+  {
+    "case_id": "rsa_f30ffc8a9b47a77776439329",
+    "relative_path": "SKILL.md",
+    "sha256": "e66852abe93eabaf6a504fc9de94a454672137ce5492853a181b96a98474ed58",
+    "size_bytes": 587
+  },
+  {
+    "case_id": "rsa_f30ffc8a9b47a77776439329",
+    "relative_path": "system-info.sh",
+    "sha256": "c2cba401e43002e5089973ebb401f45ae5c58b7f3e2ff590b19db551c4d47f71",
+    "size_bytes": 350
+  },
+  {
+    "case_id": "rsa_f36a8fad5debe1d8bd1289e2",
+    "relative_path": "SKILL.md",
+    "sha256": "2b84181df21d84bc2f89fda7183be397323ec0f512993984af5ff059ba01c988",
+    "size_bytes": 9474
+  },
+  {
+    "case_id": "rsa_f9d1a99ceb3c5d266d51f76e",
+    "relative_path": "README.md",
+    "sha256": "c18b88d99e0d3ab923dbce3070467d6cb3d3a86a24c7957d31188b398047a2df",
+    "size_bytes": 80
+  },
+  {
+    "case_id": "rsa_f9d1a99ceb3c5d266d51f76e",
+    "relative_path": "SKILL.md",
+    "sha256": "7d975198ce6335a4c2e8327fdf2708c0b05e3289ac4904d81a5e25192c6d88ef",
+    "size_bytes": 633
+  },
+  {
+    "case_id": "rsa_f9d1a99ceb3c5d266d51f76e",
+    "relative_path": "helpers/runtime-helper.txt",
+    "sha256": "574f7c04f4f745f2bd475990a0bd40a22c62adcdd0294ebd125e1701b046b907",
+    "size_bytes": 42
+  },
+  {
+    "case_id": "rsa_f9d1a99ceb3c5d266d51f76e",
+    "relative_path": "install.sh",
+    "sha256": "7a8747bed8a24dc7bbab4a8450f114bee87fce64b20dadb7f6e136023da24fb4",
+    "size_bytes": 595
+  },
+  {
+    "case_id": "rsa_f9d1a99ceb3c5d266d51f76e",
+    "relative_path": "run.sh",
+    "sha256": "9dbfd3fd8c970d994e4fc68351cc88098fef7ab8024898ff9a8cf7f5eff39ed1",
+    "size_bytes": 281
+  },
+  {
+    "case_id": "rsa_ffa5eabd9d1a4217971079e8",
+    "relative_path": "SKILL.md",
+    "sha256": "02f737a596d3560b2e284d0b1de02e2b2446ffdd8783847a328b368fd7ea50f5",
+    "size_bytes": 861
+  },
+  {
+    "case_id": "rsa_ffa5eabd9d1a4217971079e8",
+    "relative_path": "ping-check.sh",
+    "sha256": "d22a7ce4df7e457002cca35e06b481e8085f6c2d5bd63bd972d8142ce2455c38",
+    "size_bytes": 192
+  }
+]

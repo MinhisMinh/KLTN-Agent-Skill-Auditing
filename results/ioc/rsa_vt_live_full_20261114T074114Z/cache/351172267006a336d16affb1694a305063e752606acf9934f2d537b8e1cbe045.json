@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:54:20.785002+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 60,
+    "ioc_id": "ioc_fc59d2644a86fbb750b054ecf875ddc47f6f002588ae8e62b077ebf2637f9b0d",
+    "last_analysis_timestamp": "2026-11-13T16:31:19+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "journals.sagepub.com",
+    "queried_at_utc": "2026-11-14T07:54:20.785002+00:00",
+    "reputation": 0,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 32
+  }
+}

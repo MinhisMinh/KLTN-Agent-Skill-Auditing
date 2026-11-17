@@ -1,0 +1,38 @@
+{
+  "api_requests": 0,
+  "cache_hits": 0,
+  "concurrency": 1,
+  "configured_key_slot_count": 0,
+  "contains_api_keys": false,
+  "eligible_count": 399,
+  "eligible_unique_lookup_count": 37,
+  "failovers": 0,
+  "file_upload_count": 0,
+  "input": "results\\ioc\\rsa_ioc_full_20261114_v3\\ioc_records.parquet",
+  "key_slots": [],
+  "mode": "DRY_RUN",
+  "output_artifacts": {
+    "enrichment_validation.json": {
+      "sha256": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+      "size_bytes": 108
+    },
+    "pipeline_events.jsonl": {
+      "sha256": "ac0d2eebd0ace1ccdacf88e31769cbf8f74702c9dcde88b6af02a19cf6b9ab19",
+      "size_bytes": 367176
+    },
+    "vt_enrichment.parquet": {
+      "sha256": "b659ee7b6cb5728601ee8042c20b06eabad53a497599246142313b60706fefbc",
+      "size_bytes": 26884
+    }
+  },
+  "per_key_requests_per_minute": 4,
+  "persistent_quota_enabled_for_live": true,
+  "rate_limits": 0,
+  "record_count": 587,
+  "run_id": "rsa_vt_dry_run_full_20261114_v5",
+  "schema_version": "vt_enrichment_v1",
+  "shared_requests_per_minute": 4,
+  "skipped_count": 188,
+  "url_submission_count": 0,
+  "validation_status": "valid"
+}

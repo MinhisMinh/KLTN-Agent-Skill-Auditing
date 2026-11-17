@@ -55,6 +55,15 @@ def test_vt_404_is_not_safe(tmp_path):
     assert result["lookup_status"] == "NOT_FOUND" and "NOT_FOUND_IS_NOT_SAFE" in result["uncertainty_flags"]
 
 
+def test_vt_400_is_terminal_and_cached_without_repeat_request(tmp_path):
+    obj, calls = client(tmp_path, [HTTPResult(400, {})])
+    first = obj.lookup("ioc1", "DOMAIN", "invalid-provider-domain.zz")
+    second = obj.lookup("ioc2", "DOMAIN", "invalid-provider-domain.zz")
+    assert first["lookup_status"] == "HTTP_ERROR_400"
+    assert second["lookup_status"] == "HTTP_ERROR_400" and second["cache_status"] == "HIT"
+    assert len(calls) == 1
+
+
 def test_429_shared_quota_stops_without_failover(tmp_path):
     obj, calls = client(tmp_path, [HTTPResult(429, {}, {"Retry-After": "30"})], cfg(keys_independent_quota=False))
     result = obj.lookup("ioc", "DOMAIN", "example.org")
@@ -89,12 +98,38 @@ def test_shared_quota_exhaustion_and_config_live_gate(tmp_path):
     with pytest.raises(PermissionError): VTConfig().assert_live_allowed(False)
 
 
-def test_local_per_minute_budget_stops_requests(tmp_path):
+def test_per_key_minute_budget_uses_other_authorized_slot_then_stops(tmp_path):
     config = cfg(max_requests_per_minute=1)
-    obj, calls = client(tmp_path, [HTTPResult(404, {})], config)
+    obj, calls = client(tmp_path, [HTTPResult(404, {}), HTTPResult(404, {})], config)
     assert obj.lookup("a", "DOMAIN", "one.org")["lookup_status"] == "NOT_FOUND"
-    assert obj.lookup("b", "DOMAIN", "two.org")["lookup_status"] == "PENDING_QUOTA"
-    assert len(calls) == 1
+    assert obj.lookup("b", "DOMAIN", "two.org")["lookup_status"] == "NOT_FOUND"
+    assert obj.lookup("c", "DOMAIN", "three.org")["lookup_status"] == "PENDING_QUOTA"
+    assert [call[1] for call in calls] == ["alpha", "beta"]
+
+
+def test_persistent_shared_quota_survives_manager_restart(tmp_path):
+    state = tmp_path / "quota_state.json"
+    config = cfg(max_requests_per_minute=4, shared_requests_per_minute=1)
+    first = VTKeyManager(config, clock=lambda: 1000, state_path=state)
+    slot = first.acquire(); assert slot is not None
+    first.record_request(slot)
+    second = VTKeyManager(config, clock=lambda: 1001, state_path=state)
+    assert second.acquire() is None
+    content = state.read_text(encoding="utf-8")
+    assert "alpha" not in content and "beta" not in content and '"contains_api_keys": false' in content
+
+
+def test_live_gate_requires_single_concurrency():
+    with pytest.raises(ValueError, match="VT_CONCURRENCY"):
+        cfg(concurrency=2).assert_live_allowed(True)
+
+
+def test_request_budget_caps_transport_including_retries(tmp_path):
+    config = cfg(max_retries=2)
+    obj, calls = client(tmp_path, [HTTPResult(500, {}), HTTPResult(200, {"data": {"id": "unexpected", "attributes": {}}})], config)
+    obj.request_budget = 1
+    result = obj.lookup("ioc", "DOMAIN", "example.org")
+    assert result["lookup_status"] == "PENDING_MAX_REQUESTS" and len(calls) == 1
 
 
 def test_cache_ttl(tmp_path):

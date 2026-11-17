@@ -11,12 +11,20 @@
 | SEM2 | 2026-10 | grounded claims, checkpoint/resume, structured decoding | commits `17baeb7`, `fc4ffae`; source/tests | synthetic validation; full run blocked |
 | MG1 security structure/RSA | 2026-11 | v1/v2 structural facts and RSA evaluation | commits `e143a42`, `ff2455b`; results/docs | Full RSA v2 validation present |
 | IOC v1 | 2026-11-14 | extraction, normalization, contextual linking, trace/manifest, validators | `src/auditor/ioc/`; `tests/test_ioc_*`; pilot v4 | Source + tests + offline pilot + independent validation |
-| VT v1 | 2026-11-14 | privacy gate, official GET paths, multi-key quota/cooldown/failover, TTL cache | mocked tests; v4 dry-run | No live request performed |
-| IOC graph delta v1 | 2026-11-14 | versioned supplemental nodes/edges | v4 graph delta + validation | Delta valid; canonical merge not implemented |
+| VT v1 | 2026-11-14 | privacy gate, official GET paths, persistent shared quota/cache/resume, bounded HTTP-attempt budget | mocked tests; RSA dry-run v5; RSA live Full | Live Full independently valid; 37 requests, no 429/failover |
+| IOC graph delta v1 | 2026-11-14 | versioned supplemental nodes/edges; publish VT nodes only for actual FOUND/NOT_FOUND responses | v4 delta; RSA live delta + validation | Live delta valid; canonical merge not implemented |
+| RSA IOC directory adapter | 2026-11-14 | direct directory inventory, stable RSA IDs, symlink/path isolation, RSA MG2A/B linking | `rsa_ioc_smoke_20261114_v1`; `rsa_ioc_full_20261114_v3` | Smoke và Full independently valid |
+| RSA VT live | 2026-11-14 | approved report-only lookup over 37 deduplicated public indicators, pilot then bounded resume batches | `rsa_vt_live_full_20261114T074114Z`; trace/ledger/cache/validation | Full live complete and valid; 34 FOUND, 1 NOT_FOUND, 2 HTTP 400 |
 
 Artifact availability caveat: `results/graph/mg1_multilang_full_v2_1/` và `mg2a_multilang_full_v2/` không còn trong workspace, dù MG2 Unified manifest ghi hashes/path lịch sử. Không tái tạo hoặc giả lập chúng trong nhiệm vụ IOC.
 
 Pilot v1 phát hiện standalone-domain false positives và được giữ nguyên làm failure evidence. v2 áp dụng TLD/context filter. v3 kiểm chứng operation linking; v4 bổ sung manifest Git/runtime và validation event, là artifact báo cáo hiện hành. Không có unique eligible flow link và không pilot nào gọi VirusTotal.
 
 Pytest được giới hạn bằng `testpaths = ["tests"]` và `norecursedirs` để test discovery không import/execute tệp có tên giống test bên trong dataset không tin cậy. Starter package được test trong process riêng do dùng một `auditor` namespace độc lập.
+
+RSA directory smoke xử lý 3 case/15 file và validation pass. Full v3 xử lý toàn bộ 100 case/375 file: 373 file được read, 368 decode, 165 có IOC; 587 IOC, 107 operation links, 27 flow links, 5 invalid UTF-8 và 2 unsupported files. VT dry-run v5 ghi 399 eligible records tương ứng 37 unique lookup keys, 188 skipped và 0 request. Graph delta v3 validation pass với 1.926 nodes/1.895 edges. Các số liệu là OBSERVED coverage cho tree hash `c0b9ce...82b2`, không phải precision/recall.
+
+RSA live run `rsa_vt_live_full_20261114T074114Z` diễn ra 07:41–07:55 UTC bằng các batch 4+4+2 rồi Phase B hữu hạn, shared 4 requests/phút, concurrency 1 và persistent quota. OBSERVED: 37 HTTP attempts = 34 unique FOUND + 1 NOT_FOUND + 2 terminal HTTP 400; 0 HTTP 429, 0 failover, 0 pending, 157 cumulative resume cache/checkpoint hits. Ledger day/month = 37; chỉ slot `key_01` được dùng. Enrichment validation pass trên 587 rows. Graph delta live `rsa_ioc_graph_delta_live_20261114T074114Z` validation pass với 1.734 nodes/1.703 edges. Không upload, URL submission, runtime execution hoặc thay đổi artifact RSA/MG2 cũ.
+
+Ngày 2026-11-14, IOC artifact audit kiểm kê 27 run directories và xuất bản machine-readable inventory/current pointers. Ba active artifacts giữ nguyên hash; 16 pilot/smoke/cited runs được giữ làm research evidence. Sau phê duyệt Phase B, tám pre-live RSA runs trong hai dependency groups (4.560.511 bytes) được move sang `results/ioc_archive/rsa_pre_live_20261114/`. Archive sidecar giữ old/new paths và file-level pre/post hashes; mọi hash khớp, archived-chain/active-chain validations pass, không có run nào bị xóa.
 

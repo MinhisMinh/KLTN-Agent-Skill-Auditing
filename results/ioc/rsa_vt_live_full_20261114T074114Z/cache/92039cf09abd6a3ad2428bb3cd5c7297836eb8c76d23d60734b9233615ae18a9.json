@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:50:17.281589+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 60,
+    "ioc_id": "ioc_2a5775d6d817539705b0eeead1030803aabfca389ff5daa42f60ce6f02aad7c0",
+    "last_analysis_timestamp": "2026-11-13T15:09:18+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 1,
+    "provider": "virustotal",
+    "provider_report_id": "clawhub.ai",
+    "queried_at_utc": "2026-11-14T07:50:17.281589+00:00",
+    "reputation": 1,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 31
+  }
+}

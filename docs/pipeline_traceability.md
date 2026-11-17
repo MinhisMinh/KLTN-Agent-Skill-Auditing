@@ -19,9 +19,9 @@
 | SEM0 | sanitized hosting template | synthetic config -> notebook | manual/static review | sanitized notebook | Implemented template |
 | SEM1 | connectivity workflow | synthetic prompt -> metadata | semantic tests | one live connectivity artifact | VERIFIED connectivity, not accuracy |
 | SEM2 | grounded semantic claims | docs + MG2 -> claims/candidates | semantic CLI/validators | synthetic/pilot artifacts; full blocked | Implemented; full corpus TBD |
-| IOC | static endpoint evidence | ZIP + optional MG2 -> `ioc_records_v1` | `python -m auditor.ioc extract`; `validate-extraction` | offline pilot v4 | OBSERVED valid; feeds graph delta/VT |
-| VT | existing report metadata | IOC -> `vt_enrichment_v1` | `enrich-vt`; `validate-enrichment` | v4 dry-run + mocked tests | Dry-run/mocks VERIFIED; live TBD |
-| IOC Graph Delta | supplemental nodes/edges | IOC/VT/MG2 IDs -> delta | build/validate graph delta | pilot v4 | OBSERVED valid; canonical merge TBD |
+| IOC | static endpoint evidence | ZIP/directory + dataset-matched MG2 -> `ioc_records_v1` | `extract`; `validate-extraction` | SkillTrustBench v4; RSA Full v3 | OBSERVED valid; RSA 100 case/375 file |
+| VT | existing report metadata | IOC -> `vt_enrichment_v1` | `enrich-vt`; `validate-enrichment` | RSA live `rsa_vt_live_full_20261114T074114Z` | OBSERVED valid; 37 requests, 34 FOUND, 1 NOT_FOUND, 2 HTTP 400, 0 pending/429 |
+| IOC Graph Delta | supplemental nodes/edges | IOC/validated VT/MG2 IDs -> delta | build/validate graph delta | RSA live delta `rsa_ioc_graph_delta_live_20261114T074114Z` | OBSERVED valid; 1,734 nodes/1,703 edges; canonical merge TBD |
 | Canonical Evidence Graph | three-view fusion | SEM/MG/IOC delta | TBD | no fused v1 artifact | PROPOSED |
 | Risk Auditor / Sandbox / Monitoring / Summary | risk reasoning, runtime verification, reporting | graph/runtime -> report | TBD | none | TBD |
 
@@ -33,4 +33,22 @@ python -m auditor.ioc validate-extraction --run-dir <run-dir> --mg2-dir results/
 python -m auditor.ioc enrich-vt --ioc-records <run-dir>/ioc_records.parquet --output-dir <new-vt-dir>
 python -m auditor.ioc build-graph-delta --ioc-records <run-dir>/ioc_records.parquet --vt-enrichment <vt-dir>/vt_enrichment.parquet --output-dir <new-delta-dir>
 ```
+
+RSA dùng `--benchmark-dir Project/RSA_Data` cùng `--mg2a-dir results/graph/rsa_mg2a_full_statistics_v1` và `--mg2b-dir results/graph/rsa_data/mg2b/full_v1`.
+
+## RSA VirusTotal Live Enrichment Experiment
+
+**OBSERVED, 2026-11-14 07:41–07:55 UTC.** Branch `feat/mg1-rsa-static`, commit nền `6ab76776b4c51a36e344889a6fbae3e642062e79`; RSA tree SHA-256 `c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2`. Input là `rsa_ioc_full_20261114_v3/ioc_records.parquet` SHA-256 `1dca03b8...ba91`.
+
+- Run `rsa_vt_live_full_20261114T074114Z` dùng cấu hình redacted: 2 key slots; per-key/shared 4 requests/phút; shared day 100; concurrency 1; independent quota false; URL lookup/submission và file upload false.
+- Pilot 4 + 4 + 2 requests được independent validation trước Phase B. Phase B chạy các batch hữu hạn, cách nhau ít nhất 61 giây theo persistent ledger. Tổng 37 HTTP GET attempts; slot `key_01` 37, slot `key_02` 0; không failover, không 429.
+- 37 unique lookup keys kết thúc với 34 `FOUND`, 1 `NOT_FOUND`, 2 terminal `HTTP_ERROR_400`; 0 pending. 399 eligible occurrences ánh xạ thành 393 FOUND rows, 2 NOT_FOUND rows và 4 HTTP 400 rows; 188 rows bị privacy/type gate loại. Resume ghi 157 cache/checkpoint hits.
+- `quota_state.json` ghi day/month count 37 và không chứa key. Trace thực tế có HTTP status, slot ID, request count, cache/checkpoint, quota và validation events tại `results/ioc/rsa_vt_live_full_20261114T074114Z/pipeline_events.jsonl`.
+- Enrichment validation pass (`errors=[]`, 587 records). Live graph delta chỉ tạo ThreatIntelReport cho response `FOUND`/`NOT_FOUND`; validation pass với 1.734 nodes/1.703 edges. Không có `RUNTIME_OBSERVED`, upload, URL submission, risk prediction hoặc thay đổi MG1/MG2.
+
+`NOT_FOUND` không có nghĩa benign. Hai HTTP 400 là provider rejection của lookup report và được giữ như terminal errors, không phải safety evidence. Detection counts là time-scoped VT metadata, không phải benchmark ground truth.
+
+## IOC artifact audit and current pointer
+
+**OBSERVED, 2026-11-14:** 27 run directories/12.68 MiB được kiểm kê đệ quy bằng manifest, validation, primary SHA-256, path/hash dependency và exact reverse reference. Ba RSA artifacts hiện hành được xuất bản tại `results/ioc/CURRENT_RSA.md` và `current_rsa_artifacts.json`; validation trên bản sao tạm đều pass và tree hashes gốc không đổi. Sau phê duyệt Phase B, đúng 8 pre-live RSA directories (4.560.511 bytes) được move nguyên vẹn sang `results/ioc_archive/rsa_pre_live_20261114/`; pre/post SHA-256 khớp toàn bộ. Kết quả cuối: 3 KEEP_ACTIVE, 16 KEEP_RESEARCH_EVIDENCE, 8 ARCHIVED, 0 deleted/review-required. Bốn old relative VT input strings được giữ bất biến và ánh xạ qua archive manifest; không có unresolved current/runtime reference.
 

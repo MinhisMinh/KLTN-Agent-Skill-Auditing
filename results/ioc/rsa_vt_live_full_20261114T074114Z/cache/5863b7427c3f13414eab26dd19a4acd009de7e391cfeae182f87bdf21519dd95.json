@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:45:47.662379+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 60,
+    "ioc_id": "ioc_13155d8a931116ac0dd69c715c4c30bdbf3068a94ad3d68a89820feb82e5dff3",
+    "last_analysis_timestamp": "2026-11-14T07:17:58+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "api.stripe.com",
+    "queried_at_utc": "2026-11-14T07:45:47.662379+00:00",
+    "reputation": 3,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 32
+  }
+}

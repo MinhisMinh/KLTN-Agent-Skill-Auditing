@@ -1,0 +1,32 @@
+{
+  "contains_api_keys": false,
+  "day": "2026-11-14",
+  "month": "2026-11",
+  "schema_version": "vt_quota_state_v1",
+  "shared_day_count": 37,
+  "shared_month_count": 37,
+  "shared_request_times": [
+    1794642857.8034234,
+    1794642858.4436328,
+    1794642859.0104818
+  ],
+  "slots": {
+    "key_01": {
+      "cooldown_until": 0.0,
+      "request_count": 37,
+      "request_times": [
+        1794642857.8034234,
+        1794642858.4436328,
+        1794642859.0104818
+      ],
+      "state": "ACTIVE"
+    },
+    "key_02": {
+      "cooldown_until": 0.0,
+      "request_count": 0,
+      "request_times": [],
+      "state": "ACTIVE"
+    }
+  },
+  "updated_at_utc": "2026-11-14T07:54:19.010482+00:00"
+}

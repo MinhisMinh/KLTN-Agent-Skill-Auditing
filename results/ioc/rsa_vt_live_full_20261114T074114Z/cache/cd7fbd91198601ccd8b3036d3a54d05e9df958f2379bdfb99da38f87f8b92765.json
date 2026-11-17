@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:49:02.507257+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 55,
+    "ioc_id": "ioc_1c5f37ddd1ea8b5f70af47760956700adde41b233133f61a87b2bff4b764b4fe",
+    "last_analysis_timestamp": "2025-01-29T05:21:58+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "autocad.app",
+    "queried_at_utc": "2026-11-14T07:49:02.507257+00:00",
+    "reputation": 0,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 37
+  }
+}

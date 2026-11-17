@@ -1,0 +1,32 @@
+{
+  "api_requests": 0,
+  "cache_hits": 0,
+  "contains_api_keys": false,
+  "eligible_count": 6,
+  "failovers": 0,
+  "file_upload_count": 0,
+  "input": "results\\ioc\\rsa_ioc_smoke_20261114_v1\\ioc_records.parquet",
+  "key_slots": [],
+  "mode": "DRY_RUN",
+  "output_artifacts": {
+    "enrichment_validation.json": {
+      "sha256": "890faabc1129e985ce706eece9abace8144816ae6b2c0543cf20cef38b4463ed",
+      "size_bytes": 106
+    },
+    "pipeline_events.jsonl": {
+      "sha256": "3907e1fe447d90ec35171962d3bfe6bd546c342e8d9dafa77fd73e045c2e8490",
+      "size_bytes": 7885
+    },
+    "vt_enrichment.parquet": {
+      "sha256": "dccf20aca3e65072fb40629fa305d0756dad4a3c3545017eceaeb8dd3803ff97",
+      "size_bytes": 5287
+    }
+  },
+  "rate_limits": 0,
+  "record_count": 9,
+  "run_id": "rsa_vt_dry_run_smoke_20261114_v1",
+  "schema_version": "vt_enrichment_v1",
+  "skipped_count": 3,
+  "url_submission_count": 0,
+  "validation_status": "valid"
+}

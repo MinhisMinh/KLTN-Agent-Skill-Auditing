@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:47:44.370770+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 59,
+    "ioc_id": "ioc_1b6760d126f754e56ccdaa8477e33a0e323a9963ef0f3577cf6c0045f78a5d8a",
+    "last_analysis_timestamp": "2026-11-10T10:07:42+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "haseebq.com",
+    "queried_at_utc": "2026-11-14T07:47:44.370770+00:00",
+    "reputation": 0,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 33
+  }
+}

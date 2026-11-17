@@ -1,0 +1,471 @@
+﻿{
+    "schema_version":  "ioc_archive_manifest_v1",
+    "created_at_utc":  "2026-11-14T11:01:19.0749331Z",
+    "git":  {
+                "branch":  "feat/mg1-rsa-static",
+                "commit":  "6ab76776b4c51a36e344889a6fbae3e642062e79",
+                "working_tree_dirty":  true
+            },
+    "source_root":  "results/ioc",
+    "archive_root":  "results/ioc_archive/rsa_pre_live_20261114",
+    "reason":  "Phase B archive cleanup approved for the eight audited RSA v1/v2 pre-live directories.",
+    "move_semantics":  "Same-volume directory move; historical manifests and traces were not modified.",
+    "historical_path_compatibility":  "Embedded results/ioc paths remain immutable provenance. Use old_path/new_path mappings in this sidecar and pass archived paths explicitly to validators.",
+    "directory_count":  8,
+    "total_size_bytes":  4560511,
+    "all_files_match":  true,
+    "moved_directories":  [
+                              {
+                                  "folder":  "rsa_ioc_full_20261114_v1",
+                                  "dependency_group":  "v1",
+                                  "old_path":  "results/ioc/rsa_ioc_full_20261114_v1",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v1",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  1176439,
+                                  "file_count":  6,
+                                  "tree_sha256_before":  "0f8f80ba999b19822109a13d01a82412803334ede12b5f9cc919408c37fff8ff",
+                                  "tree_sha256_after":  "0f8f80ba999b19822109a13d01a82412803334ede12b5f9cc919408c37fff8ff",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+
+                                                   ],
+                                  "reverse_dependencies":  [
+                                                               "rsa_ioc_graph_delta_full_20261114_v1",
+                                                               "rsa_vt_dry_run_full_20261114_v1",
+                                                               "rsa_vt_dry_run_full_20261114_v2"
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "extraction_failures.json",
+                                                    "size_bytes":  965,
+                                                    "sha256_before":  "0e5292f727579b2995754e1cfb0c43c20700b422aa56cffb7b62e014256441fd",
+                                                    "sha256_after":  "0e5292f727579b2995754e1cfb0c43c20700b422aa56cffb7b62e014256441fd",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "extraction_validation.json",
+                                                    "size_bytes":  109,
+                                                    "sha256_before":  "2ed752d5cdefc3beafdc92edac9d2dc28f50f8943b7edc082f306bb76fe29cc6",
+                                                    "sha256_after":  "2ed752d5cdefc3beafdc92edac9d2dc28f50f8943b7edc082f306bb76fe29cc6",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "ioc_records.parquet",
+                                                    "size_bytes":  55480,
+                                                    "sha256_before":  "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+                                                    "sha256_after":  "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "manifest.json",
+                                                    "size_bytes":  6678,
+                                                    "sha256_before":  "d4b074906b13b43c0db56a69c08bcb21f6c08a93f8d098c65e68c474a4a43fa3",
+                                                    "sha256_after":  "d4b074906b13b43c0db56a69c08bcb21f6c08a93f8d098c65e68c474a4a43fa3",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "pipeline_events.jsonl",
+                                                    "size_bytes":  1035996,
+                                                    "sha256_before":  "2ffdc34a25f80a10237211acb85549971815a15265003f02de8ccf03eaa4e563",
+                                                    "sha256_after":  "2ffdc34a25f80a10237211acb85549971815a15265003f02de8ccf03eaa4e563",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "source_inventory.json",
+                                                    "size_bytes":  77211,
+                                                    "sha256_before":  "08034a98b4be27e09eaf96bc29822a0cc091acd0b4e6a9527de7d344c5ac4ee1",
+                                                    "sha256_after":  "08034a98b4be27e09eaf96bc29822a0cc091acd0b4e6a9527de7d344c5ac4ee1",
+                                                    "match":  true
+                                                }
+                                            ]
+                              },
+                              {
+                                  "folder":  "rsa_vt_dry_run_full_20261114_v1",
+                                  "dependency_group":  "v1",
+                                  "old_path":  "results/ioc/rsa_vt_dry_run_full_20261114_v1",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v1",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  394547,
+                                  "file_count":  4,
+                                  "tree_sha256_before":  "bf60cb9b3e2dc79ce62610f41a98bccb1bc3459d96879be05e8da64953e53734",
+                                  "tree_sha256_after":  "bf60cb9b3e2dc79ce62610f41a98bccb1bc3459d96879be05e8da64953e53734",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+                                                       "rsa_ioc_full_20261114_v1"
+                                                   ],
+                                  "reverse_dependencies":  [
+                                                               "rsa_ioc_graph_delta_full_20261114_v1"
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "enrichment_validation.json",
+                                                    "size_bytes":  108,
+                                                    "sha256_before":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "sha256_after":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "pipeline_events.jsonl",
+                                                    "size_bytes":  366590,
+                                                    "sha256_before":  "f31d1eaa2236806d0bbb08ef99c24ca1d3d1d71aebbbee36136f0d57d1cb39ca",
+                                                    "sha256_after":  "f31d1eaa2236806d0bbb08ef99c24ca1d3d1d71aebbbee36136f0d57d1cb39ca",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_enrichment.parquet",
+                                                    "size_bytes":  26870,
+                                                    "sha256_before":  "eb163fac59f2d742b41494c4a3862eb0eeb1e837243efb6c851a201208203194",
+                                                    "sha256_after":  "eb163fac59f2d742b41494c4a3862eb0eeb1e837243efb6c851a201208203194",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_manifest.json",
+                                                    "size_bytes":  979,
+                                                    "sha256_before":  "6ceb23167f212755ba2c7cc25f0505d7761540f5659e26fbe0009736c382aeeb",
+                                                    "sha256_after":  "6ceb23167f212755ba2c7cc25f0505d7761540f5659e26fbe0009736c382aeeb",
+                                                    "match":  true
+                                                }
+                                            ]
+                              },
+                              {
+                                  "folder":  "rsa_vt_dry_run_full_20261114_v2",
+                                  "dependency_group":  "v1",
+                                  "old_path":  "results/ioc/rsa_vt_dry_run_full_20261114_v2",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v2",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  394759,
+                                  "file_count":  4,
+                                  "tree_sha256_before":  "93edcc4f52bb697aad99dd7e82d15a34b839f0613d99a725af57f89a835e3fa2",
+                                  "tree_sha256_after":  "93edcc4f52bb697aad99dd7e82d15a34b839f0613d99a725af57f89a835e3fa2",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+                                                       "rsa_ioc_full_20261114_v1"
+                                                   ],
+                                  "reverse_dependencies":  [
+
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "enrichment_validation.json",
+                                                    "size_bytes":  108,
+                                                    "sha256_before":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "sha256_after":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "pipeline_events.jsonl",
+                                                    "size_bytes":  366590,
+                                                    "sha256_before":  "86607861246779d03f15294b533e6e682a2ea5fef203634a4a9b744bb6555ece",
+                                                    "sha256_after":  "86607861246779d03f15294b533e6e682a2ea5fef203634a4a9b744bb6555ece",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_enrichment.parquet",
+                                                    "size_bytes":  26907,
+                                                    "sha256_before":  "5b268db89dd65d0de39a1b7614bf22513e8d82bb2d4c84ecb97344950a6836d9",
+                                                    "sha256_after":  "5b268db89dd65d0de39a1b7614bf22513e8d82bb2d4c84ecb97344950a6836d9",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_manifest.json",
+                                                    "size_bytes":  1154,
+                                                    "sha256_before":  "db662276b76969257bdeebd4fbaf2bae39d77de7a29ea91e9953ba606b4b227d",
+                                                    "sha256_after":  "db662276b76969257bdeebd4fbaf2bae39d77de7a29ea91e9953ba606b4b227d",
+                                                    "match":  true
+                                                }
+                                            ]
+                              },
+                              {
+                                  "folder":  "rsa_ioc_graph_delta_full_20261114_v1",
+                                  "dependency_group":  "v1",
+                                  "old_path":  "results/ioc/rsa_ioc_graph_delta_full_20261114_v1",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v1",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  314144,
+                                  "file_count":  4,
+                                  "tree_sha256_before":  "bc8de4b379e7dfc67729168a6e4728bd16b9c5b3082b4005f2d45375c34af0cb",
+                                  "tree_sha256_after":  "bc8de4b379e7dfc67729168a6e4728bd16b9c5b3082b4005f2d45375c34af0cb",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+                                                       "rsa_ioc_full_20261114_v1",
+                                                       "rsa_vt_dry_run_full_20261114_v1"
+                                                   ],
+                                  "reverse_dependencies":  [
+
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "graph_delta_manifest.json",
+                                                    "size_bytes":  444,
+                                                    "sha256_before":  "e6168948903d1b4e7f5305ad5e1dcbdd55ff9d727ce8ecce17360010184db270",
+                                                    "sha256_after":  "e6168948903d1b4e7f5305ad5e1dcbdd55ff9d727ce8ecce17360010184db270",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "graph_delta_validation.json",
+                                                    "size_bytes":  132,
+                                                    "sha256_before":  "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+                                                    "sha256_after":  "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "ioc_graph_edges.parquet",
+                                                    "size_bytes":  197542,
+                                                    "sha256_before":  "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+                                                    "sha256_after":  "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "ioc_graph_nodes.parquet",
+                                                    "size_bytes":  116026,
+                                                    "sha256_before":  "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc",
+                                                    "sha256_after":  "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc",
+                                                    "match":  true
+                                                }
+                                            ]
+                              },
+                              {
+                                  "folder":  "rsa_ioc_full_20261114_v2",
+                                  "dependency_group":  "v2",
+                                  "old_path":  "results/ioc/rsa_ioc_full_20261114_v2",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v2",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  1176539,
+                                  "file_count":  6,
+                                  "tree_sha256_before":  "93c17382ef77edf94a40cb6c76e4ae97b55a47dbf352df23464dc97beacc3f9b",
+                                  "tree_sha256_after":  "93c17382ef77edf94a40cb6c76e4ae97b55a47dbf352df23464dc97beacc3f9b",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+
+                                                   ],
+                                  "reverse_dependencies":  [
+                                                               "rsa_ioc_graph_delta_full_20261114_v2",
+                                                               "rsa_vt_dry_run_full_20261114_v3",
+                                                               "rsa_vt_dry_run_full_20261114_v4"
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "extraction_failures.json",
+                                                    "size_bytes":  965,
+                                                    "sha256_before":  "0e5292f727579b2995754e1cfb0c43c20700b422aa56cffb7b62e014256441fd",
+                                                    "sha256_after":  "0e5292f727579b2995754e1cfb0c43c20700b422aa56cffb7b62e014256441fd",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "extraction_validation.json",
+                                                    "size_bytes":  109,
+                                                    "sha256_before":  "2ed752d5cdefc3beafdc92edac9d2dc28f50f8943b7edc082f306bb76fe29cc6",
+                                                    "sha256_after":  "2ed752d5cdefc3beafdc92edac9d2dc28f50f8943b7edc082f306bb76fe29cc6",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "ioc_records.parquet",
+                                                    "size_bytes":  55480,
+                                                    "sha256_before":  "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+                                                    "sha256_after":  "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "manifest.json",
+                                                    "size_bytes":  6778,
+                                                    "sha256_before":  "de15e6e503385166fd3efa27c739473d02cacf8ced29ce3cd31b4387b9e56f42",
+                                                    "sha256_after":  "de15e6e503385166fd3efa27c739473d02cacf8ced29ce3cd31b4387b9e56f42",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "pipeline_events.jsonl",
+                                                    "size_bytes":  1035996,
+                                                    "sha256_before":  "7e97570ee050ba6357c936f1998bd299e2532b9ec9ea8af0176604fec2b65259",
+                                                    "sha256_after":  "7e97570ee050ba6357c936f1998bd299e2532b9ec9ea8af0176604fec2b65259",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "source_inventory.json",
+                                                    "size_bytes":  77211,
+                                                    "sha256_before":  "08034a98b4be27e09eaf96bc29822a0cc091acd0b4e6a9527de7d344c5ac4ee1",
+                                                    "sha256_after":  "08034a98b4be27e09eaf96bc29822a0cc091acd0b4e6a9527de7d344c5ac4ee1",
+                                                    "match":  true
+                                                }
+                                            ]
+                              },
+                              {
+                                  "folder":  "rsa_vt_dry_run_full_20261114_v3",
+                                  "dependency_group":  "v2",
+                                  "old_path":  "results/ioc/rsa_vt_dry_run_full_20261114_v3",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v3",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  394757,
+                                  "file_count":  4,
+                                  "tree_sha256_before":  "0defbc6b39b9ea6be2c2bb4f6f0ca45dd01d967d3dc2c6c232d507e0b23e5273",
+                                  "tree_sha256_after":  "0defbc6b39b9ea6be2c2bb4f6f0ca45dd01d967d3dc2c6c232d507e0b23e5273",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+                                                       "rsa_ioc_full_20261114_v2"
+                                                   ],
+                                  "reverse_dependencies":  [
+                                                               "rsa_ioc_graph_delta_full_20261114_v2"
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "enrichment_validation.json",
+                                                    "size_bytes":  108,
+                                                    "sha256_before":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "sha256_after":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "pipeline_events.jsonl",
+                                                    "size_bytes":  366590,
+                                                    "sha256_before":  "dd64cfeb093a423658a76f57a47bee944c6a43afda37f85c3b11bfac8ddafbde",
+                                                    "sha256_after":  "dd64cfeb093a423658a76f57a47bee944c6a43afda37f85c3b11bfac8ddafbde",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_enrichment.parquet",
+                                                    "size_bytes":  26905,
+                                                    "sha256_before":  "186200d64322db3a937f68f6440fcda53287f4af2a6c3b9b530450a9935bb477",
+                                                    "sha256_after":  "186200d64322db3a937f68f6440fcda53287f4af2a6c3b9b530450a9935bb477",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_manifest.json",
+                                                    "size_bytes":  1154,
+                                                    "sha256_before":  "ce6202816c0a3f87ddd813a8d09055d898dcc625d2bf77c2ce7df5ca3e2d1339",
+                                                    "sha256_after":  "ce6202816c0a3f87ddd813a8d09055d898dcc625d2bf77c2ce7df5ca3e2d1339",
+                                                    "match":  true
+                                                }
+                                            ]
+                              },
+                              {
+                                  "folder":  "rsa_vt_dry_run_full_20261114_v4",
+                                  "dependency_group":  "v2",
+                                  "old_path":  "results/ioc/rsa_vt_dry_run_full_20261114_v4",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v4",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  394711,
+                                  "file_count":  4,
+                                  "tree_sha256_before":  "d065d2aedbc3797ef6d1bb27a8a3e0674b512a12111de6081d5b1fbf7c6da44f",
+                                  "tree_sha256_after":  "d065d2aedbc3797ef6d1bb27a8a3e0674b512a12111de6081d5b1fbf7c6da44f",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+                                                       "rsa_ioc_full_20261114_v2"
+                                                   ],
+                                  "reverse_dependencies":  [
+
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "enrichment_validation.json",
+                                                    "size_bytes":  108,
+                                                    "sha256_before":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "sha256_after":  "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "pipeline_events.jsonl",
+                                                    "size_bytes":  366590,
+                                                    "sha256_before":  "9e924cdc61ce35216c0786a93f773d30188a780e686080391a7f79ae2bb4a020",
+                                                    "sha256_after":  "9e924cdc61ce35216c0786a93f773d30188a780e686080391a7f79ae2bb4a020",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_enrichment.parquet",
+                                                    "size_bytes":  26820,
+                                                    "sha256_before":  "731cc003c0726889599af57cad9e5a99cc0a9f570d897df7769ebb71ee4c621e",
+                                                    "sha256_after":  "731cc003c0726889599af57cad9e5a99cc0a9f570d897df7769ebb71ee4c621e",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "vt_manifest.json",
+                                                    "size_bytes":  1193,
+                                                    "sha256_before":  "edea229686ab556aac80bfef9738802098f101c543aadaaa4019c2bdff4703c4",
+                                                    "sha256_after":  "edea229686ab556aac80bfef9738802098f101c543aadaaa4019c2bdff4703c4",
+                                                    "match":  true
+                                                }
+                                            ]
+                              },
+                              {
+                                  "folder":  "rsa_ioc_graph_delta_full_20261114_v2",
+                                  "dependency_group":  "v2",
+                                  "old_path":  "results/ioc/rsa_ioc_graph_delta_full_20261114_v2",
+                                  "new_path":  "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v2",
+                                  "reason":  "Superseded validated pre-live RSA artifact; archived as an intact dependency group after explicit approval.",
+                                  "size_bytes":  314615,
+                                  "file_count":  4,
+                                  "tree_sha256_before":  "215a47f266b197ddcd6efa95dc479267a5069baf522e96a1fa2e46024b9f5200",
+                                  "tree_sha256_after":  "215a47f266b197ddcd6efa95dc479267a5069baf522e96a1fa2e46024b9f5200",
+                                  "integrity_match":  true,
+                                  "dependencies":  [
+                                                       "rsa_ioc_full_20261114_v2",
+                                                       "rsa_vt_dry_run_full_20261114_v3"
+                                                   ],
+                                  "reverse_dependencies":  [
+
+                                                           ],
+                                  "files":  [
+                                                {
+                                                    "relative_path":  "graph_delta_manifest.json",
+                                                    "size_bytes":  915,
+                                                    "sha256_before":  "1713a5216d10a447dc499ac1bd6bcb83634a76d2a45826b086a4f9ccba225f57",
+                                                    "sha256_after":  "1713a5216d10a447dc499ac1bd6bcb83634a76d2a45826b086a4f9ccba225f57",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "graph_delta_validation.json",
+                                                    "size_bytes":  132,
+                                                    "sha256_before":  "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+                                                    "sha256_after":  "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "ioc_graph_edges.parquet",
+                                                    "size_bytes":  197542,
+                                                    "sha256_before":  "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+                                                    "sha256_after":  "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+                                                    "match":  true
+                                                },
+                                                {
+                                                    "relative_path":  "ioc_graph_nodes.parquet",
+                                                    "size_bytes":  116026,
+                                                    "sha256_before":  "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc",
+                                                    "sha256_after":  "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc",
+                                                    "match":  true
+                                                }
+                                            ]
+                              }
+                          ],
+    "active_artifacts":  [
+                             {
+                                 "folder":  "rsa_ioc_full_20261114_v3",
+                                 "tree_sha256_before":  "346ba71d1050a8cd11941a4f7ed84188cd9c9ededf1cec19d6fd7ed3b2b3d1c1",
+                                 "tree_sha256_after":  "346ba71d1050a8cd11941a4f7ed84188cd9c9ededf1cec19d6fd7ed3b2b3d1c1",
+                                 "unchanged":  true
+                             },
+                             {
+                                 "folder":  "rsa_vt_live_full_20261114T074114Z",
+                                 "tree_sha256_before":  "b50e98d084b90199f9ea72808c1546d4169802d4eb69409cb0b52ec1a73fb713",
+                                 "tree_sha256_after":  "b50e98d084b90199f9ea72808c1546d4169802d4eb69409cb0b52ec1a73fb713",
+                                 "unchanged":  true
+                             },
+                             {
+                                 "folder":  "rsa_ioc_graph_delta_live_20261114T074114Z",
+                                 "tree_sha256_before":  "969fd8d8505fc8c10f394e5358b873d5e006aa89f1b7d6c0426fc7307f2e6ad8",
+                                 "tree_sha256_after":  "969fd8d8505fc8c10f394e5358b873d5e006aa89f1b7d6c0426fc7307f2e6ad8",
+                                 "unchanged":  true
+                             }
+                         ],
+    "post_archive_validation":  {
+                                    "validated_at_utc":  "2026-11-14T11:03:48.0340260Z",
+                                    "method":  "Independent validators executed on byte-for-byte temporary copies; archived and active originals were not mutated.",
+                                    "active_extraction":  "PASS",
+                                    "active_vt_live":  "PASS",
+                                    "active_graph_delta":  "PASS",
+                                    "archived_extraction_v1":  "PASS",
+                                    "archived_extraction_v2":  "PASS",
+                                    "archived_vt_dry_runs":  "4/4 PASS",
+                                    "archived_graph_deltas":  "2/2 PASS",
+                                    "broken_runtime_references":  [],
+                                    "temporary_copy_removed":  true
+                                },
+    "validation_status":  "valid"
+}

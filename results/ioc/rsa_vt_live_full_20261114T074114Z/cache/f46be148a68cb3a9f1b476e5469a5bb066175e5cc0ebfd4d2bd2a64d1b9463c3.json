@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:43:04.596224+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 59,
+    "ioc_id": "ioc_08878cedbed5d0246ca44a286093411c72c9ab236d782a3d1a126b60d3bc143b",
+    "last_analysis_timestamp": "2026-11-14T00:00:02+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "www.blackswanltd.com",
+    "queried_at_utc": "2026-11-14T07:43:04.595193+00:00",
+    "reputation": 0,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 33
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "api_request_count": 0,
+  "cache_hits": 0,
+  "completed_at_utc": "2026-11-14T06:36:30.708356+00:00",
+  "contains_runtime_observation": false,
+  "dataset_scope": {
+    "case_count": 3,
+    "case_ids": [
+      "rsa_00c43d02112ce80f1ad79ac1",
+      "rsa_0149f4b0b8ed6bba1a91d0db",
+      "rsa_01883523e4cbfbe890a1481e"
+    ],
+    "selected_source_file_count": 15
+  },
+  "deduplicated_count": 9,
+  "eligible_count": 0,
+  "error_distribution": {
+    "INVALID_UTF8": 5
+  },
+  "failover_events": 0,
+  "flow_link_count": 0,
+  "git": {
+    "commit": "6ab76776b4c51a36e344889a6fbae3e642062e79",
+    "dirty": true
+  },
+  "input_artifacts": {
+    "benchmark_dir": {
+      "dataset_case_count": 100,
+      "dataset_file_count": 375,
+      "dataset_tree_sha256": "c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2",
+      "layout": "rsa_data_skills_v1",
+      "path": "D:\\UIT\\KLTN\\Project\\RSA_Data"
+    },
+    "code_context": {
+      "context_type": "rsa_mg2a_mg2b_v1",
+      "dataset_tree_sha256": "c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2",
+      "mg2a_dir": "results\\graph\\rsa_mg2a_full_statistics_v1",
+      "mg2a_manifest_sha256": "f089496922d23f966443fede86fe5238ef389c271842c66ae0229a854cb98970",
+      "mg2b_dir": "results\\graph\\rsa_data\\mg2b\\full_v1",
+      "mg2b_manifest_sha256": "5f586c99e3377bbb78a61f7edcb701a83fcb848bba4adcb9bb81850c4f73cb51"
+    }
+  },
+  "input_type": "directory",
+  "ioc_count": 9,
+  "ioc_type_distribution": {
+    "DOMAIN": 3,
+    "ENDPOINT_PATH": 3,
+    "URL": 3
+  },
+  "mode": "offline_static",
+  "operation_link_count": 0,
+  "output_artifacts": {
+    "extraction_failures.json": {
+      "sha256": "2be91ecf6a9bc303af953ae3a23cb96fe812b51bd5d2b7486db4c82dd24daaef",
+      "size_bytes": 636
+    },
+    "extraction_validation.json": {
+      "sha256": "e7613ba5e8b72be7c75099a05715305ff8ac395f98d4d0f3607ffd9816e6b160",
+      "size_bytes": 107
+    },
+    "ioc_records.parquet": {
+      "sha256": "5d72de432f4930ea24e03adad52cfb7f5153273686f12d8dfd5613c273e9467a",
+      "size_bytes": 8104
+    },
+    "pipeline_events.jsonl": {
+      "sha256": "2a3d51206e5fcbc85e61fdbdf1eadc5ef695a5cb1eacc9f0255877ad0f62ae00",
+      "size_bytes": 26125
+    },
+    "source_inventory.json": {
+      "sha256": "486de91413137091d3eb36c607e293ec8803c3f5ff04ec90cb2c42b7f50cbf88",
+      "size_bytes": 3051
+    }
+  },
+  "rate_limit_events": 0,
+  "run_id": "rsa_ioc_smoke_20261114_v1",
+  "runtime_seconds": 0.474981,
+  "schema_version": "ioc_records_v1",
+  "skipped_count": 5,
+  "started_at_utc": "2026-11-14T06:36:30.233477+00:00",
+  "tool": {
+    "name": "kltn-auditor-ioc",
+    "version": "0.1.0"
+  },
+  "validation_status": "valid"
+}

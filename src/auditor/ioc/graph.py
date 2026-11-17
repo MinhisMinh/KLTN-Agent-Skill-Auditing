@@ -36,7 +36,10 @@ def build_graph_delta(ioc_path: Path, output_dir: Path, vt_path: Path | None = N
         if row["flow_id"]:
             edges.append(_edge(row, "FLOW_ASSOCIATED_WITH_IOC", row["flow_id"], ioc_node))
         vt = vt_by_ioc.get(row["ioc_id"])
-        if vt:
+        # Only an actual provider report response is threat-intelligence
+        # evidence. Privacy skips, unsupported types and provider errors remain
+        # in enrichment artifacts/trace but must not become VT report nodes.
+        if vt and vt["lookup_status"] in {"FOUND", "NOT_FOUND"}:
             report_node = stable_id("ti", "virustotal", row["ioc_id"], vt["provider_report_id"] or vt["lookup_status"])
             attrs = {key: vt[key] for key in ("provider", "lookup_status", "malicious_count", "suspicious_count", "harmless_count", "undetected_count", "reputation", "provider_report_id")}
             attrs["not_runtime_evidence"] = True

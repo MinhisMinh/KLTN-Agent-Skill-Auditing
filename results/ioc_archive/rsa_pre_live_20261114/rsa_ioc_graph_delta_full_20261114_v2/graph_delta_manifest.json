@@ -1,0 +1,25 @@
+{
+  "contains_risk_prediction": false,
+  "contains_runtime_behavior": false,
+  "edge_count": 1895,
+  "fusion_status": "DELTA_ONLY",
+  "input_ioc_sha256": "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+  "input_vt_sha256": "186200d64322db3a937f68f6440fcda53287f4af2a6c3b9b530450a9935bb477",
+  "node_count": 1926,
+  "output_artifacts": {
+    "graph_delta_validation.json": {
+      "sha256": "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+      "size_bytes": 132
+    },
+    "ioc_graph_edges.parquet": {
+      "sha256": "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+      "size_bytes": 197542
+    },
+    "ioc_graph_nodes.parquet": {
+      "sha256": "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc",
+      "size_bytes": 116026
+    }
+  },
+  "schema_version": "ioc_graph_delta_v1",
+  "validation_status": "valid"
+}

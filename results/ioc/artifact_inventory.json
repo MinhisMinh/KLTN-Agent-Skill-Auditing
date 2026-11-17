@@ -1,0 +1,1492 @@
+{
+  "schema_version": "ioc_artifact_inventory_v1",
+  "generated_at_utc": "2026-11-14T11:05:19.640345+00:00",
+  "repository": "D:\\UIT\\KLTN",
+  "git_branch": "feat/mg1-rsa-static",
+  "git_commit": "6ab76776b4c51a36e344889a6fbae3e642062e79",
+  "scope": "results/ioc current runs plus approved results/ioc_archive RSA pre-live runs; nested files recursively audited",
+  "summary": {
+    "directory_count": 27,
+    "current_directory_count": 19,
+    "archived_directory_count": 8,
+    "total_size_bytes": 13293001,
+    "decision_counts": {
+      "ARCHIVED": 8,
+      "KEEP_ACTIVE": 3,
+      "KEEP_RESEARCH_EVIDENCE": 16
+    },
+    "bytes_by_decision": {
+      "ARCHIVED": 4560511,
+      "KEEP_ACTIVE": 2814016,
+      "KEEP_RESEARCH_EVIDENCE": 5918474
+    },
+    "archive_relocatable_bytes": 0,
+    "archived_bytes": 4560511,
+    "deletable_bytes": 0
+  },
+  "cleanup_actions_performed": [],
+  "archive_actions_performed": [
+    {
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "archive_manifest_sha256": "15f64b7d8567a8f58e4596bd7edf714d253220fce2f1f0980019e282b4b47113",
+      "directory_count": 8,
+      "total_size_bytes": 4560511,
+      "all_files_match": true
+    }
+  ],
+  "artifacts": [
+    {
+      "folder": "ioc_graph_delta_pilot_20261114_v1",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_graph_delta_pilot_20261114_v1",
+      "original_path": "results/ioc/ioc_graph_delta_pilot_20261114_v1",
+      "archive_manifest": null,
+      "run_id": "ioc_graph_delta_pilot_20261114_v1",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:30:10.881970+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc/ioc_graph_delta_pilot_20261114_v1/graph_delta_manifest.json",
+      "manifest_sha256": "be2b9e612c5f0c8b188941fc9a61f0e6a80169832f17e10e5a833e978ebaa58f",
+      "validation_path": "results/ioc/ioc_graph_delta_pilot_20261114_v1/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 3318,
+      "edge_count": 3300,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 516857,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "be2b9e612c5f0c8b188941fc9a61f0e6a80169832f17e10e5a833e978ebaa58f",
+        "graph_delta_validation.json": "6480ef9ed0e77f060f335c3a26bdcb3de2adb8a59e147a18967beabb43709ca1",
+        "ioc_graph_edges.parquet": "dcf28eb92dd57a9981f95568e2a47bac7e91c2d4f72d39af165dec9b74b44114",
+        "ioc_graph_nodes.parquet": "6d38063867a89479b81817b6bdb4db59f6cf739463194ce6b1d89db807234766"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v1",
+        "ioc_vt_dry_run_20261114_v1"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "ioc_offline_pilot_20261114_v1"
+        ],
+        "input_vt_sha256": [
+          "ioc_vt_dry_run_20261114_v1"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_graph_delta_pilot_20261114_v2",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_graph_delta_pilot_20261114_v2",
+      "original_path": "results/ioc/ioc_graph_delta_pilot_20261114_v2",
+      "archive_manifest": null,
+      "run_id": "ioc_graph_delta_pilot_20261114_v2",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:31:42.939229+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc/ioc_graph_delta_pilot_20261114_v2/graph_delta_manifest.json",
+      "manifest_sha256": "f143624b1c57a62c0d1131522d8b0c50344d37ef582c7fb5e657b3932f54cf22",
+      "validation_path": "results/ioc/ioc_graph_delta_pilot_20261114_v2/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 368,
+      "edge_count": 357,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 64307,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "f143624b1c57a62c0d1131522d8b0c50344d37ef582c7fb5e657b3932f54cf22",
+        "graph_delta_validation.json": "ff06052ab50854e524eb9d1d5bc296dc664285fbbfa66d9c81a7f7b35bb03aab",
+        "ioc_graph_edges.parquet": "be67a5c735b3431b9690889e6b192e64891794eecc051c275e895dcc7d52edcb",
+        "ioc_graph_nodes.parquet": "e458943c428bacba873066f0d61bf3494d2409a1f8bb1cb35c1b6e519460c77c"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v2",
+        "ioc_vt_dry_run_20261114_v2"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "ioc_offline_pilot_20261114_v2"
+        ],
+        "input_vt_sha256": [
+          "ioc_vt_dry_run_20261114_v2"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_graph_delta_pilot_20261114_v3",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_graph_delta_pilot_20261114_v3",
+      "original_path": "results/ioc/ioc_graph_delta_pilot_20261114_v3",
+      "archive_manifest": null,
+      "run_id": "ioc_graph_delta_pilot_20261114_v3",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:32:36.099701+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc/ioc_graph_delta_pilot_20261114_v3/graph_delta_manifest.json",
+      "manifest_sha256": "756a2da22d83c26b590fd23276bbaa8616fff1e854b0e6d9cc23fa82429b6214",
+      "validation_path": "results/ioc/ioc_graph_delta_pilot_20261114_v3/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 1212,
+      "edge_count": 1312,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 195019,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "756a2da22d83c26b590fd23276bbaa8616fff1e854b0e6d9cc23fa82429b6214",
+        "graph_delta_validation.json": "8b6635e84421f82f73b94b5b1fb88efb12fee88bc78d1129d5149d04d536064c",
+        "ioc_graph_edges.parquet": "a09032f308f46a878deafa69e74f5c0d4db30017f9f5cfc05001b5c528aa5f65",
+        "ioc_graph_nodes.parquet": "4e81fe609e7eb54fd218787c5fb8177313d781fbffc82aa312eb7ba39e1a3348"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v3",
+        "ioc_vt_dry_run_20261114_v3"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "ioc_offline_pilot_20261114_v3",
+          "ioc_offline_pilot_20261114_v4"
+        ],
+        "input_vt_sha256": [
+          "ioc_vt_dry_run_20261114_v3"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_graph_delta_pilot_20261114_v4",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_graph_delta_pilot_20261114_v4",
+      "original_path": "results/ioc/ioc_graph_delta_pilot_20261114_v4",
+      "archive_manifest": null,
+      "run_id": "ioc_graph_delta_pilot_20261114_v4",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:38:07.565519+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc/ioc_graph_delta_pilot_20261114_v4/graph_delta_manifest.json",
+      "manifest_sha256": "bf25a5c1c4a46040c5c1937412395d9514e26e374a77adf71fa64d94fe2b4c03",
+      "validation_path": "results/ioc/ioc_graph_delta_pilot_20261114_v4/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 1212,
+      "edge_count": 1312,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 195019,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "bf25a5c1c4a46040c5c1937412395d9514e26e374a77adf71fa64d94fe2b4c03",
+        "graph_delta_validation.json": "8b6635e84421f82f73b94b5b1fb88efb12fee88bc78d1129d5149d04d536064c",
+        "ioc_graph_edges.parquet": "a09032f308f46a878deafa69e74f5c0d4db30017f9f5cfc05001b5c528aa5f65",
+        "ioc_graph_nodes.parquet": "4e81fe609e7eb54fd218787c5fb8177313d781fbffc82aa312eb7ba39e1a3348"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v4",
+        "ioc_vt_dry_run_20261114_v4"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "ioc_offline_pilot_20261114_v3",
+          "ioc_offline_pilot_20261114_v4"
+        ],
+        "input_vt_sha256": [
+          "ioc_vt_dry_run_20261114_v4"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [
+        "docs/research_decisions.md"
+      ],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_offline_pilot_20261114_v1",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_offline_pilot_20261114_v1",
+      "original_path": "results/ioc/ioc_offline_pilot_20261114_v1",
+      "archive_manifest": null,
+      "run_id": "ioc_offline_pilot_20261114_v1",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:29:50.141476+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_offline_pilot_20261114_v1/manifest.json",
+      "manifest_sha256": "f0223aed03f9f3093be886b9747e9e5c620e83ac265ba29660b33e810d5613b5",
+      "validation_path": "results/ioc/ioc_offline_pilot_20261114_v1/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_records_v1",
+      "record_count": 1098,
+      "case_count": 3,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 1439335,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "extraction_validation.json": "1f3707c8550b18dc60af053818455d479e660ee96d714157a7c2f6f9e8607367",
+        "ioc_records.parquet": "4a7813f2570c9d5c1fd3a781e11db509edef1372242eaea11a0500d92d021dad",
+        "manifest.json": "f0223aed03f9f3093be886b9747e9e5c620e83ac265ba29660b33e810d5613b5",
+        "pipeline_events.jsonl": "9a156ba393b4772b55a7756db4e68dfc40a0f29a7536dbac59b12b03db70183a",
+        "source_inventory.json": "aceed889183415d0725dfbf2403cb10997998d370fe32cf4c97819c2196cb0b7"
+      },
+      "declared_inputs": [
+        "Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0.zip",
+        "results/graph/mg2_unified_multilang_full_v2"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v1",
+        "ioc_vt_dry_run_20261114_v1"
+      ],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_offline_pilot_20261114_v2",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_offline_pilot_20261114_v2",
+      "original_path": "results/ioc/ioc_offline_pilot_20261114_v2",
+      "archive_manifest": null,
+      "run_id": "ioc_offline_pilot_20261114_v2",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:31:22.046630+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_offline_pilot_20261114_v2/manifest.json",
+      "manifest_sha256": "09219e40e086e200305e55a7893bd55860d429c5d062dfc98f3a614fe9eb2866",
+      "validation_path": "results/ioc/ioc_offline_pilot_20261114_v2/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_records_v1",
+      "record_count": 119,
+      "case_count": 3,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 176291,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "extraction_validation.json": "75f177a46211c74e0a3f872bb9cb4d17dc9f87d774bfee703709a73e17e11b81",
+        "ioc_records.parquet": "5a9d0897e890786f39ac0170f7516bfb3eb3f5cfeb50c4d15e4bef81ca813e4e",
+        "manifest.json": "09219e40e086e200305e55a7893bd55860d429c5d062dfc98f3a614fe9eb2866",
+        "pipeline_events.jsonl": "be356a60735fbab8bfbf64be748d5cea1357f57f96ec7d2be916fabb3b4c4eec",
+        "source_inventory.json": "aceed889183415d0725dfbf2403cb10997998d370fe32cf4c97819c2196cb0b7"
+      },
+      "declared_inputs": [
+        "Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0.zip",
+        "results/graph/mg2_unified_multilang_full_v2"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v2",
+        "ioc_vt_dry_run_20261114_v2"
+      ],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_offline_pilot_20261114_v3",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_offline_pilot_20261114_v3",
+      "original_path": "results/ioc/ioc_offline_pilot_20261114_v3",
+      "archive_manifest": null,
+      "run_id": "ioc_offline_pilot_20261114_v3",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:32:14.920671+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_offline_pilot_20261114_v3/manifest.json",
+      "manifest_sha256": "ae929226f35f44009eac055fa64a3ad66b8ff7304eac9cc9ace2a8a9bf6cc83b",
+      "validation_path": "results/ioc/ioc_offline_pilot_20261114_v3/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_records_v1",
+      "record_count": 389,
+      "case_count": 3,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 618474,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "extraction_validation.json": "6edbdcd4815dc170bdecac4d08fba938012ac8dd1989886b5a6e99586d32162b",
+        "ioc_records.parquet": "687d252afda78551c3d534b15549f55fcee5cff77f6a1a3860ac1bdfb8b983d1",
+        "manifest.json": "ae929226f35f44009eac055fa64a3ad66b8ff7304eac9cc9ace2a8a9bf6cc83b",
+        "pipeline_events.jsonl": "7bd20cc8f7b417ca752d0450fca151a4f31223c9ba26719f60e5ee98779df057",
+        "source_inventory.json": "0a986c8dbcf82c0ebb3d06b33d7166c86956fa8de8b80e151f1b7101680a5ddb"
+      },
+      "declared_inputs": [
+        "Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0.zip",
+        "results/graph/mg2_unified_multilang_full_v2"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v3",
+        "ioc_vt_dry_run_20261114_v3"
+      ],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_offline_pilot_20261114_v4",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_offline_pilot_20261114_v4",
+      "original_path": "results/ioc/ioc_offline_pilot_20261114_v4",
+      "archive_manifest": null,
+      "run_id": "ioc_offline_pilot_20261114_v4",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:37:41.371809+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_offline_pilot_20261114_v4/manifest.json",
+      "manifest_sha256": "7b8e906f0850910f1dfdf22aaf1148852e3355e896c512e1a89670716009e581",
+      "validation_path": "results/ioc/ioc_offline_pilot_20261114_v4/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_records_v1",
+      "record_count": 389,
+      "case_count": 3,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": "ff2455b55cae5e11e8614e2b28f748e953ab7d2a",
+      "size_bytes": 619314,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "extraction_validation.json": "6edbdcd4815dc170bdecac4d08fba938012ac8dd1989886b5a6e99586d32162b",
+        "ioc_records.parquet": "687d252afda78551c3d534b15549f55fcee5cff77f6a1a3860ac1bdfb8b983d1",
+        "manifest.json": "7b8e906f0850910f1dfdf22aaf1148852e3355e896c512e1a89670716009e581",
+        "pipeline_events.jsonl": "dd2fa53b3a0e86817e43a4bafc31a8b5ef6fd47e7d8a47b7b3281ba813bb2657",
+        "source_inventory.json": "0a986c8dbcf82c0ebb3d06b33d7166c86956fa8de8b80e151f1b7101680a5ddb"
+      },
+      "declared_inputs": [
+        "Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0.zip",
+        "results/graph/mg2_unified_multilang_full_v2"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v4",
+        "ioc_vt_dry_run_20261114_v4"
+      ],
+      "external_references": [
+        "docs/research_decisions.md"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves pilot evolution, failure/false-positive evidence, or a docs/research-decision citation."
+    },
+    {
+      "folder": "ioc_vt_dry_run_20261114_v1",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_vt_dry_run_20261114_v1",
+      "original_path": "results/ioc/ioc_vt_dry_run_20261114_v1",
+      "archive_manifest": null,
+      "run_id": "ioc_vt_dry_run_20261114_v1",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:30:08.725449+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_vt_dry_run_20261114_v1/vt_manifest.json",
+      "manifest_sha256": "c2268c419b2a86464efc9fc6220536f8e30c419f0022baa63d42e6d78308587a",
+      "validation_path": "results/ioc/ioc_vt_dry_run_20261114_v1/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 1098,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 722361,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "a9bf64156f83269dd0340714e020e6247740672444b72fbe78a85c3be670d1e2",
+        "pipeline_events.jsonl": "7cb6fd3357f3c79dadfeab0487824a0c980a251f4c158e12d65ca43cfe8db987",
+        "vt_enrichment.parquet": "49c8cf61be975a3dedca0d503cdc69cf11c7d7714a3f8b2d8fd50337434e092c",
+        "vt_manifest.json": "c2268c419b2a86464efc9fc6220536f8e30c419f0022baa63d42e6d78308587a"
+      },
+      "declared_inputs": [
+        "results/ioc/ioc_offline_pilot_20261114_v1/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v1"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v1"
+      ],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Cited pre-live RSA dry-run/graph evidence required for reproducibility."
+    },
+    {
+      "folder": "ioc_vt_dry_run_20261114_v2",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_vt_dry_run_20261114_v2",
+      "original_path": "results/ioc/ioc_vt_dry_run_20261114_v2",
+      "archive_manifest": null,
+      "run_id": "ioc_vt_dry_run_20261114_v2",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:31:41.034118+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_vt_dry_run_20261114_v2/vt_manifest.json",
+      "manifest_sha256": "560e3769473287cf54566d15158430e623c82f060a922966fdb4ba66d10c9e12",
+      "validation_path": "results/ioc/ioc_vt_dry_run_20261114_v2/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 119,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 83517,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "a104064f5ed6a2e91c528573eae3e127e01e138d28a11bd77865ae798283840e",
+        "pipeline_events.jsonl": "8038c45892719b29ce4fdda4096c329db3a5f23cb7f289189ee6b5c529ef7635",
+        "vt_enrichment.parquet": "c1586dabe5478570eae3174a46ed5731ee376820653dff33d9a9e83e34bb0f79",
+        "vt_manifest.json": "560e3769473287cf54566d15158430e623c82f060a922966fdb4ba66d10c9e12"
+      },
+      "declared_inputs": [
+        "results/ioc/ioc_offline_pilot_20261114_v2/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v2"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v2"
+      ],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Cited pre-live RSA dry-run/graph evidence required for reproducibility."
+    },
+    {
+      "folder": "ioc_vt_dry_run_20261114_v3",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_vt_dry_run_20261114_v3",
+      "original_path": "results/ioc/ioc_vt_dry_run_20261114_v3",
+      "archive_manifest": null,
+      "run_id": "ioc_vt_dry_run_20261114_v3",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:32:34.156876+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_vt_dry_run_20261114_v3/vt_manifest.json",
+      "manifest_sha256": "464a2dade640af78ebe9d3aa0f81fb8ec1df6a3aa0c19f20287df6f128cc0f5a",
+      "validation_path": "results/ioc/ioc_vt_dry_run_20261114_v3/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 389,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 259836,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "d69dbea3fbca0d95944d7c12d8665df23bfdb305ab9dcf1f970ed948bd9b9b13",
+        "pipeline_events.jsonl": "baa60470926ea8d8df3a94ddee740af0bbcc2ad8a16c2638cb455e4e6f537f42",
+        "vt_enrichment.parquet": "e5fa9a0d5ffee048009ae3bb1f947a0731c7c86044142948d59f0053676cd996",
+        "vt_manifest.json": "464a2dade640af78ebe9d3aa0f81fb8ec1df6a3aa0c19f20287df6f128cc0f5a"
+      },
+      "declared_inputs": [
+        "results/ioc/ioc_offline_pilot_20261114_v3/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v3"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v3"
+      ],
+      "external_references": [],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Cited pre-live RSA dry-run/graph evidence required for reproducibility."
+    },
+    {
+      "folder": "ioc_vt_dry_run_20261114_v4",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/ioc_vt_dry_run_20261114_v4",
+      "original_path": "results/ioc/ioc_vt_dry_run_20261114_v4",
+      "archive_manifest": null,
+      "run_id": "ioc_vt_dry_run_20261114_v4",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "SkillTrustBench",
+      "created_at_utc": "2026-11-14T05:38:05.168775+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/ioc_vt_dry_run_20261114_v4/vt_manifest.json",
+      "manifest_sha256": "3f63ed7690da0c6a775eec03cc5968cf5e7dc763d80f8aa7fb875e65928cef12",
+      "validation_path": "results/ioc/ioc_vt_dry_run_20261114_v4/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 389,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 263124,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "d69dbea3fbca0d95944d7c12d8665df23bfdb305ab9dcf1f970ed948bd9b9b13",
+        "pipeline_events.jsonl": "d900f0e719eed3471057f6e9a906b3d046fa377bf2ea5351994360ecee5baf7e",
+        "vt_enrichment.parquet": "f2f3293df324d66d7f217f61163a042ad554c15e096dab1c493438c166c24987",
+        "vt_manifest.json": "3f63ed7690da0c6a775eec03cc5968cf5e7dc763d80f8aa7fb875e65928cef12"
+      },
+      "declared_inputs": [
+        "results/ioc/ioc_offline_pilot_20261114_v4/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "ioc_offline_pilot_20261114_v4"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "ioc_graph_delta_pilot_20261114_v4"
+      ],
+      "external_references": [
+        "docs/research_decisions.md"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Cited pre-live RSA dry-run/graph evidence required for reproducibility."
+    },
+    {
+      "folder": "rsa_ioc_full_20261114_v1",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v1",
+      "original_path": "results/ioc/rsa_ioc_full_20261114_v1",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_ioc_full_20261114_v1",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:36:47.697111+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v1/manifest.json",
+      "manifest_sha256": "d4b074906b13b43c0db56a69c08bcb21f6c08a93f8d098c65e68c474a4a43fa3",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v1/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_records_v1",
+      "record_count": 587,
+      "case_count": 100,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": "6ab76776b4c51a36e344889a6fbae3e642062e79",
+      "size_bytes": 1176439,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "0e5292f727579b2995754e1cfb0c43c20700b422aa56cffb7b62e014256441fd",
+        "extraction_validation.json": "2ed752d5cdefc3beafdc92edac9d2dc28f50f8943b7edc082f306bb76fe29cc6",
+        "ioc_records.parquet": "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+        "manifest.json": "d4b074906b13b43c0db56a69c08bcb21f6c08a93f8d098c65e68c474a4a43fa3",
+        "pipeline_events.jsonl": "2ffdc34a25f80a10237211acb85549971815a15265003f02de8ccf03eaa4e563",
+        "source_inventory.json": "08034a98b4be27e09eaf96bc29822a0cc091acd0b4e6a9527de7d344c5ac4ee1"
+      },
+      "declared_inputs": [
+        "D:/UIT/KLTN/Project/RSA_Data",
+        "results/graph/rsa_data/mg2b/full_v1",
+        "results/graph/rsa_mg2a_full_statistics_v1"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_ioc_graph_delta_full_20261114_v1",
+        "rsa_vt_dry_run_full_20261114_v1",
+        "rsa_vt_dry_run_full_20261114_v2"
+      ],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_ioc_full_20261114_v2",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v2",
+      "original_path": "results/ioc/rsa_ioc_full_20261114_v2",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_ioc_full_20261114_v2",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:38:34.249208+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v2/manifest.json",
+      "manifest_sha256": "de15e6e503385166fd3efa27c739473d02cacf8ced29ce3cd31b4387b9e56f42",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_full_20261114_v2/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_records_v1",
+      "record_count": 587,
+      "case_count": 100,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": "6ab76776b4c51a36e344889a6fbae3e642062e79",
+      "size_bytes": 1176539,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "0e5292f727579b2995754e1cfb0c43c20700b422aa56cffb7b62e014256441fd",
+        "extraction_validation.json": "2ed752d5cdefc3beafdc92edac9d2dc28f50f8943b7edc082f306bb76fe29cc6",
+        "ioc_records.parquet": "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+        "manifest.json": "de15e6e503385166fd3efa27c739473d02cacf8ced29ce3cd31b4387b9e56f42",
+        "pipeline_events.jsonl": "7e97570ee050ba6357c936f1998bd299e2532b9ec9ea8af0176604fec2b65259",
+        "source_inventory.json": "08034a98b4be27e09eaf96bc29822a0cc091acd0b4e6a9527de7d344c5ac4ee1"
+      },
+      "declared_inputs": [
+        "D:/UIT/KLTN/Project/RSA_Data",
+        "results/graph/rsa_data/mg2b/full_v1",
+        "results/graph/rsa_mg2a_full_statistics_v1"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_ioc_graph_delta_full_20261114_v2",
+        "rsa_vt_dry_run_full_20261114_v3",
+        "rsa_vt_dry_run_full_20261114_v4"
+      ],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_ioc_full_20261114_v3",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/rsa_ioc_full_20261114_v3",
+      "original_path": "results/ioc/rsa_ioc_full_20261114_v3",
+      "archive_manifest": null,
+      "run_id": "rsa_ioc_full_20261114_v3",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:43:35.275982+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/rsa_ioc_full_20261114_v3/manifest.json",
+      "manifest_sha256": "2cd274323e7abeb4029306f57920642ff211c1108957f89cdeaefdabfcbe29c2",
+      "validation_path": "results/ioc/rsa_ioc_full_20261114_v3/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_records_v1",
+      "record_count": 587,
+      "case_count": 100,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": "6ab76776b4c51a36e344889a6fbae3e642062e79",
+      "size_bytes": 1177694,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "0e5292f727579b2995754e1cfb0c43c20700b422aa56cffb7b62e014256441fd",
+        "extraction_validation.json": "2ed752d5cdefc3beafdc92edac9d2dc28f50f8943b7edc082f306bb76fe29cc6",
+        "ioc_records.parquet": "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+        "manifest.json": "2cd274323e7abeb4029306f57920642ff211c1108957f89cdeaefdabfcbe29c2",
+        "pipeline_events.jsonl": "938f628aae3aa0a77b0b7934b0d1760d7eb1ee26fa9a48560a4b921d751405d6",
+        "source_inventory.json": "08034a98b4be27e09eaf96bc29822a0cc091acd0b4e6a9527de7d344c5ac4ee1"
+      },
+      "declared_inputs": [
+        "D:/UIT/KLTN/Project/RSA_Data",
+        "results/graph/rsa_data/mg2b/full_v1",
+        "results/graph/rsa_mg2a_full_statistics_v1"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_ioc_graph_delta_full_20261114_v3",
+        "rsa_ioc_graph_delta_live_20261114T074114Z",
+        "rsa_vt_dry_run_full_20261114_v5",
+        "rsa_vt_live_full_20261114T074114Z"
+      ],
+      "external_references": [
+        "docs/implementation_history.md",
+        "docs/pipeline_traceability.md",
+        "docs/research_decisions.md",
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "active_pipeline",
+      "decision": "KEEP_ACTIVE",
+      "reason": "Current validated RSA extraction/live-enrichment/live-delta chain."
+    },
+    {
+      "folder": "rsa_ioc_graph_delta_full_20261114_v1",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v1",
+      "original_path": "results/ioc/rsa_ioc_graph_delta_full_20261114_v1",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_ioc_graph_delta_full_20261114_v1",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:36:53.208236+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v1/graph_delta_manifest.json",
+      "manifest_sha256": "e6168948903d1b4e7f5305ad5e1dcbdd55ff9d727ce8ecce17360010184db270",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v1/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "pending_independent_validation",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 1926,
+      "edge_count": 1895,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 314144,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "e6168948903d1b4e7f5305ad5e1dcbdd55ff9d727ce8ecce17360010184db270",
+        "graph_delta_validation.json": "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+        "ioc_graph_edges.parquet": "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+        "ioc_graph_nodes.parquet": "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v1",
+        "rsa_vt_dry_run_full_20261114_v1"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "rsa_ioc_full_20261114_v1",
+          "rsa_ioc_full_20261114_v2",
+          "rsa_ioc_full_20261114_v3"
+        ],
+        "input_vt_sha256": [
+          "rsa_vt_dry_run_full_20261114_v1"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE_STALE_MANIFEST_VALIDATION",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_ioc_graph_delta_full_20261114_v2",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v2",
+      "original_path": "results/ioc/rsa_ioc_graph_delta_full_20261114_v2",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_ioc_graph_delta_full_20261114_v2",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:38:39.706152+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v2/graph_delta_manifest.json",
+      "manifest_sha256": "1713a5216d10a447dc499ac1bd6bcb83634a76d2a45826b086a4f9ccba225f57",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_ioc_graph_delta_full_20261114_v2/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 1926,
+      "edge_count": 1895,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 314615,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "1713a5216d10a447dc499ac1bd6bcb83634a76d2a45826b086a4f9ccba225f57",
+        "graph_delta_validation.json": "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+        "ioc_graph_edges.parquet": "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+        "ioc_graph_nodes.parquet": "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v2",
+        "rsa_vt_dry_run_full_20261114_v3"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "rsa_ioc_full_20261114_v1",
+          "rsa_ioc_full_20261114_v2",
+          "rsa_ioc_full_20261114_v3"
+        ],
+        "input_vt_sha256": [
+          "rsa_vt_dry_run_full_20261114_v3"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_ioc_graph_delta_full_20261114_v3",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/rsa_ioc_graph_delta_full_20261114_v3",
+      "original_path": "results/ioc/rsa_ioc_graph_delta_full_20261114_v3",
+      "archive_manifest": null,
+      "run_id": "rsa_ioc_graph_delta_full_20261114_v3",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:43:40.664022+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc/rsa_ioc_graph_delta_full_20261114_v3/graph_delta_manifest.json",
+      "manifest_sha256": "0f8206ca68399da0ae28de7b4ed051c6c439c17dfaf255263b15ead244ef868d",
+      "validation_path": "results/ioc/rsa_ioc_graph_delta_full_20261114_v3/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 1926,
+      "edge_count": 1895,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 314615,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "0f8206ca68399da0ae28de7b4ed051c6c439c17dfaf255263b15ead244ef868d",
+        "graph_delta_validation.json": "f57ab980cf944766c91f2760b89ed0332ff2985878b4d1c146ab5c797dc5c71c",
+        "ioc_graph_edges.parquet": "b7fb526846dab4ce939ae1869a03ef6fe05149ac9e8c82b70f0027d69746cfc3",
+        "ioc_graph_nodes.parquet": "d96cc103ed85aeb147241bfc734272d951f9752ac009808a3b17373f041a35dc"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v3",
+        "rsa_vt_dry_run_full_20261114_v5"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "rsa_ioc_full_20261114_v1",
+          "rsa_ioc_full_20261114_v2",
+          "rsa_ioc_full_20261114_v3"
+        ],
+        "input_vt_sha256": [
+          "rsa_vt_dry_run_full_20261114_v5"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [
+        "docs/research_decisions.md"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Cited pre-live RSA dry-run/graph evidence required for reproducibility."
+    },
+    {
+      "folder": "rsa_ioc_graph_delta_live_20261114T074114Z",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z",
+      "original_path": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z",
+      "archive_manifest": null,
+      "run_id": "rsa_ioc_graph_delta_live_20261114T074114Z",
+      "artifact_type": "IOC_GRAPH_DELTA",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T07:55:16.786098+00:00",
+      "created_timestamp_source": "filesystem_mtime_fallback",
+      "manifest_path": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/graph_delta_manifest.json",
+      "manifest_sha256": "e434fc8b89adccc1a8a0865d637f42525bf0b90ff665f497db90240fdf25f5ca",
+      "validation_path": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/graph_delta_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_graph_delta_v1",
+      "record_count": null,
+      "case_count": null,
+      "node_count": 1734,
+      "edge_count": 1703,
+      "mode": null,
+      "api_request_count": null,
+      "git_commit": null,
+      "size_bytes": 286705,
+      "file_count": 4,
+      "primary_sha256": {
+        "graph_delta_manifest.json": "e434fc8b89adccc1a8a0865d637f42525bf0b90ff665f497db90240fdf25f5ca",
+        "graph_delta_validation.json": "4bcc1741a350e5a4bb27a24ff4b2ba12dcf8b19dba83dcb8540e61b351b28cf4",
+        "ioc_graph_edges.parquet": "401b745ffdb4226ed2256f13996085c6eb555545de8717483209813057b1152b",
+        "ioc_graph_nodes.parquet": "e89127ba5d750c29981a950dd39152fb8c60de251ba1ea0a7626d27b50a45d48"
+      },
+      "declared_inputs": [],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v3",
+        "rsa_vt_live_full_20261114T074114Z"
+      ],
+      "hash_dependency_candidates": {
+        "input_ioc_sha256": [
+          "rsa_ioc_full_20261114_v1",
+          "rsa_ioc_full_20261114_v2",
+          "rsa_ioc_full_20261114_v3"
+        ],
+        "input_vt_sha256": [
+          "rsa_vt_live_full_20261114T074114Z"
+        ]
+      },
+      "reverse_dependencies": [],
+      "external_references": [
+        "docs/implementation_history.md",
+        "docs/pipeline_traceability.md",
+        "docs/research_decisions.md",
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "active_pipeline",
+      "decision": "KEEP_ACTIVE",
+      "reason": "Current validated RSA extraction/live-enrichment/live-delta chain."
+    },
+    {
+      "folder": "rsa_ioc_smoke_20261114_v1",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/rsa_ioc_smoke_20261114_v1",
+      "original_path": "results/ioc/rsa_ioc_smoke_20261114_v1",
+      "archive_manifest": null,
+      "run_id": "rsa_ioc_smoke_20261114_v1",
+      "artifact_type": "IOC_EXTRACTION",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:36:30.233477+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/rsa_ioc_smoke_20261114_v1/manifest.json",
+      "manifest_sha256": "205ff53260eb14ebdaf1ab0fb9f1b2f430dce74e277da09523f154849fab65e2",
+      "validation_path": "results/ioc/rsa_ioc_smoke_20261114_v1/extraction_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "ioc_records_v1",
+      "record_count": 9,
+      "case_count": 3,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "offline_static",
+      "api_request_count": 0,
+      "git_commit": "6ab76776b4c51a36e344889a6fbae3e642062e79",
+      "size_bytes": 40794,
+      "file_count": 6,
+      "primary_sha256": {
+        "extraction_failures.json": "2be91ecf6a9bc303af953ae3a23cb96fe812b51bd5d2b7486db4c82dd24daaef",
+        "extraction_validation.json": "e7613ba5e8b72be7c75099a05715305ff8ac395f98d4d0f3607ffd9816e6b160",
+        "ioc_records.parquet": "5d72de432f4930ea24e03adad52cfb7f5153273686f12d8dfd5613c273e9467a",
+        "manifest.json": "205ff53260eb14ebdaf1ab0fb9f1b2f430dce74e277da09523f154849fab65e2",
+        "pipeline_events.jsonl": "2a3d51206e5fcbc85e61fdbdf1eadc5ef695a5cb1eacc9f0255877ad0f62ae00",
+        "source_inventory.json": "486de91413137091d3eb36c607e293ec8803c3f5ff04ec90cb2c42b7f50cbf88"
+      },
+      "declared_inputs": [
+        "D:/UIT/KLTN/Project/RSA_Data",
+        "results/graph/rsa_data/mg2b/full_v1",
+        "results/graph/rsa_mg2a_full_statistics_v1"
+      ],
+      "dependencies": [],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_vt_dry_run_smoke_20261114_v1"
+      ],
+      "external_references": [
+        "docs/implementation_history.md"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves harmless smoke-test and adapter/VT gate evidence."
+    },
+    {
+      "folder": "rsa_vt_dry_run_full_20261114_v1",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v1",
+      "original_path": "results/ioc/rsa_vt_dry_run_full_20261114_v1",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_vt_dry_run_full_20261114_v1",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:36:50.971122+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v1/vt_manifest.json",
+      "manifest_sha256": "6ceb23167f212755ba2c7cc25f0505d7761540f5659e26fbe0009736c382aeeb",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v1/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 587,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 394547,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+        "pipeline_events.jsonl": "f31d1eaa2236806d0bbb08ef99c24ca1d3d1d71aebbbee36136f0d57d1cb39ca",
+        "vt_enrichment.parquet": "eb163fac59f2d742b41494c4a3862eb0eeb1e837243efb6c851a201208203194",
+        "vt_manifest.json": "6ceb23167f212755ba2c7cc25f0505d7761540f5659e26fbe0009736c382aeeb"
+      },
+      "declared_inputs": [
+        "results/ioc/rsa_ioc_full_20261114_v1/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v1"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_ioc_graph_delta_full_20261114_v1"
+      ],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_vt_dry_run_full_20261114_v2",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v2",
+      "original_path": "results/ioc/rsa_vt_dry_run_full_20261114_v2",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_vt_dry_run_full_20261114_v2",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:37:29.452444+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v2/vt_manifest.json",
+      "manifest_sha256": "db662276b76969257bdeebd4fbaf2bae39d77de7a29ea91e9953ba606b4b227d",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v2/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 587,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 394759,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+        "pipeline_events.jsonl": "86607861246779d03f15294b533e6e682a2ea5fef203634a4a9b744bb6555ece",
+        "vt_enrichment.parquet": "5b268db89dd65d0de39a1b7614bf22513e8d82bb2d4c84ecb97344950a6836d9",
+        "vt_manifest.json": "db662276b76969257bdeebd4fbaf2bae39d77de7a29ea91e9953ba606b4b227d"
+      },
+      "declared_inputs": [
+        "results/ioc/rsa_ioc_full_20261114_v1/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v1"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_vt_dry_run_full_20261114_v3",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v3",
+      "original_path": "results/ioc/rsa_vt_dry_run_full_20261114_v3",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_vt_dry_run_full_20261114_v3",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:38:37.478068+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v3/vt_manifest.json",
+      "manifest_sha256": "ce6202816c0a3f87ddd813a8d09055d898dcc625d2bf77c2ce7df5ca3e2d1339",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v3/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 587,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 394757,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+        "pipeline_events.jsonl": "dd64cfeb093a423658a76f57a47bee944c6a43afda37f85c3b11bfac8ddafbde",
+        "vt_enrichment.parquet": "186200d64322db3a937f68f6440fcda53287f4af2a6c3b9b530450a9935bb477",
+        "vt_manifest.json": "ce6202816c0a3f87ddd813a8d09055d898dcc625d2bf77c2ce7df5ca3e2d1339"
+      },
+      "declared_inputs": [
+        "results/ioc/rsa_ioc_full_20261114_v2/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v2"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_ioc_graph_delta_full_20261114_v2"
+      ],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_vt_dry_run_full_20261114_v4",
+      "location": "ARCHIVE",
+      "current_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v4",
+      "original_path": "results/ioc/rsa_vt_dry_run_full_20261114_v4",
+      "archive_manifest": "results/ioc_archive/rsa_pre_live_20261114/archive_manifest.json",
+      "run_id": "rsa_vt_dry_run_full_20261114_v4",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:42:39.428354+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v4/vt_manifest.json",
+      "manifest_sha256": "edea229686ab556aac80bfef9738802098f101c543aadaaa4019c2bdff4703c4",
+      "validation_path": "results/ioc_archive/rsa_pre_live_20261114/rsa_vt_dry_run_full_20261114_v4/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 587,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 394711,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+        "pipeline_events.jsonl": "9e924cdc61ce35216c0786a93f773d30188a780e686080391a7f79ae2bb4a020",
+        "vt_enrichment.parquet": "731cc003c0726889599af57cad9e5a99cc0a9f570d897df7769ebb71ee4c621e",
+        "vt_manifest.json": "edea229686ab556aac80bfef9738802098f101c543aadaaa4019c2bdff4703c4"
+      },
+      "declared_inputs": [
+        "results/ioc/rsa_ioc_full_20261114_v2/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v2"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [],
+      "external_references": [
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "archived_superseded_run",
+      "decision": "ARCHIVED",
+      "reason": "Moved intact under the approved Phase B archive; file-level pre/post SHA-256 matched."
+    },
+    {
+      "folder": "rsa_vt_dry_run_full_20261114_v5",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/rsa_vt_dry_run_full_20261114_v5",
+      "original_path": "results/ioc/rsa_vt_dry_run_full_20261114_v5",
+      "archive_manifest": null,
+      "run_id": "rsa_vt_dry_run_full_20261114_v5",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:43:38.541241+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/rsa_vt_dry_run_full_20261114_v5/vt_manifest.json",
+      "manifest_sha256": "53d5a751982d8d4a2b17ba00ba5fabc639383cafe69911ed80a2e760d95e1451",
+      "validation_path": "results/ioc/rsa_vt_dry_run_full_20261114_v5/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 587,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 395361,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+        "pipeline_events.jsonl": "ac0d2eebd0ace1ccdacf88e31769cbf8f74702c9dcde88b6af02a19cf6b9ab19",
+        "vt_enrichment.parquet": "b659ee7b6cb5728601ee8042c20b06eabad53a497599246142313b60706fefbc",
+        "vt_manifest.json": "53d5a751982d8d4a2b17ba00ba5fabc639383cafe69911ed80a2e760d95e1451"
+      },
+      "declared_inputs": [
+        "results/ioc/rsa_ioc_full_20261114_v3/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v3"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_ioc_graph_delta_full_20261114_v3"
+      ],
+      "external_references": [
+        "docs/research_decisions.md"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Cited pre-live RSA dry-run/graph evidence required for reproducibility."
+    },
+    {
+      "folder": "rsa_vt_dry_run_smoke_20261114_v1",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/rsa_vt_dry_run_smoke_20261114_v1",
+      "original_path": "results/ioc/rsa_vt_dry_run_smoke_20261114_v1",
+      "archive_manifest": null,
+      "run_id": "rsa_vt_dry_run_smoke_20261114_v1",
+      "artifact_type": "VT_DRY_RUN",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T06:36:32.409038+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/rsa_vt_dry_run_smoke_20261114_v1/vt_manifest.json",
+      "manifest_sha256": "cf8bfa77302ad636e0348975473c953fc8ec800e1909678c1cb3b1a499c1981f",
+      "validation_path": "results/ioc/rsa_vt_dry_run_smoke_20261114_v1/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 9,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "DRY_RUN",
+      "api_request_count": 0,
+      "git_commit": null,
+      "size_bytes": 14250,
+      "file_count": 4,
+      "primary_sha256": {
+        "enrichment_validation.json": "890faabc1129e985ce706eece9abace8144816ae6b2c0543cf20cef38b4463ed",
+        "pipeline_events.jsonl": "3907e1fe447d90ec35171962d3bfe6bd546c342e8d9dafa77fd73e045c2e8490",
+        "vt_enrichment.parquet": "dccf20aca3e65072fb40629fa305d0756dad4a3c3545017eceaeb8dd3803ff97",
+        "vt_manifest.json": "cf8bfa77302ad636e0348975473c953fc8ec800e1909678c1cb3b1a499c1981f"
+      },
+      "declared_inputs": [
+        "results/ioc/rsa_ioc_smoke_20261114_v1/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "rsa_ioc_smoke_20261114_v1"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [],
+      "external_references": [],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "research_evidence",
+      "decision": "KEEP_RESEARCH_EVIDENCE",
+      "reason": "Preserves harmless smoke-test and adapter/VT gate evidence."
+    },
+    {
+      "folder": "rsa_vt_live_full_20261114T074114Z",
+      "location": "ACTIVE_ROOT",
+      "current_path": "results/ioc/rsa_vt_live_full_20261114T074114Z",
+      "original_path": "results/ioc/rsa_vt_live_full_20261114T074114Z",
+      "archive_manifest": null,
+      "run_id": "rsa_vt_live_full_20261114T074114Z",
+      "artifact_type": "VT_LIVE",
+      "dataset_id": "RSA",
+      "created_at_utc": "2026-11-14T07:41:25.569969+00:00",
+      "created_timestamp_source": "manifest_or_trace",
+      "manifest_path": "results/ioc/rsa_vt_live_full_20261114T074114Z/vt_manifest.json",
+      "manifest_sha256": "3bde56d28ba4c4980f7eb0bddece445d3cf8ec3a1d09bb4f950b1e58c179feff",
+      "validation_path": "results/ioc/rsa_vt_live_full_20261114T074114Z/enrichment_validation.json",
+      "validation_status": "PASS",
+      "validation_errors": [],
+      "manifest_validation_status": "valid",
+      "schema_version": "vt_enrichment_v1",
+      "record_count": 587,
+      "case_count": null,
+      "node_count": null,
+      "edge_count": null,
+      "mode": "LIVE",
+      "api_request_count": 37,
+      "git_commit": null,
+      "size_bytes": 1349617,
+      "file_count": 41,
+      "primary_sha256": {
+        "enrichment_validation.json": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+        "pipeline_events.jsonl": "eb5368a8a8ba6c825434684e636cd997db542300d3ed3831066bbb479b8d3ccd",
+        "quota_state.json": "ad515f866eb1aebfe059bc0de48394e63006d5eb343be0c99790a381b85d5e54",
+        "vt_enrichment.parquet": "dce31c9eb34b2ff70d4f64947e7f7c60f11f45d7e38e5c308b6b8c3d25041bc7",
+        "vt_manifest.json": "3bde56d28ba4c4980f7eb0bddece445d3cf8ec3a1d09bb4f950b1e58c179feff"
+      },
+      "declared_inputs": [
+        "results/ioc/rsa_ioc_full_20261114_v3/ioc_records.parquet"
+      ],
+      "dependencies": [
+        "rsa_ioc_full_20261114_v3"
+      ],
+      "hash_dependency_candidates": {},
+      "reverse_dependencies": [
+        "rsa_ioc_graph_delta_live_20261114T074114Z"
+      ],
+      "external_references": [
+        "docs/implementation_history.md",
+        "docs/pipeline_traceability.md",
+        "docs/research_decisions.md",
+        "scripts/archive_ioc_phase_b.ps1"
+      ],
+      "integrity_status": "COMPLETE",
+      "missing_required_files": [],
+      "role": "active_pipeline",
+      "decision": "KEEP_ACTIVE",
+      "reason": "Current validated RSA extraction/live-enrichment/live-delta chain."
+    }
+  ]
+}

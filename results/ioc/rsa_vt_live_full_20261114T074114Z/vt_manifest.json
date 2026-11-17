@@ -1,0 +1,239 @@
+{
+  "api_requests": 37,
+  "cache_hits": 157,
+  "completed_unique_lookup_count": 37,
+  "concurrency": 1,
+  "contains_api_keys": false,
+  "eligible_count": 399,
+  "eligible_unique_lookup_count": 37,
+  "failovers": 0,
+  "file_upload_count": 0,
+  "input": "results\\ioc\\rsa_ioc_full_20261114_v3\\ioc_records.parquet",
+  "input_sha256": "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+  "invocations": [
+    {
+      "api_requests": 4,
+      "cache_hits": 0,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 33,
+      "rate_limits": 0,
+      "resume": false,
+      "status_counts": {
+        "FOUND": 91,
+        "PENDING_MAX_REQUESTS": 308,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:41:29.092405+00:00"
+    },
+    {
+      "api_requests": 4,
+      "cache_hits": 4,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 29,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 229,
+        "PENDING_MAX_REQUESTS": 170,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:43:04.652693+00:00"
+    },
+    {
+      "api_requests": 2,
+      "cache_hits": 8,
+      "failovers": 0,
+      "max_requests": 2,
+      "pending_unique_lookup_count": 27,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 262,
+        "PENDING_MAX_REQUESTS": 137,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:44:23.968339+00:00"
+    },
+    {
+      "api_requests": 4,
+      "cache_hits": 10,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 24,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 320,
+        "HTTP_ERROR_400": 2,
+        "PENDING_MAX_REQUESTS": 77,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:45:47.738413+00:00"
+    },
+    {
+      "api_requests": 4,
+      "cache_hits": 13,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 19,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 355,
+        "HTTP_ERROR_400": 2,
+        "PENDING_MAX_REQUESTS": 42,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:47:44.502645+00:00"
+    },
+    {
+      "api_requests": 4,
+      "cache_hits": 17,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 15,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 368,
+        "HTTP_ERROR_400": 2,
+        "PENDING_MAX_REQUESTS": 29,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:49:05.201778+00:00"
+    },
+    {
+      "api_requests": 4,
+      "cache_hits": 21,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 11,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 374,
+        "HTTP_ERROR_400": 4,
+        "PENDING_MAX_REQUESTS": 21,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:50:19.687597+00:00"
+    },
+    {
+      "api_requests": 4,
+      "cache_hits": 24,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 7,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 383,
+        "HTTP_ERROR_400": 4,
+        "NOT_FOUND": 2,
+        "PENDING_MAX_REQUESTS": 10,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:51:36.815351+00:00"
+    },
+    {
+      "api_requests": 4,
+      "cache_hits": 28,
+      "failovers": 0,
+      "max_requests": 4,
+      "pending_unique_lookup_count": 3,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 390,
+        "HTTP_ERROR_400": 4,
+        "NOT_FOUND": 2,
+        "PENDING_MAX_REQUESTS": 3,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:52:53.972486+00:00"
+    },
+    {
+      "api_requests": 3,
+      "cache_hits": 32,
+      "failovers": 0,
+      "max_requests": 3,
+      "pending_unique_lookup_count": 0,
+      "rate_limits": 0,
+      "resume": true,
+      "status_counts": {
+        "FOUND": 393,
+        "HTTP_ERROR_400": 4,
+        "NOT_FOUND": 2,
+        "SKIPPED_PRIVACY": 61,
+        "SKIPPED_UNSUPPORTED_TYPE": 127
+      },
+      "timestamp_utc": "2026-11-14T07:54:20.793474+00:00"
+    }
+  ],
+  "key_slots": [
+    {
+      "request_count": 37,
+      "slot_id": "key_01",
+      "state": "ACTIVE"
+    },
+    {
+      "request_count": 0,
+      "slot_id": "key_02",
+      "state": "ACTIVE"
+    }
+  ],
+  "keys_independent_quota": false,
+  "last_invocation_stats": {
+    "api_requests": 3,
+    "cache_hits": 32,
+    "failovers": 0,
+    "rate_limits": 0
+  },
+  "mode": "LIVE",
+  "output_artifacts": {
+    "enrichment_validation.json": {
+      "sha256": "fba74eace3b311adfe627a122111eaeb38f3c1304661d8a80ac587e670d86eb6",
+      "size_bytes": 108
+    },
+    "pipeline_events.jsonl": {
+      "sha256": "eb5368a8a8ba6c825434684e636cd997db542300d3ed3831066bbb479b8d3ccd",
+      "size_bytes": 1286900
+    },
+    "vt_enrichment.parquet": {
+      "sha256": "dce31c9eb34b2ff70d4f64947e7f7c60f11f45d7e38e5c308b6b8c3d25041bc7",
+      "size_bytes": 30536
+    }
+  },
+  "pending_unique_lookup_count": 0,
+  "per_key_requests_per_minute": 4,
+  "quota_state_path": "quota_state.json",
+  "rate_limits": 0,
+  "record_count": 587,
+  "run_id": "rsa_vt_live_full_20261114T074114Z",
+  "schema_version": "vt_enrichment_v1",
+  "shared_requests_per_day": 100,
+  "shared_requests_per_minute": 4,
+  "shared_requests_per_month": 1000,
+  "skipped_count": 188,
+  "status_counts": {
+    "FOUND": 393,
+    "HTTP_ERROR_400": 4,
+    "NOT_FOUND": 2,
+    "SKIPPED_PRIVACY": 61,
+    "SKIPPED_UNSUPPORTED_TYPE": 127
+  },
+  "terminal_error_unique_lookup_count": 2,
+  "url_submission_count": 0,
+  "validation_status": "valid"
+}

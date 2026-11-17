@@ -1,0 +1,65 @@
+{
+  "schema_version": "current_rsa_ioc_artifacts_v1",
+  "published_at_utc": "2026-11-14T08:45:12.5706779Z",
+  "dataset": {
+    "id": "RSA",
+    "path": "Project/RSA_Data",
+    "case_count": 100,
+    "file_count": 375,
+    "tree_sha256": "c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2"
+  },
+  "git": {
+    "branch": "feat/mg1-rsa-static",
+    "base_commit": "6ab76776b4c51a36e344889a6fbae3e642062e79",
+    "working_tree_dirty_at_audit": true
+  },
+  "current": {
+    "ioc_extraction": {
+      "run_dir": "results/ioc/rsa_ioc_full_20261114_v3",
+      "manifest": "results/ioc/rsa_ioc_full_20261114_v3/manifest.json",
+      "manifest_sha256": "2cd274323e7abeb4029306f57920642ff211c1108957f89cdeaefdabfcbe29c2",
+      "primary_artifact": "results/ioc/rsa_ioc_full_20261114_v3/ioc_records.parquet",
+      "primary_sha256": "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+      "schema_version": "ioc_records_v1",
+      "validation": "PASS"
+    },
+    "vt_live_enrichment": {
+      "run_dir": "results/ioc/rsa_vt_live_full_20261114T074114Z",
+      "manifest": "results/ioc/rsa_vt_live_full_20261114T074114Z/vt_manifest.json",
+      "manifest_sha256": "3bde56d28ba4c4980f7eb0bddece445d3cf8ec3a1d09bb4f950b1e58c179feff",
+      "primary_artifact": "results/ioc/rsa_vt_live_full_20261114T074114Z/vt_enrichment.parquet",
+      "primary_sha256": "dce31c9eb34b2ff70d4f64947e7f7c60f11f45d7e38e5c308b6b8c3d25041bc7",
+      "schema_version": "vt_enrichment_v1",
+      "validation": "PASS"
+    },
+    "ioc_graph_delta": {
+      "run_dir": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z",
+      "manifest": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/graph_delta_manifest.json",
+      "manifest_sha256": "e434fc8b89adccc1a8a0865d637f42525bf0b90ff665f497db90240fdf25f5ca",
+      "node_artifact": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/ioc_graph_nodes.parquet",
+      "node_sha256": "e89127ba5d750c29981a950dd39152fb8c60de251ba1ea0a7626d27b50a45d48",
+      "edge_artifact": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/ioc_graph_edges.parquet",
+      "edge_sha256": "401b745ffdb4226ed2256f13996085c6eb555545de8717483209813057b1152b",
+      "schema_version": "ioc_graph_delta_v1",
+      "validation": "PASS"
+    }
+  },
+  "canonical_evidence_graph_handoff": {
+    "status": "DELTA_ONLY_NO_CANONICAL_MERGE_CLI",
+    "node_input": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/ioc_graph_nodes.parquet",
+    "edge_input": "results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/ioc_graph_edges.parquet",
+    "requirements": [
+      "Verify graph_delta_manifest.json input hashes before consumption.",
+      "Preserve STATIC and THREAT_INTELLIGENCE semantics; do not create RUNTIME_OBSERVED.",
+      "Treat NOT_FOUND as absence of a VT report, not BENIGN.",
+      "Do not infer a Skill label from VT engine counts."
+    ]
+  },
+  "limitations": [
+    "Canonical Evidence Graph merge is not implemented.",
+    "IOC correctness has not been established against human-verified ground truth.",
+    "Two live lookup keys ended with terminal HTTP 400 and have no VT report node.",
+    "The graph delta is supplemental and does not mutate MG1/MG2/SEM artifacts.",
+    "The audited working tree was dirty; hashes, not commit identity alone, bind these artifacts."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:54:18.425320+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 0,
+    "ioc_id": "ioc_d49daed8ec705d39aa5649b84d506841f47b77328d9e2a94decac361da428319",
+    "last_analysis_timestamp": "2025-01-04T14:13:15+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "libreoffice.app",
+    "queried_at_utc": "2026-11-14T07:54:18.425320+00:00",
+    "reputation": 0,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 92
+  }
+}

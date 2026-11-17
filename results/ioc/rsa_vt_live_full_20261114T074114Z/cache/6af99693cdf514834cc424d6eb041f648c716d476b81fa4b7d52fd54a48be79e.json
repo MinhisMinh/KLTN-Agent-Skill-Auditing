@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:51:34.059708+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 61,
+    "ioc_id": "ioc_4bb8e21ac35b0597bcd08fd4aac436fb42c3b08ce924537dae9b5ff1df503ede",
+    "last_analysis_timestamp": "2026-11-13T08:35:26+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "www.youtube.com",
+    "queried_at_utc": "2026-11-14T07:51:34.059708+00:00",
+    "reputation": 103,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 31
+  }
+}

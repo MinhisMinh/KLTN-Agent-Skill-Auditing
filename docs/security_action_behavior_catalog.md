@@ -19,3 +19,5 @@ Ba mức bằng chứng: (1) syntactic operation candidate từ MG2A; (2) static
 
 IOC types không phải action. `OPERATION_REFERENCES_IOC` biểu diễn cùng source occurrence; nó không nâng operation candidate thành runtime behavior. MG2B `STATICALLY_SUPPORTED` nghĩa có static dependency path, còn `POSSIBLE_BUT_UNRESOLVED` giữ bất định. `RUNTIME_OBSERVED` chỉ được phép từ sandbox/monitoring tương lai.
 
+VirusTotal report metadata cũng không phải action hay runtime behavior. RSA live run ngày 2026-11-14 chỉ thêm time-scoped `FOUND`/`NOT_FOUND` evidence cho IOC; HTTP error và privacy skip không tạo ThreatIntelReport. Không detection count nào được dùng để đổi operation/flow thành malicious label.
+

@@ -358,6 +358,30 @@
 - **Consequences:** IOC evidence can be independently validated and later fused without changing source graph status. Live VT remains explicit opt-in; human-verified IOC accuracy, symbolic endpoint resolution, public-suffix completeness, canonical fusion, and runtime confirmation remain TBD.
 - **Evidence:** `docs/ioc_threat_intelligence_methodology.md`; `docs/architecture_multiview.md`; `src/auditor/ioc/`; `tests/test_ioc_*.py`; `results/ioc/ioc_offline_pilot_20261114_v4/`; `results/ioc/ioc_vt_dry_run_20261114_v4/`; `results/ioc/ioc_graph_delta_pilot_20261114_v4/`.
 
+## DEC-2026-036 — Bind directory-backed IOC extraction to dataset-native identity and MG2 provenance
+
+- **Date:** 2026-11-14
+- **Status:** Proposed; implementation, tests, RSA smoke, Full run, dry-run and independent validation complete
+- **Owner:** TBD
+- **Supersedes:** None; extends DEC-2026-035 without changing ZIP inputs or v4 artifacts
+- **Context:** RSA is a directory-backed dataset with existing stable case IDs and dataset-specific MG1/MG2 artifacts. ZIP-only extraction cannot preserve this identity, and using SkillTrustBench MG2 would create invalid cross-dataset links.
+- **Options considered:** Repackage RSA as ZIP; generate unrelated IOC case IDs; join by Skill name; add a read-only directory adapter bound to RSA inventory/tree hashes and RSA MG2 schemas.
+- **Decision and rationale:** Add `--benchmark-dir`, reuse the RSA inventory identity function, reject symlinks/path escapes, record all exclusions, and allow contextual linking only when RSA directory, MG2A and MG2B share the exact dataset tree hash. Keep `--benchmark-zip` unchanged.
+- **Consequences:** RSA IOC extraction is directly reproducible and supports case selection without dataset mutation. Directory identity for non-RSA layouts is separately namespaced. Human-reviewed accuracy, non-UTF-8 decoding policy and live VT remain TBD.
+- **Evidence:** `src/auditor/ioc/inputs.py`; `src/auditor/ioc/extraction.py`; `tests/test_ioc_extraction.py`; `results/ioc/rsa_ioc_full_20261114_v3/`; `results/ioc/rsa_vt_dry_run_full_20261114_v5/`; `results/ioc/rsa_ioc_graph_delta_full_20261114_v3/`.
+
+## DEC-2026-037 — Treat live VT lookup outcomes as time-scoped evidence with terminal provider rejections
+
+- **Date:** 2026-11-14
+- **Status:** Proposed; implementation, RSA live Full run, and independent validation complete
+- **Owner:** TBD
+- **Supersedes:** None; refines DEC-2026-035 live execution semantics
+- **Context:** RSA live enrichment completed 37 report GET attempts. Two syntactically eligible domains received HTTP 400; retrying them on every resume would waste shared quota, while publishing privacy skips/errors as ThreatIntelReport nodes would overstate provider evidence.
+- **Options considered:** Retry every non-404 response on resume; map HTTP 400 to NOT_FOUND; keep provider rejection as a terminal error checkpoint and publish graph report nodes only for actual FOUND/NOT_FOUND responses.
+- **Decision and rationale:** Count every outbound attempt, including timeout/retry, before transport; checkpoint/cache terminal HTTP 400 without reclassification; retain it in enrichment/trace as error evidence; create ThreatIntelReport nodes only for FOUND/NOT_FOUND. Keep NOT_FOUND distinct from benign and prohibit runtime/risk claims.
+- **Consequences:** Resume does not spend quota repeatedly on provider-rejected lookups, live artifacts retain complete status provenance, and the graph delta contains only actual provider response evidence. HTTP 400 root cause remains provider-side/lookup-specific and is not interpreted as IOC invalidity or safety. Canonical fusion and human-reviewed IOC accuracy remain TBD.
+- **Evidence:** `results/ioc/rsa_vt_live_full_20261114T074114Z/`; `results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/`; `src/auditor/ioc/vt.py`; `src/auditor/ioc/graph.py`; `tests/test_ioc_vt.py`; `tests/test_ioc_graph_validation.py`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

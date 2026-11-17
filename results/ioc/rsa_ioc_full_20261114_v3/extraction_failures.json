@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "CHANGELOG.md"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "README.md"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "SKILL.md"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "VERSION.txt"
+  },
+  {
+    "case_id": "rsa_01883523e4cbfbe890a1481e",
+    "reason": "INVALID_UTF8",
+    "relative_path": "requirements.txt"
+  },
+  {
+    "case_id": "rsa_2d1974105eb69d1b2ebf022c",
+    "reason": "UNSUPPORTED_FILE_TYPE",
+    "relative_path": "input/内容报表_20260314_092445.csv"
+  },
+  {
+    "case_id": "rsa_2d1974105eb69d1b2ebf022c",
+    "reason": "UNSUPPORTED_FILE_TYPE",
+    "relative_path": "input/内容报表_20260314_092445_utf8.csv"
+  }
+]

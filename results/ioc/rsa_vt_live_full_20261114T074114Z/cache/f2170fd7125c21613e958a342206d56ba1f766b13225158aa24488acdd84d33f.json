@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:52:52.796935+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 56,
+    "ioc_id": "ioc_73f06cc56f027d081bcab0f9e1b263b31369b39ac8af8551f293284111ecfcda",
+    "last_analysis_timestamp": "2026-10-22T19:47:48+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "arscontexta.org",
+    "queried_at_utc": "2026-11-14T07:52:52.796935+00:00",
+    "reputation": 0,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 36
+  }
+}

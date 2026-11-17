@@ -1,0 +1,22 @@
+{
+  "cached_at_utc": "2026-11-14T07:44:23.894171+00:00",
+  "result": {
+    "cache_status": "MISS",
+    "harmless_count": 58,
+    "ioc_id": "ioc_0ae701a0a94bd1ce16b506f1d3f6d5a8d2af6d7b0eae8d79d00c71c392f3087a",
+    "last_analysis_timestamp": "2026-11-11T15:40:45+00:00",
+    "lookup_status": "FOUND",
+    "malicious_count": 0,
+    "provider": "virustotal",
+    "provider_report_id": "staffeng.com",
+    "queried_at_utc": "2026-11-14T07:44:23.894171+00:00",
+    "reputation": 0,
+    "schema_version": "vt_enrichment_v1",
+    "suspicious_count": 0,
+    "tags": [],
+    "uncertainty_flags": [
+      "THREAT_INTEL_NOT_SKILL_LABEL"
+    ],
+    "undetected_count": 34
+  }
+}
