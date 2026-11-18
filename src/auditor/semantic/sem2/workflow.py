@@ -25,8 +25,8 @@ from .checkpoint import CHECKPOINT_SCHEMA_VERSION, SegmentKey, Sem2Checkpoint
 from .claim_extractor import MockClaimClient, extract_segment, validate_cached_claims
 from .contracts import CLAIM_SCHEMA_VERSION, SEM2_SCHEMA_VERSION, SEM3_INTERFACE_VERSION, TABLE_SCHEMAS, TOOL_VERSION
 from .evidence_retriever import retrieve_case_evidence
-from .loader import Document, estimate_tokens, load_documents, segment_document
-from .prompts.claim_extraction_v4 import PROMPT_CONTENT_SHA256, PROMPT_VERSION, SYSTEM_PROMPT
+from .loader import SOURCE_DECODING_VERSION, Document, estimate_tokens, load_documents, segment_document
+from .prompts.claim_extraction_v5 import PROMPT_CONTENT_SHA256, PROMPT_VERSION, SYSTEM_PROMPT
 from .structured_output import (
     probe_expected_payload, probe_json_schema, structured_output_identity,
     structured_output_request,
@@ -63,6 +63,7 @@ def inference_fingerprint(config: SemanticConfig, *, max_segment_tokens: int) ->
         "model_id": config.model,
         "prompt_content_sha256": PROMPT_CONTENT_SHA256,
         "prompt_version": PROMPT_VERSION,
+        "source_decoding_version": SOURCE_DECODING_VERSION,
         "structured_output": structured_output_identity(config.structured_output_mode),
         "temperature": config.temperature,
     }
@@ -247,6 +248,11 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
     def extract_node(state: Sem2State):
         claims: list[dict[str, Any]] = []; runs: list[dict[str, Any]] = []; segment_rows: list[dict[str, Any]] = []
         totals = Counter(); error_code_counts = Counter()
+        consecutive_contract_failures = 0
+        systemic_contract_errors = {
+            "INVALID_CLAIM_FIELDS", "INVALID_JSON_SCHEMA", "MODEL_ID_MISMATCH",
+            "STRUCTURED_OUTPUT_UNSUPPORTED", "OUTPUT_TRUNCATED",
+        }
         for case_index, doc in enumerate(state["documents"]):
             if stop_after_cases is not None and case_index >= stop_after_cases:
                 raise KeyboardInterrupt("controlled stop_after_cases")
@@ -321,8 +327,10 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
             claims.extend(case_claims)
             runs.append({"run_id": identifier, "case_id": doc.case_id, "mode": "mock" if config.mock else "live", **result})
             totals["completed_cases" if result["status"] == "SUCCEEDED" else "failed_cases"] += 1
+            failed_result = next((item for item in segment_results if item["status"] != "SUCCEEDED"), None) if doc.load_status == "LOADED" else None
+            error_code = failed_result.get("error_code") if failed_result else None
+            consecutive_contract_failures = consecutive_contract_failures + 1 if error_code in systemic_contract_errors else 0
             if progress_callback is not None:
-                failed_result = next((item for item in segment_results if item["status"] != "SUCCEEDED"), None) if doc.load_status == "LOADED" else None
                 progress_callback({
                     "case_id": doc.case_id, "case_index": case_index + 1,
                     "selected_cases": len(state["documents"]), "status": result["status"],
@@ -331,6 +339,11 @@ def run_sem2(*, benchmark_root: Path, case_ids: list[str], output_dir: Path, con
                     "error_code": failed_result.get("error_code") if failed_result else None,
                     "error_metadata": failed_result.get("error_metadata") if failed_result else None,
                 })
+            if not config.mock and consecutive_contract_failures >= 2:
+                raise ValueError(
+                    f"systemic structured-output failure gate: {error_code} repeated "
+                    f"{consecutive_contract_failures} consecutive cases; checkpoint preserved"
+                )
         totals["selected_cases"] = len(state["documents"])
         totals["completed_segments"] = sum(row["status"] == "SUCCEEDED" for row in segment_rows)
         totals["failed_segments"] = sum(row["status"] == "FAILED" for row in segment_rows)

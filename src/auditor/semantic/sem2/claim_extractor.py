@@ -12,7 +12,7 @@ from ..llm_client import ClientFailure, SemanticClient
 from ..redaction import secret_findings
 from .contracts import CLAIM_CATEGORIES, CLAIM_SCHEMA_VERSION, MODALITIES, POLARITIES
 from .loader import Document, Segment, segment_document
-from .prompts.claim_extraction_v4 import PROMPT_VERSION, build_messages
+from .prompts.claim_extraction_v5 import PROMPT_VERSION, build_messages
 from .structured_output import claim_response_json_schema, structured_output_request
 
 CLAIM_KEYS = frozenset({

@@ -106,6 +106,8 @@ class OpenAICompatibleClient:
             raise ClientFailure("STRUCTURED_OUTPUT_UNSUPPORTED", "structured-output JSON Schema is missing", False)
         if mode == "guided_json_vllm":
             request["guided_json"] = schema
+        elif mode == "structured_outputs_vllm":
+            request["structured_outputs"] = {"json": schema}
         elif mode == "response_format_json_schema":
             request["response_format"] = {
                 "type": "json_schema",
@@ -158,7 +160,7 @@ class OpenAICompatibleClient:
         unsupported: list[str] = []
         for candidate in candidates:
             raw_mode = candidate.get("transport_mode")
-            mode = raw_mode if raw_mode in {"guided_json_vllm", "response_format_json_schema"} else "unsupported"
+            mode = raw_mode if raw_mode in {"guided_json_vllm", "structured_outputs_vllm", "response_format_json_schema"} else "unsupported"
             request_spec = {"transport_mode": mode, "json_schema": probe_schema}
             try:
                 result = self.invoke(

@@ -10,7 +10,9 @@ from urllib.parse import urlsplit, urlunsplit
 DEFAULT_MODEL = "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ"
 DEFAULT_PROJECT = "kltn-semantic-alignment-v1"
 DEFAULT_STRUCTURED_OUTPUT_MODE = "guided_json_vllm"
-STRUCTURED_OUTPUT_MODES = frozenset({"guided_json_vllm", "response_format_json_schema"})
+STRUCTURED_OUTPUT_MODES = frozenset({
+    "guided_json_vllm", "structured_outputs_vllm", "response_format_json_schema",
+})
 PLACEHOLDERS = frozenset({"", "replace-me", "changeme", "example", "your-api-key"})
 
 
@@ -106,7 +108,7 @@ def load_config(env: Mapping[str, str] | None = None, *, mock: bool = False) -> 
     ).strip()
     if structured_output_mode not in STRUCTURED_OUTPUT_MODES:
         raise ConfigError(
-            "SEMANTIC_STRUCTURED_OUTPUT_MODE must be guided_json_vllm or response_format_json_schema"
+            "SEMANTIC_STRUCTURED_OUTPUT_MODE must be guided_json_vllm, structured_outputs_vllm, or response_format_json_schema"
         )
     if mock:
         base_url = normalize_base_url(base_raw) if base_raw and base_raw not in PLACEHOLDERS else "https://mock.invalid/v1"

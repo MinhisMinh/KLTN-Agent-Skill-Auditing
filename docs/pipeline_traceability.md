@@ -18,7 +18,7 @@
 | MG5 | label-free features/baselines gate | MG3/MG4 -> features/models | MG5 validator | full features | Implemented; real supervised training blocked |
 | SEM0 | sanitized hosting template | synthetic config -> notebook | manual/static review | sanitized notebook | Implemented template |
 | SEM1 | connectivity workflow | synthetic prompt -> metadata | semantic tests | one live connectivity artifact | VERIFIED connectivity, not accuracy |
-| SEM2 | grounded semantic claims | docs + MG2 -> claims/candidates | semantic CLI/validators | synthetic/pilot artifacts; full blocked | Implemented; full corpus TBD |
+| SEM2 | grounded semantic claims | docs + MG2 -> claims/candidates | semantic CLI/validators | RSA Full LIVE v4: 100 cases, 490 claims, independent validation PASS | OBSERVED; semantic accuracy/human review TBD |
 | IOC | static endpoint evidence | ZIP/directory + dataset-matched MG2 -> `ioc_records_v1` | `extract`; `validate-extraction` | SkillTrustBench v4; RSA Full v3 | OBSERVED valid; RSA 100 case/375 file |
 | VT | existing report metadata | IOC -> `vt_enrichment_v1` | `enrich-vt`; `validate-enrichment` | RSA live `rsa_vt_live_full_20261114T074114Z` | OBSERVED valid; 37 requests, 34 FOUND, 1 NOT_FOUND, 2 HTTP 400, 0 pending/429 |
 | IOC Graph Delta | supplemental nodes/edges | IOC/validated VT/MG2 IDs -> delta | build/validate graph delta | RSA live delta `rsa_ioc_graph_delta_live_20261114T074114Z` | OBSERVED valid; 1,734 nodes/1,703 edges; canonical merge TBD |

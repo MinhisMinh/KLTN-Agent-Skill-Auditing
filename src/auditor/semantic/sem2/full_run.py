@@ -21,8 +21,11 @@ from ..config import DEFAULT_STRUCTURED_OUTPUT_MODE, SemanticConfig, STRUCTURED_
 from ..llm_client import SemanticClient
 from .contracts import CLAIM_SCHEMA_VERSION, SEM2_SCHEMA_VERSION
 from .checkpoint import Sem2Checkpoint
-from .loader import CASE_ID_RE, load_case_ids, load_documents, segment_document
-from .prompts.claim_extraction_v4 import PROMPT_CONTENT_SHA256, PROMPT_VERSION
+from .loader import (
+    CASE_ID_RE, SOURCE_DECODING_VERSION, load_case_ids, load_documents, rsa_dataset_tree_sha256,
+    rsa_skill_sources, segment_document,
+)
+from .prompts.claim_extraction_v5 import PROMPT_CONTENT_SHA256, PROMPT_VERSION
 from .structured_output import structured_output_identity
 from .validation import validate_sem2_run
 from .workflow import _publish, _segment_key, inference_fingerprint, run_sem2
@@ -55,9 +58,15 @@ def _available_cases(root: Path) -> tuple[set[str], set[str]]:
                             duplicates.add(case_id)
                         available.add(case_id)
     elif root.is_dir():
-        for child in root.iterdir():
-            if child.is_dir() and CASE_ID_RE.fullmatch(child.name) and (child / "SKILL.md").is_file():
-                available.add(child.name)
+        rsa_sources = rsa_skill_sources(root)
+        if rsa_sources is not None:
+            for case_id, (_, path) in rsa_sources.items():
+                if path.is_file() and not path.is_symlink():
+                    available.add(case_id)
+        else:
+            for child in root.iterdir():
+                if child.is_dir() and CASE_ID_RE.fullmatch(child.name) and (child / "SKILL.md").is_file():
+                    available.add(child.name)
     else:
         raise FileNotFoundError(f"benchmark root is not a directory or ZIP: {root}")
     return available, duplicates
@@ -66,6 +75,9 @@ def _available_cases(root: Path) -> tuple[set[str], set[str]]:
 def _dataset_fingerprint(root: Path, selected: list[str]) -> str:
     if root.is_file():
         return sha256_file(root)
+    rsa_tree_hash = rsa_dataset_tree_sha256(root)
+    if rsa_tree_hash is not None:
+        return rsa_tree_hash
     digest = hashlib.sha256()
     for case_id in selected:
         path = (root / case_id / "SKILL.md").resolve(strict=True)
@@ -136,11 +148,12 @@ def plan_sem2_batches(
         manifest = {
             "schema_version": PLAN_SCHEMA_VERSION, "plan_id": plan_id,
             "created_at_utc": datetime.now(timezone.utc).isoformat(), "immutable": True,
-            "benchmark": {"path": str(root), "source_kind": "zip" if root.is_file() else "directory", "fingerprint": dataset},
+            "benchmark": {"path": str(root), "source_kind": "zip" if root.is_file() else ("rsa_directory" if rsa_skill_sources(root) is not None else "directory"), "fingerprint": dataset},
             "selection": {"case_count": len(selected), "case_ids_file": selected_name, "case_ids_sha256": sha256_file(staging / selected_name)},
             "model": {"model_id": model_id, "mode": mode, "temperature": temperature, "max_tokens": max_tokens},
             "prompt": {"version": PROMPT_VERSION, "content_sha256": PROMPT_CONTENT_SHA256},
             "claim_schema_version": CLAIM_SCHEMA_VERSION,
+            "source_decoding_version": SOURCE_DECODING_VERSION,
             "structured_output": structured_output_identity(structured_output_mode),
             "max_segment_tokens": max_segment_tokens,
             "extraction_fingerprint": extraction, "batch_size": batch_size,
@@ -174,6 +187,8 @@ def validate_batch_plan(plan_dir: Path, *, benchmark_root: Path | None = None) -
             errors.append("plan_prompt_mismatch")
         if manifest.get("claim_schema_version") != CLAIM_SCHEMA_VERSION:
             errors.append("plan_claim_schema_mismatch")
+        if manifest.get("source_decoding_version") != SOURCE_DECODING_VERSION:
+            errors.append("plan_source_decoding_mismatch")
         if structured != structured_output_identity(structured["transport_mode"]):
             errors.append("plan_structured_output_mismatch")
         if manifest.get("extraction_fingerprint") != expected_extraction:

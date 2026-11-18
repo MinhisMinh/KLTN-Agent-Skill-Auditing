@@ -1,0 +1,99 @@
+{
+  "batch_count": 10,
+  "batch_size": 10,
+  "batches": [
+    {
+      "batch_id": "batch_0001",
+      "case_count": 10,
+      "case_ids_file": "batch_0001.txt",
+      "sha256": "24c7525a6f9a13abfe1240d0d44bb896f98f7240a7090819677e15294642d2eb"
+    },
+    {
+      "batch_id": "batch_0002",
+      "case_count": 10,
+      "case_ids_file": "batch_0002.txt",
+      "sha256": "d929f625634738f10943b99238d5537f98d6a5dd2a04ce87810aa2305e5f95d6"
+    },
+    {
+      "batch_id": "batch_0003",
+      "case_count": 10,
+      "case_ids_file": "batch_0003.txt",
+      "sha256": "49cb74fb6ac796026d6320e47fdab59b3d463683039b9104203f26e1e8bca015"
+    },
+    {
+      "batch_id": "batch_0004",
+      "case_count": 10,
+      "case_ids_file": "batch_0004.txt",
+      "sha256": "d78285d60da0b615ec3e23e563a370fdacec86ed76841de943ae4981a2cab19b"
+    },
+    {
+      "batch_id": "batch_0005",
+      "case_count": 10,
+      "case_ids_file": "batch_0005.txt",
+      "sha256": "5a2137d88423dd8e516018f1ef43a8d54cc6497879ac0b0bad48d88e9f76cd3c"
+    },
+    {
+      "batch_id": "batch_0006",
+      "case_count": 10,
+      "case_ids_file": "batch_0006.txt",
+      "sha256": "82de2a1a0d0a920b7e9724b334785d691faa7c540db41872f51f91b03a2891d1"
+    },
+    {
+      "batch_id": "batch_0007",
+      "case_count": 10,
+      "case_ids_file": "batch_0007.txt",
+      "sha256": "cae11637f4f9023741cc4dbdeb74b45ae06fc452dd62c4ff8a1744a2164e8931"
+    },
+    {
+      "batch_id": "batch_0008",
+      "case_count": 10,
+      "case_ids_file": "batch_0008.txt",
+      "sha256": "5ae9021d3dcf71d772af2192b915b0763ad2f9a280e7c8ea04e9cc3486b69a19"
+    },
+    {
+      "batch_id": "batch_0009",
+      "case_count": 10,
+      "case_ids_file": "batch_0009.txt",
+      "sha256": "934a51e19af114a839297ae19b4d2d7c24f9fe5e4bf5900e91b6759fca50c0f6"
+    },
+    {
+      "batch_id": "batch_0010",
+      "case_count": 10,
+      "case_ids_file": "batch_0010.txt",
+      "sha256": "4aeb533d178e4790806f76e037a0db4b692cbd1ed54978fd39cfc2ad21e63762"
+    }
+  ],
+  "benchmark": {
+    "fingerprint": "c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2",
+    "path": "D:\\UIT\\KLTN\\Project\\RSA_Data",
+    "source_kind": "rsa_directory"
+  },
+  "claim_schema_version": "sem2_claims_v1",
+  "created_at_utc": "2026-11-18T02:58:57.124036+00:00",
+  "extraction_fingerprint": "b2823d266c31adeaf0fbbe6c46397c93076eeaf72b4eabcbd1d11a12eb172240",
+  "immutable": true,
+  "max_segment_tokens": 5000,
+  "model": {
+    "max_tokens": 2048,
+    "mode": "live",
+    "model_id": "Qwen2.5-32B",
+    "temperature": 0.0
+  },
+  "plan_id": "sem2plan_c8ef89ec4523d1e11f06aa56",
+  "prompt": {
+    "content_sha256": "a9cb4cb58cbeef2deb1047b3ece8875813e4266bde4eb0b278381f3a8b134a7d",
+    "version": "sem2_claim_extraction_nonblank_anchor_prompt_v5"
+  },
+  "schema_version": "sem2_batch_plan_v5",
+  "selection": {
+    "case_count": 100,
+    "case_ids_file": "selected_case_ids.txt",
+    "case_ids_sha256": "b29c179b80ac90e5cb94e6dc22bb746a978904f633dbf3fcb9eedb8324542ab1"
+  },
+  "structured_output": {
+    "json_schema_sha256": "7e34e83ce7bdf4e64fc69d51062df462b51a849b0b85399904af00bdbce7a77c",
+    "parameter": "structured_outputs.json",
+    "transport_mode": "structured_outputs_vllm",
+    "version": "sem2_nonblank_source_anchor_structured_output_v4"
+  }
+}

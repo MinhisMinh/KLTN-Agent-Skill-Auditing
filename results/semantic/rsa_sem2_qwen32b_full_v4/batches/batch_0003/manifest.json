@@ -1,0 +1,117 @@
+{
+  "auxiliary_files": {
+    "segment_status.json": {
+      "sha256": "4e35fbf0aad4b88abacaba87a2ba1dc2a2d194c3a5e90dcc974af4cff28a9ab2",
+      "size_bytes": 6929
+    }
+  },
+  "batch": {
+    "batch_id": "batch_0003",
+    "executed_case_count": 10,
+    "plan_extraction_fingerprint": "3955a267fd71ff4f207ff32dd563debda431e732b070aff38d0062c059da3a41",
+    "plan_id": "sem2plan_f2e51b1c00ddce3deabfcda1",
+    "planned_case_count": 10
+  },
+  "benchmark": {
+    "selected_content_fingerprint": "4ed5f7dfe16552bc9477eb6a1eda2c1777234317fca109e2571679faaf8c3c38",
+    "source_kind": "directory"
+  },
+  "completion_status": "COMPLETED",
+  "created_at_utc": "2026-11-18T03:55:18.018724+00:00",
+  "data_handling": "bounded claim text and source hashes; no full documents, prompts, model responses, endpoint URLs, credentials, or chain-of-thought",
+  "extraction_fingerprint": "3955a267fd71ff4f207ff32dd563debda431e732b070aff38d0062c059da3a41",
+  "files": {
+    "case_coverage.parquet": {
+      "row_count": 10,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "a3f0036dd2a3f3b8f66bc9a99470173fdff66f6058fe296e5d0c6d2b93d50cbe",
+      "size_bytes": 3547
+    },
+    "claim_evidence_candidates.parquet": {
+      "row_count": 0,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "3e030ffc99f6faa13fc3c036c358cf28d7dec5ebf8f9b3b947e539b890b8c8f8",
+      "size_bytes": 2679
+    },
+    "document_inventory.parquet": {
+      "row_count": 10,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "aecec4f5e295b95bea53c9cd9d6045899fede33952cb074e8b853fa3bb4dce75",
+      "size_bytes": 5654
+    },
+    "evidence_candidates.parquet": {
+      "row_count": 0,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "67a461c91510f60711bb963bcfc2cb744c05ad28b30364eade423f52474f1465",
+      "size_bytes": 3224
+    },
+    "extraction_runs.parquet": {
+      "row_count": 10,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "66c1bcea73a3189f59698f803a56ba866f5e619c2f5bf8bc48fabf998ed9f678",
+      "size_bytes": 3649
+    },
+    "semantic_claims.parquet": {
+      "row_count": 66,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "fe7764021aa93fb989b2f13c3d96acf2b7dcbbe0cd322e308bd231fd2d7dca7f",
+      "size_bytes": 15780
+    }
+  },
+  "immutable": true,
+  "mg2_provenance": {
+    "status": "not_used"
+  },
+  "mode": "claims_only",
+  "model": {
+    "max_tokens": 4096,
+    "mock": false,
+    "model_id": "Qwen2.5-32B",
+    "prompt_content_sha256": "a9cb4cb58cbeef2deb1047b3ece8875813e4266bde4eb0b278381f3a8b134a7d",
+    "prompt_version": "sem2_claim_extraction_nonblank_anchor_prompt_v5",
+    "temperature": 0.0
+  },
+  "run_id": "0592f308-6c35-5a8e-8ee1-0ca66562f786",
+  "runtime": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "httpx": "0.28.1",
+      "langgraph": "1.2.17",
+      "langsmith": "0.14.12",
+      "pyarrow": "21.0.0"
+    },
+    "python": "3.12.0"
+  },
+  "schema_version": "sem2_evidence_grounding_v1",
+  "selection": {
+    "case_count": 10,
+    "case_ids": [
+      "rsa_385822560972ea7e4b0755c4",
+      "rsa_3ca2b6866be403c21cc06071",
+      "rsa_3e4ff1442f0703127e3ca5b8",
+      "rsa_40729d295825d030ba9e1c25",
+      "rsa_4377dead77e3a706db621654",
+      "rsa_43ca2aebe52cb9bf588535f6",
+      "rsa_4985c67db819bb63dfdcd096",
+      "rsa_4a21e7f31b7d84b99215d4e7",
+      "rsa_4a812882e70f241efd963760",
+      "rsa_4a8969cf5c4b35cd21907dcb"
+    ]
+  },
+  "structured_output": {
+    "capability_check": {
+      "completion_tokens": 7,
+      "finish_reason": "stop",
+      "latency_ms": 667.9690000000846,
+      "prompt_tokens": 30,
+      "status": "SUPPORTED",
+      "transport_mode": "structured_outputs_vllm"
+    },
+    "json_schema_sha256": "7e34e83ce7bdf4e64fc69d51062df462b51a849b0b85399904af00bdbce7a77c",
+    "parameter": "structured_outputs.json",
+    "transport_mode": "structured_outputs_vllm",
+    "version": "sem2_nonblank_source_anchor_structured_output_v4"
+  },
+  "tool_version": "0.1.0",
+  "trace_status": "disabled"
+}

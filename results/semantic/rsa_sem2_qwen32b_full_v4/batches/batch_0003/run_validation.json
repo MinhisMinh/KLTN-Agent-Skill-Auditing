@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "case_linkage_valid": true,
+    "claim_spans_valid": true,
+    "mg2_provenance_valid": true,
+    "required_files_present": true,
+    "schemas_and_hashes_valid": true,
+    "secret_and_endpoint_scan_clean": true,
+    "uncertainty_semantics_preserved": true
+  },
+  "errors": [],
+  "flow_status_counts": {},
+  "row_counts": {
+    "case_coverage.parquet": 10,
+    "claim_evidence_candidates.parquet": 0,
+    "document_inventory.parquet": 10,
+    "evidence_candidates.parquet": 0,
+    "extraction_runs.parquet": 10,
+    "semantic_claims.parquet": 66
+  },
+  "schema_version": "sem2_evidence_grounding_v1",
+  "status": "valid"
+}

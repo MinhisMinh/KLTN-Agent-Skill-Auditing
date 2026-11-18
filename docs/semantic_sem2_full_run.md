@@ -194,6 +194,17 @@ python -m auditor.semantic validate-sem2 \
   --benchmark-root 'Project/Dataset/SkillTrustBench/skilltrustbench_data/benchmark_full_v1.0.zip'
 ```
 
+### RSA Full LIVE v4 (OBSERVED 2026-11-18)
+
+The validated immutable plan is `experiments/semantic/rsa_sem2_full_plan_v4` with plan ID `sem2plan_f2e51b1c00ddce3deabfcda1`, 100 cases in ten batches, endpoint model ID `Qwen2.5-32B`, prompt v5, `structured_outputs_vllm`, max output 4,096, and max segment 2,500. The final merged bundle is `results/semantic/rsa_sem2_qwen32b_full_v4/final`; 100/100 cases succeeded, 490 claims were grounded, and independent validation passed with no errors. Historical v1-v3 plans/checkpoints remain immutable failure and compatibility evidence.
+
+Resume a missing/failed batch with the same v4 identity:
+
+```powershell
+$env:PYTHONPATH='src'
+python -m auditor.semantic run-sem2-batch --plan-dir 'experiments/semantic/rsa_sem2_full_plan_v4' --batch-id batch_0001 --output-root 'results/semantic/rsa_sem2_qwen32b_full_v4/batches' --checkpoint-root 'results/semantic/rsa_sem2_qwen32b_full_v4/checkpoints' --live --resume --retry-failed
+```
+
 ## Offline MG2 retrieval
 
 Only after restoring every manifest-bound MG2 source artifact:

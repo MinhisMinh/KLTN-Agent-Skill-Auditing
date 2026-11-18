@@ -12,6 +12,8 @@ import httpx
 from auditor.semantic.config import load_config
 from auditor.semantic.llm_client import ClientFailure, OpenAICompatibleClient
 from auditor.semantic.sem2.contracts import CLAIM_CATEGORIES, MODALITIES, POLARITIES
+from auditor.semantic.sem2.claim_extractor import ClaimValidationError
+from auditor.semantic.sem2.preflight import full_contract_preflight
 from auditor.semantic.sem2.structured_output import (
     claim_response_json_schema,
     probe_expected_payload,
@@ -80,6 +82,43 @@ class StructuredOutputTests(unittest.TestCase):
         self.assertEqual(requests[0]["guided_json"], claim_response_json_schema())
         self.assertNotIn("response_format", requests[0])
         self.assertEqual(len(requests), 1)
+
+    def test_client_sends_vllm_structured_outputs_json(self):
+        requests = []
+        def handler(request):
+            requests.append(json.loads(request.content))
+            return httpx.Response(200, json={
+                "model": self.config.model,
+                "choices": [{"message": {"content": '{"claims":[]}'}, "finish_reason": "stop"}],
+            })
+        self._client(handler).invoke(
+            [{"role": "user", "content": "synthetic"}],
+            structured_output=structured_output_request("structured_outputs_vllm"),
+        )
+        self.assertEqual(requests[0]["structured_outputs"]["json"], claim_response_json_schema())
+        self.assertNotIn("guided_json", requests[0])
+        self.assertNotIn("response_format", requests[0])
+        self.assertEqual(structured_output_identity("structured_outputs_vllm")["parameter"], "structured_outputs.json")
+
+    def test_full_contract_preflight_requires_exact_nine_field_claim(self):
+        valid = {
+            "claim_category": "FILE_ACCESS", "normalized_action": "read",
+            "normalized_target": "local configuration file", "subject_or_actor": "skill",
+            "modality": "ASSERTED", "polarity": "AFFIRMED",
+            "source_line_start": 1, "source_line_end": 1, "uncertainty_reason": None,
+        }
+        class FixtureClient:
+            def __init__(self, payload): self.payload = payload
+            def invoke(self, messages, **kwargs):
+                return {"content": json.dumps(self.payload), "model": self_config.model,
+                        "finish_reason": "stop", "usage": {}, "latency_ms": 1.0}
+        self_config = self.config
+        result = full_contract_preflight(self.config, FixtureClient({"claims": [valid]}))
+        self.assertEqual((result["status"], result["claim_count"]), ("PASS", 1))
+        with self.assertRaises(ClaimValidationError):
+            full_contract_preflight(self.config, FixtureClient({"claims": [{
+                "claim_text": "legacy", "source_line_start": 1, "source_line_end": 1,
+            }]}))
 
     def test_rejected_guided_json_is_explicit_and_not_retried_or_downgraded(self):
         calls = 0

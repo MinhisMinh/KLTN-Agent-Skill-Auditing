@@ -19,6 +19,7 @@ from .llm_client import ClientFailure, MockSemanticClient, OpenAICompatibleClien
 from .validation import validate_run
 from .workflow import run_smoke_test
 from .sem2.loader import load_case_ids
+from .sem2.preflight import full_contract_preflight
 from .sem2.validation import validate_sem2_run
 from .sem2.workflow import retrieve_from_claims, run_sem2
 from .sem2.full_run import (
@@ -33,6 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     health = sub.add_parser("check-health", help="check endpoint readiness without inference")
     health.add_argument("--mock", action="store_true")
     health.add_argument("--mock-outcome", choices=("success", "timeout", "auth", "unreachable", "model"), default="success")
+    preflight = sub.add_parser("preflight-sem2", help="run the synthetic full nine-field SEM2 contract gate")
     smoke = sub.add_parser("smoke-test", help="run the bounded benign SEM1 workflow")
     smoke.add_argument("--output-dir", type=Path, default=Path("results/semantic/sem1_infrastructure_pilot_v1"))
     smoke.add_argument("--mock", action="store_true")
@@ -217,6 +219,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             client = MockSemanticClient(config, args.mock_outcome) if args.mock else OpenAICompatibleClient(config)
             result = check_endpoint(client, config)
             code = 0 if result["endpoint_reachable"] and result["authenticated"] and result["model_loaded"] else 1
+        elif args.command == "preflight-sem2":
+            config = load_config(mock=False)
+            result = full_contract_preflight(config, OpenAICompatibleClient(config))
+            code = 0 if result["status"] == "PASS" else 1
         elif args.command == "smoke-test":
             config = load_config(mock=args.mock)
             result = run_smoke_test(

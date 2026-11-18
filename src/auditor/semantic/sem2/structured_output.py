@@ -9,7 +9,9 @@ from .contracts import CLAIM_CATEGORIES, MODALITIES, POLARITIES
 
 
 STRUCTURED_OUTPUT_VERSION = "sem2_nonblank_source_anchor_structured_output_v4"
-STRUCTURED_OUTPUT_MODES = frozenset({"guided_json_vllm", "response_format_json_schema"})
+STRUCTURED_OUTPUT_MODES = frozenset({
+    "guided_json_vllm", "structured_outputs_vllm", "response_format_json_schema",
+})
 STRUCTURED_OUTPUT_NAME = "sem2_grounded_claims"
 
 
@@ -72,6 +74,8 @@ def structured_output_request(mode: str, schema: dict[str, Any] | None = None) -
 def structured_output_parameter(mode: str) -> str:
     if mode == "guided_json_vllm":
         return "guided_json"
+    if mode == "structured_outputs_vllm":
+        return "structured_outputs.json"
     if mode == "response_format_json_schema":
         return "response_format.json_schema"
     raise ValueError(f"unsupported structured-output mode: {mode}")

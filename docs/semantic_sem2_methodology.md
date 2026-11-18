@@ -133,3 +133,9 @@ The token proxy is approximate. Exact source anchoring prevents fabricated persi
 SEM3 can consume the contract after the MG2 source chain is restored, a bounded live SEM2 run validates, and claims/candidates receive independent review. SEM3 must remain separately versioned.
 
 Full-corpus batching, segment-level resume, interruption recovery, and offline merging are specified in `docs/semantic_sem2_full_run.md`.
+
+## RSA Qwen2.5-32B compatibility and Full observation (2026-11-18)
+
+**OBSERVED:** the current endpoint advertises `Qwen2.5-32B`. A simple `guided_json` probe was insufficient: the full claim request returned a legacy three-field shape. `response_format.json_schema` returned HTTP 404. The versioned compatibility path uses `structured_outputs_vllm` (`structured_outputs.json`) plus prompt v5, while retaining the authoritative `sem2_claims_v1` validator and structured-output v4 schema. A synthetic preflight requires exactly one nine-field, line-anchored claim before benchmark inference.
+
+RSA directory ingestion reuses `rsa_inventory_v1` case identities and hides `benign`/`malicious` path components from prompts. Source decoding is versioned as strict UTF-8 followed by strict CP1252; no replacement decoding is allowed. Full plan v4 completed 100/100 cases with 490 claims and independent validation PASS. This establishes processing/grounding integrity, not extraction accuracy.

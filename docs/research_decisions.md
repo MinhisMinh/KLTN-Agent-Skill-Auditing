@@ -382,6 +382,18 @@
 - **Consequences:** Resume does not spend quota repeatedly on provider-rejected lookups, live artifacts retain complete status provenance, and the graph delta contains only actual provider response evidence. HTTP 400 root cause remains provider-side/lookup-specific and is not interpreted as IOC invalidity or safety. Canonical fusion and human-reviewed IOC accuracy remain TBD.
 - **Evidence:** `results/ioc/rsa_vt_live_full_20261114T074114Z/`; `results/ioc/rsa_ioc_graph_delta_live_20261114T074114Z/`; `src/auditor/ioc/vt.py`; `src/auditor/ioc/graph.py`; `tests/test_ioc_vt.py`; `tests/test_ioc_graph_validation.py`.
 
+## DEC-2026-038 — Version SEM2 hosting transport, prompt, and source decoding for RSA Full
+
+- **Date:** 2026-11-18
+- **Status:** Proposed; implementation, Full LIVE run, and independent validation complete; researcher approval TBD
+- **Owner:** TBD
+- **Supersedes:** None; historical SEM2 plans and checkpoints remain immutable
+- **Context:** The new endpoint advertised `Qwen2.5-32B`; simple `guided_json` did not enforce the full nine-field schema, `response_format.json_schema` returned HTTP 404, and one RSA root `SKILL.md` was not valid UTF-8.
+- **Options considered:** Weaken/repair invalid claims; continue the failing plan; require a server-compatible strict transport and version decoding semantics.
+- **Decision and rationale:** Retain `sem2_claims_v1` unchanged; add `structured_outputs_vllm`, prompt v5 with explicit nine-field guidance, a synthetic full-contract preflight, strict CP1252 fallback after strict UTF-8, and include source-decoding identity in the inference fingerprint. Create new immutable plans whenever these identities or token budgets change.
+- **Consequences:** RSA Full v4 completes 100/100 cases with schema/source validation, while v1-v3 remain historical evidence. The remote checkpoint and vLLM version remain TBD because the allow-listed API exposes only the served model name. Semantic precision/recall and modality/polarity correctness require human review.
+- **Evidence:** `src/auditor/semantic/`; `tests/test_semantic_*`; `experiments/semantic/rsa_sem2_full_plan_v4/`; `results/semantic/rsa_sem2_qwen32b_full_v4/final/`; `docs/experiments/rsa_semantic_full_results_v2.md`.
+
 ## Decision entry template
 ### DEC-YYYY-NNN — Title
 - **Date:** YYYY-MM-DD

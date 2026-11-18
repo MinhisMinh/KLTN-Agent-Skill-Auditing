@@ -1,0 +1,64 @@
+{
+  "schema_version": "rsa_semantic_graph_input_contract_v1",
+  "created_at_utc": "2026-11-18T04:25:07.834221+00:00",
+  "status": "READY",
+  "dataset": {
+    "dataset_id": "RSA",
+    "dataset_root": "Project/RSA_Data",
+    "dataset_tree_sha256": "c0b9ce8e58e08a6eb97fbb0c85bf28bdd8184c0f4bcddd33e666ed3da40382b2",
+    "case_identity_namespace": "rsa_mg1_v1",
+    "case_count": 100
+  },
+  "semantic": {
+    "schema_version": "sem2_claims_v1",
+    "evidence_schema_version": "sem2_evidence_grounding_v1",
+    "claim_count": 490,
+    "claims_path": "results/semantic/rsa_sem2_qwen32b_full_v4/final/semantic_claims.parquet",
+    "claims_sha256": "d9dabeea0bb9abcf907b41b8ac41e24cd38fd95d3564e9055b13b65ac6946282",
+    "document_inventory_path": "results/semantic/rsa_sem2_qwen32b_full_v4/final/document_inventory.parquet",
+    "document_inventory_sha256": "eaf9a3f66eae925a76b161c4f476cdbdb5f78f0322e2c667e57b0322fe45e318",
+    "manifest_path": "results/semantic/rsa_sem2_qwen32b_full_v4/final/manifest.json",
+    "manifest_sha256": "370dc8239b6f4c8e29997d2bcbe3e61fa4430218f2504837171a4a42b67cdb75",
+    "validation_path": "results/semantic/rsa_sem2_qwen32b_full_v4/final/run_validation.json",
+    "validation_sha256": "104b5769e0850350bda40eb5977020dfa38aa2a6285261b3da197ceca9d18b35",
+    "validation_status": "PASS"
+  },
+  "inference_identity": {
+    "plan_id": "sem2plan_f2e51b1c00ddce3deabfcda1",
+    "extraction_fingerprint": "3955a267fd71ff4f207ff32dd563debda431e732b070aff38d0062c059da3a41",
+    "served_model_id": "Qwen2.5-32B",
+    "loaded_checkpoint_identity": "TBD_REMOTE_API_NOT_EXPOSED",
+    "prompt_version": "sem2_claim_extraction_nonblank_anchor_prompt_v5",
+    "prompt_content_sha256": "a9cb4cb58cbeef2deb1047b3ece8875813e4266bde4eb0b278381f3a8b134a7d",
+    "structured_output_version": "sem2_nonblank_source_anchor_structured_output_v4",
+    "structured_output_transport": "structured_outputs_vllm",
+    "source_decoding_version": "sem2_source_decode_utf8_cp1252_v2"
+  },
+  "join_readiness": {
+    "rsa_mg2a": {
+      "status": "READY_SHARED_TREE_AND_CASE_IDS",
+      "artifact_path": "results/graph/rsa_mg2a_full_statistics_v1/rsa_mg2a_operation_candidates.parquet",
+      "artifact_sha256": "ab925f15dd1696fe607c7b51c02176b0234cf85093dd1bfb9b23e6055eedf6b9",
+      "row_count": 1285,
+      "case_id_count": 60
+    },
+    "rsa_mg2b": {
+      "status": "READY_SHARED_TREE_AND_CASE_IDS",
+      "artifact_path": "results/graph/rsa_data/mg2b/full_v1/rsa_mg2b_flow_candidates.parquet",
+      "artifact_sha256": "e053ade1ca79655e9ddfce2ff9af2a197d2c636c4b7b11fa4788020e45098acb",
+      "row_count": 343,
+      "case_id_count": 42
+    },
+    "rsa_ioc": {
+      "status": "READY_SHARED_TREE_AND_CASE_IDS",
+      "current_pointer": "results/ioc/current_rsa_artifacts.json",
+      "artifact_path": "results/ioc/rsa_ioc_full_20261114_v3/ioc_records.parquet",
+      "artifact_sha256": "1dca03b845f92cddd2ee432829c433b2627921d3187037534d820424dce3ba91",
+      "row_count": 587,
+      "case_id_count": 96
+    },
+    "crosswalk_required": false,
+    "join_key": "case_id"
+  },
+  "semantic_boundary": "Declared source-grounded capabilities only; no risk label, contradiction, maliciousness, or runtime-behavior inference."
+}

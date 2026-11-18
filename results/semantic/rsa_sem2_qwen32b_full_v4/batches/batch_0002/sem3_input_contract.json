@@ -1,0 +1,54 @@
+{
+  "interface_version": "sem3_input_contract_v1",
+  "interpretation_constraints": [
+    "candidate links are retrieval hypotheses, not semantic contradictions",
+    "NO_RETRIEVED_EVIDENCE is not evidence of safety",
+    "static flow status is not observed runtime behavior",
+    "policy unavailable or unevaluated is neither compliant nor violating"
+  ],
+  "join_contracts": [
+    "semantic_claims.claim_id -> claim_evidence_candidates.claim_id",
+    "document_inventory.case_id -> semantic_claims.case_id",
+    "claim_evidence_candidates operation_id/flow_id/evidence_id are case-scoped MG2 references"
+  ],
+  "run_id": "19a3f26d-a11d-52cf-a405-33b906347b45",
+  "sem2_schema_version": "sem2_evidence_grounding_v1",
+  "tables": {
+    "case_coverage.parquet": {
+      "row_count": 10,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "cb618a9eb85644056e6a5d0abdc3806610d2cfc85d20fd8964fb3091bd6e4e0c",
+      "size_bytes": 3549
+    },
+    "claim_evidence_candidates.parquet": {
+      "row_count": 0,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "3e030ffc99f6faa13fc3c036c358cf28d7dec5ebf8f9b3b947e539b890b8c8f8",
+      "size_bytes": 2679
+    },
+    "document_inventory.parquet": {
+      "row_count": 10,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "bc765e95ad49e4e01bdd20ab2a7609cb3931b251f6b4e20d199b51ed94e6f347",
+      "size_bytes": 5668
+    },
+    "evidence_candidates.parquet": {
+      "row_count": 0,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "67a461c91510f60711bb963bcfc2cb744c05ad28b30364eade423f52474f1465",
+      "size_bytes": 3224
+    },
+    "extraction_runs.parquet": {
+      "row_count": 10,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "fb8de48dc549776efd34004aea42e679fa0268f09b0de56e3510314e34077ed5",
+      "size_bytes": 3646
+    },
+    "semantic_claims.parquet": {
+      "row_count": 72,
+      "schema_version": "sem2_evidence_grounding_v1",
+      "sha256": "7f9a8e57d5e89bb018fceeb2f2c7a576d6d6fce7a569d072704dea7a7f15ec83",
+      "size_bytes": 24125
+    }
+  }
+}

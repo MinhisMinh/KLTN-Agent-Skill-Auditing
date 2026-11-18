@@ -37,7 +37,7 @@ flowchart TD
 
 | Thành phần | Input | Output | Trạng thái VERIFIED tại 2026-11-14 |
 |---|---|---|---|
-| SEM2 | `SKILL.md`, MG2 interface | `sem2_claims_v1`, candidate links | Code và synthetic validation có; full live run chưa có |
+| SEM2 | `SKILL.md`, MG2 interface | `sem2_claims_v1`, candidate links | RSA Full LIVE 100/100 valid; 490 grounded claims; semantic quality review TBD |
 | MG1 v2.1 | ZIP bytes, inventory | AST entities, callsites, bindings | Full artifact nguồn hiện thiếu khỏi workspace; schema/code còn có |
 | MG2A | MG1 callsites/bindings | operation candidates | Python v1 còn đủ; multilingual source artifact hiện thiếu |
 | MG2B | MG2A, hashed source bytes | source-sink flow candidates | Python v1 và multilingual v2 còn đủ |
@@ -57,7 +57,7 @@ flowchart TD
 
 ## 4. Liên kết và vai trò VirusTotal
 
-IOC chỉ gắn `operation_id` khi cùng `case_id`, normalized path và span giao nhau duy nhất. `flow_id` chỉ gắn khi operation đã xác minh và có đúng một flow cùng case/path. Semantic claims chưa được nối trực tiếp trong v1; future fusion phải dùng candidate interface có provenance thay vì cùng case.
+IOC chỉ gắn `operation_id` khi cùng `case_id`, normalized path và span giao nhau duy nhất. `flow_id` chỉ gắn khi operation đã xác minh và có đúng một flow cùng case/path. Semantic claims chưa được nối trực tiếp trong v1; RSA handoff đã xác minh shared tree hash/case IDs với MG2A, MG2B và IOC, nhưng future fusion vẫn phải dùng candidate interface có provenance thay vì chỉ cùng case.
 
 VirusTotal chỉ cung cấp metadata của báo cáo có sẵn qua GET. Module không upload file/source, không submit URL scan và không biến detection count thành nhãn Skill. Mặc định hệ thống dry-run, ưu tiên domain, chặn private/reserved/credential-bearing indicators.
 
