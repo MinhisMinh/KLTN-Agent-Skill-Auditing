@@ -1,0 +1,5 @@
+language_id,operation_count,flow_count,statically_supported_flow_count,possible_but_unresolved_flow_count,policy_assessment_record_count,policy_evaluated_operation_count,policy_unavailable_operation_count
+javascript,19,2,1,1,0,0,19
+python,48,9,1,8,48,0,48
+shell,530,92,4,88,0,0,530
+typescript,4,0,0,0,0,0,4

@@ -1,0 +1,4 @@
+case_id,relative_path,language_id,operation_count,source_operation_count,sink_operation_count,analysis_status,statement_count,ast_node_count,unsupported_construct_count,flow_candidate_count,statically_supported_flow_count,possible_but_unresolved_flow_count,limitation_count
+case_00001,scripts/bootstrap.sh,shell,13,10,3,ANALYZED,12,55,0,3,0,3,6
+case_00014,scripts/bdjobs-applied.js,javascript,3,1,2,ANALYZED,11,41,3,0,0,0,0
+case_00089,scripts/chunk.ts,typescript,3,1,2,ANALYZED,161,995,22,0,0,0,0

@@ -1,0 +1,23 @@
+path,action,status,canonical_replacement,justification,recovery,reverse_reference_result
+results/eda/skilltrustbench_v1_0_p15_context_labels_v1,REMOVED_FROM_BRANCH,VERIFIED,results/eda/skilltrustbench_v1_0_p15_context_labels_v2,"v1 is manifest-less and incomplete; v2 is validated and copied into P1.5 Complete",pre-cleanup-20261129,0 references
+results/graph/mg1_trial_001,REMOVED_FROM_BRANCH,VERIFIED,results/graph/mg1_full_v1,"no reverse references; Full independently validates the same Python MG1 contract at corpus scope",pre-cleanup-20261129,0 references
+results/graph/mg5_baselines_full_v1,REMOVED_FROM_BRANCH,VERIFIED,results/graph/mg5_baselines_full_v2,"same insufficient-ground-truth outcome; v2 adds exact feature/MG4 lineage and performance metadata",pre-cleanup-20261129,0 references
+results/graph/mg1_trial_002,RETAIN,REVIEW_REQUIRED,results/graph/mg1_full_v1,"superseded technically but cited by methodology",not applicable,1 methodology reference
+results/graph/mg2a_pilot_003,RETAIN,REVIEW_REQUIRED,results/graph/mg2a_full_v1,"pilot is bound by MG2B/MG2C/integration pilot manifests and cited methodology",not applicable,8 references
+results/graph/mg2b_pilot_001,RETAIN,REVIEW_REQUIRED,results/graph/mg2b_full_v1,"pilot dependency and methodology evidence",not applicable,6 references
+results/graph/mg2c_pilot_no_policy_001,RETAIN,REVIEW_REQUIRED,results/graph/mg2c_full_no_policy_v1,"pilot dependency and methodology evidence",not applicable,4 references
+results/graph/mg2_integration_pilot_001,RETAIN,REVIEW_REQUIRED,results/graph/mg2_integration_full_v1,"feeds retained MG3 pilots and is cited by methodology/decisions",not applicable,7 references
+results/graph/mg3_pilot_001,RETAIN,REVIEW_REQUIRED,results/graph/mg3_full_v1,"no external reverse reference but paired pilot evidence; retain under uncertainty gate",not applicable,0 references
+results/graph/mg3_pilot_002,RETAIN,REVIEW_REQUIRED,results/graph/mg3_full_v1,"feeds retained MG4 pilots and is cited",not applicable,5 references
+results/graph/mg4_pilot_001,RETAIN,REVIEW_REQUIRED,results/graph/mg4_full_v1,"annotation infrastructure evidence; do not discard without review",not applicable,0 references
+results/graph/mg4_pilot_002,RETAIN,REVIEW_REQUIRED,results/graph/mg4_full_v1,"cited by methodology and research decisions",not applicable,2 references
+results/graph/mg1_multilang_trial_v2,RETAIN,UNIQUE_EXPERIMENTAL,,"independently valid 10-case multilingual AST/callsite evidence; Python Full is not a functional replacement",not applicable,2 references
+results/graph/mg2b_multilang_trial_v2,RETAIN,EXPERIMENTAL,results/graph/mg2b_multilang_full_v2,"cited trial evidence and useful while Full upstream dependencies are absent",not applicable,2 references
+results/graph/mg2_unified_multilang_trial_v2,RETAIN,EXPERIMENTAL,results/graph/mg2_unified_multilang_full_v2,"self-referencing contract plus cited research decision",not applicable,3 references
+results/graph/mg4_review_310_v1,RETAIN,ANNOTATION_WORK,,"user annotation/review work is explicitly protected",not applicable,not a cleanup candidate
+results/graph/mg1_multilang_full_v2_1,RESTORE_PENDING,INCOMPLETE,,"required by multilingual MG2 manifests; historical bytes exist at commit 28055ea but large-file publication strategy is unresolved",local main and commit 28055ea,absent current path
+results/graph/mg2a_multilang_full_v2,RESTORE_PENDING,INCOMPLETE,,"required by multilingual MG2 manifests; historical bytes exist at commit 28055ea but large-file publication strategy is unresolved",local main and commit 28055ea,absent current path
+results/semantic/*,RETAIN,USER_WORK,,"pre-existing modified/deleted/untracked semantic work is outside this cleanup",pre-cleanup committed baseline plus current worktree,not evaluated for deletion
+results/ioc/*;results/ioc_archive/*,RETAIN,OUT_OF_SCOPE,,"existing IOC audit already records archival decisions; no new deletion authorized by this graph cleanup",existing Git/history and archive manifests,retained
+results/graph/rsa_*;results/graph/rsa_data/*;results/graph/canonical/*,RETAIN,OUT_OF_SCOPE,,"RSA/canonical work contains current untracked and validated research artifacts",current worktree and Git history,retained
+KLTN_Auditor_Starter/,RETAIN,UNIQUE_SOURCE,,"hash comparison found unique code documentation and tests",Git history,not a result cleanup candidate

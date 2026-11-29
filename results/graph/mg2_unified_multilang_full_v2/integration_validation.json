@@ -1,0 +1,184 @@
+{
+  "check_count": 23,
+  "checks": {
+    "01_schema_version": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "02_required_files": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "03_input_artifact_provenance": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "04_input_output_hashes": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "05_independent_source_validation": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "06_output_schemas": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "07_unique_node_ids": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "08_unique_edge_ids": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "09_edge_endpoint_existence": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "10_case_isolation": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "11_operation_ast_linkage": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "12_flow_operation_linkage": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "13_evidence_integrity": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "14_language_partition": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "15_merge_count_reconciliation": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "16_source_record_preservation": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "17_flow_status_preservation": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "18_policy_integrity_and_honesty": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "19_no_forbidden_risk_or_label_fields": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "20_deterministic_identity_and_order": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "21_mg3_interface_contract": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "22_coverage_reconciliation": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    },
+    "23_stored_validation": {
+      "error_count": 0,
+      "errors": [],
+      "samples": [],
+      "status": "valid"
+    }
+  },
+  "delta_edge_count": 239683,
+  "delta_node_count": 213205,
+  "errors": [],
+  "evidence_count": 81228,
+  "flow_count": 26478,
+  "flow_counts_by_language": {
+    "javascript": 56,
+    "python": 110,
+    "shell": 26312
+  },
+  "flow_status_counts": {
+    "POSSIBLE_BUT_UNRESOLVED": 25178,
+    "STATICALLY_SUPPORTED": 1300
+  },
+  "flow_status_counts_by_origin": {
+    "non_python_multilang_v2": {
+      "POSSIBLE_BUT_UNRESOLVED": 25071,
+      "STATICALLY_SUPPORTED": 1297
+    },
+    "python_mg2_v1": {
+      "POSSIBLE_BUT_UNRESOLVED": 107,
+      "STATICALLY_SUPPORTED": 3
+    }
+  },
+  "operation_count": 199641,
+  "operation_counts_by_language": {
+    "javascript": 1449,
+    "python": 13564,
+    "shell": 184532,
+    "typescript": 96
+  },
+  "policy_coverage_counts": {
+    "UNAVAILABLE_NO_POLICY": 13564
+  },
+  "policy_record_count": 13564,
+  "policy_status_counts": {
+    "UNRESOLVED": 13564
+  },
+  "schema_version": "mg2_unified_multilang_graph_v2",
+  "source_revalidation_performed": true,
+  "status": "valid"
+}

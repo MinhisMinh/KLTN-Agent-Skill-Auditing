@@ -1,0 +1,130 @@
+{
+  "authoritative_tables": {
+    "flows": "unified_flows",
+    "integration_delta_edges": "graph_edges",
+    "integration_delta_nodes": "graph_nodes",
+    "operations": "unified_operations",
+    "ordered_flow_evidence": "unified_flow_evidence",
+    "policy": "unified_policy_annotations"
+  },
+  "base_graph": {
+    "edges": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_multilang_full_v2_1\\graph_edges.parquet",
+      "row_count": 2011429,
+      "sha256": "1630dae6d141a87d329b7ba464c4fa51d70b372378bedb00b2fae4a6353e862d",
+      "size_bytes": 171765845
+    },
+    "nodes": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_multilang_full_v2_1\\graph_nodes.parquet",
+      "row_count": 2010559,
+      "sha256": "391c51e721663bcdc79f0811d41c3b7b9ca84420c0a53af100f14220f72b287d",
+      "size_bytes": 125885929
+    },
+    "referenced_not_copied": true
+  },
+  "integration_schema_version": "mg2_unified_multilang_graph_v2",
+  "interface_version": "mg3_multilang_input_interface_v2",
+  "interpretation_constraints": [
+    "STATICALLY_SUPPORTED is static-analysis support, not maliciousness.",
+    "POSSIBLE_BUT_UNRESOLVED must not be upgraded or used as a confirmed label.",
+    "Missing flow evidence is not proof of safety.",
+    "Missing policy coverage is unevaluated, not compliant.",
+    "No field in this interface is a human-confirmed edge label or model prediction."
+  ],
+  "join_contracts": [
+    {
+      "cardinality": "many-to-one",
+      "from": "unified_operations.ast_entity_id",
+      "to": "base_graph.nodes.node_id"
+    },
+    {
+      "cardinality": "many-to-one",
+      "from": "unified_flows.source_operation_id",
+      "to": "unified_operations.operation_id"
+    },
+    {
+      "cardinality": "many-to-one",
+      "from": "unified_flows.sink_operation_id",
+      "to": "unified_operations.operation_id"
+    },
+    {
+      "cardinality": "many-to-one_ordered_by_step_index",
+      "from": "unified_flow_evidence.flow_id",
+      "to": "unified_flows.flow_id"
+    },
+    {
+      "cardinality": "zero_or_one_to_one",
+      "from": "unified_policy_annotations.operation_id",
+      "to": "unified_operations.operation_id"
+    }
+  ],
+  "policy_semantics": {
+    "binding": {
+      "policy_id": null,
+      "policy_version": null,
+      "sha256": null,
+      "source_path": null,
+      "status": "not_provided",
+      "task_id": null
+    },
+    "evaluated_operation_count": 0,
+    "missing_annotation_means": "not_evaluated_not_safe",
+    "mode": "unavailable_no_policy",
+    "non_python_automatic_inheritance": false,
+    "source_record_count": 48
+  },
+  "selected_cases": [
+    "case_00001",
+    "case_00004",
+    "case_00030",
+    "case_00037",
+    "case_00178",
+    "case_00552",
+    "case_01293"
+  ],
+  "selection_mode": "representative_trial",
+  "tables": {
+    "graph_edges": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\graph_edges.parquet",
+      "row_count": 752,
+      "sha256": "cd105422815cc61ca2c510a4e88d3c5262e60613f5c129487fded2fa8668983c",
+      "size_bytes": 98449
+    },
+    "graph_nodes": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\graph_nodes.parquet",
+      "row_count": 649,
+      "sha256": "48f5e40c0b99fd3ef0911f62cd84656c5d4bffb269c77bbb06672fb0e2c494ff",
+      "size_bytes": 39641
+    },
+    "python_ast_id_mapping": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\python_ast_id_mapping.parquet",
+      "row_count": 48,
+      "sha256": "045427633cae3b3017c5004d4aeb84b2856cd7ed0553389e116eb7502029ed28",
+      "size_bytes": 13341
+    },
+    "unified_flow_evidence": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_flow_evidence.parquet",
+      "row_count": 476,
+      "sha256": "d16ca09838c3cdbe6b34a74a3c0a15893f0df9ad7b6b2e9ee109f4bf34e9cb83",
+      "size_bytes": 44322
+    },
+    "unified_flows": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_flows.parquet",
+      "row_count": 103,
+      "sha256": "464a35372859314e4bf517b5c82f2563a7f0c89fcb600a8ec6b86315fdbfbceb",
+      "size_bytes": 52912
+    },
+    "unified_operations": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_operations.parquet",
+      "row_count": 601,
+      "sha256": "5eaad8bdb9e03a21966f7df9bbbd9cff9317c8c88b8b58d149bed9048691a5c2",
+      "size_bytes": 105439
+    },
+    "unified_policy_annotations": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_policy_annotations.parquet",
+      "row_count": 48,
+      "sha256": "04f188ae9aefaa512998d0f066c40c951f0859b067386de0a4b25b9d4e29f8a2",
+      "size_bytes": 11521
+    }
+  }
+}

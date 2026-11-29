@@ -1,0 +1,4 @@
+language_id,eligible_file_count,analyzed_file_count,budget_exceeded_file_count,analysis_error_file_count,operation_count,source_operation_count,sink_operation_count,flow_candidate_count,statically_supported_flow_count,possible_but_unresolved_flow_count,case_count,cases_with_flow_count
+javascript,1140,273,0,0,1449,594,855,56,6,50,520,56
+shell,3429,2902,0,0,184532,117283,67249,26312,1291,25021,1925,1435
+typescript,349,17,0,0,96,37,59,0,0,0,104,0

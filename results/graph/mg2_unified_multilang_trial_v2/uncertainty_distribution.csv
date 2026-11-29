@@ -1,0 +1,5 @@
+dimension,value,count
+flow_analysis_status,POSSIBLE_BUT_UNRESOLVED,97
+flow_analysis_status,STATICALLY_SUPPORTED,6
+policy_assessment_status,UNRESOLVED,48
+policy_coverage_status,UNAVAILABLE_NO_POLICY,48

@@ -1,0 +1,47 @@
+{
+  "cross_case_flow_count": 0,
+  "delta_edge_count": 26368,
+  "duplicate_edge_id_count": 0,
+  "duplicate_evidence_id_count": 0,
+  "duplicate_flow_id_count": 0,
+  "errors": [],
+  "evidence_count": 79937,
+  "flow_count": 26368,
+  "flow_counts_by_language": {
+    "javascript": 56,
+    "shell": 26312
+  },
+  "flow_status_counts": {
+    "POSSIBLE_BUT_UNRESOLVED": 25071,
+    "STATICALLY_SUPPORTED": 1297
+  },
+  "forbidden_field_occurrence_count": 0,
+  "invalid_edge_count": 0,
+  "invalid_evidence_count": 0,
+  "invalid_flow_count": 0,
+  "orphan_endpoint_count": 0,
+  "schema_version": "mg2b_multilang_flows_v2",
+  "sink_type_counts": {
+    "DYNAMIC_EXEC": 495,
+    "FILE_WRITE": 11182,
+    "NETWORK_SEND": 1601,
+    "PROCESS_EXEC": 13090
+  },
+  "source_sink_type_counts": {
+    "ENV_READ->DYNAMIC_EXEC": 495,
+    "ENV_READ->FILE_WRITE": 9459,
+    "ENV_READ->NETWORK_SEND": 1562,
+    "ENV_READ->PROCESS_EXEC": 12794,
+    "FILE_READ->FILE_WRITE": 1380,
+    "FILE_READ->NETWORK_SEND": 39,
+    "FILE_READ->PROCESS_EXEC": 271,
+    "NETWORK_RECEIVE->FILE_WRITE": 343,
+    "NETWORK_RECEIVE->PROCESS_EXEC": 25
+  },
+  "source_type_counts": {
+    "ENV_READ": 24310,
+    "FILE_READ": 1690,
+    "NETWORK_RECEIVE": 368
+  },
+  "status": "valid"
+}

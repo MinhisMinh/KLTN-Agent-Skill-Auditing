@@ -1,0 +1,5 @@
+language_id,limitation,count
+javascript,unsupported_construct,3
+shell,sink_operation_unresolved,3
+shell,source_operation_unresolved,3
+typescript,unsupported_construct,22
