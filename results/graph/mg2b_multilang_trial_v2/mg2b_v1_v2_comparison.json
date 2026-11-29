@@ -1,0 +1,18 @@
+{
+  "combined_count_if_explicitly_merged": 113,
+  "compatibility": "MG2B v1 remains immutable; MG2B multilingual v2 is a separately versioned non-Python delta.",
+  "language_sets_are_disjoint": true,
+  "multilang_v2_delta_languages": [
+    "javascript",
+    "shell",
+    "typescript"
+  ],
+  "non_python_mg2b_v2_flow_count": 3,
+  "python_mg2b_v1_flow_count": 110,
+  "python_v1_languages": [
+    "python"
+  ],
+  "python_v1_modified": false,
+  "schema_version": "mg2b_v1_v2_comparison_v1",
+  "silent_concatenation_performed": false
+}

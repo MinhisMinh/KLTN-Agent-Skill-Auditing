@@ -1,7 +1,0 @@
-{
-  "errors": [],
-  "status": "valid_insufficient_ground_truth_gate",
-  "training_status": "insufficient_ground_truth",
-  "unexpected_model_artifact_count": 0,
-  "unexpected_prediction_artifact_count": 0
-}

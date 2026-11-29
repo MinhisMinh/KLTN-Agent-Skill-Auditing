@@ -1,0 +1,296 @@
+{
+  "catalog_and_rule_versions": [
+    "mg2a_multilang_catalog_v2",
+    "mg2a_python_api_catalog_v1",
+    "mg2b_dataflow_v1",
+    "mg2b_multilang_rules_v2"
+  ],
+  "contains_malicious_labels": false,
+  "contains_predicted_risk_edges": false,
+  "contains_runtime_behavior": false,
+  "dataset_sha256": "e1d8950ef01c3b24fa80e32101844abc8c5ab3a0a38525427e8b16f00a414ae4",
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pyarrow": "21.0.0",
+    "python": "3.12.0"
+  },
+  "flow_counts_by_language": {
+    "javascript": 2,
+    "python": 9,
+    "shell": 92
+  },
+  "flow_status_distribution": {
+    "POSSIBLE_BUT_UNRESOLVED": 97,
+    "STATICALLY_SUPPORTED": 6
+  },
+  "generated_at_utc": "2026-10-23T13:39:20.868180+00:00",
+  "git": {
+    "commit": "28055ea62c29f2b7b924729deda40e34e1e75fee",
+    "dirty": true
+  },
+  "input_directories": {
+    "mg1_multilang": "D:\\UIT\\KLTN\\results\\graph\\mg1_multilang_full_v2_1",
+    "mg2a_multilang": "D:\\UIT\\KLTN\\results\\graph\\mg2a_multilang_full_v2",
+    "mg2a_python_v1": "D:\\UIT\\KLTN\\results\\graph\\mg2a_full_v1",
+    "mg2b_multilang": "D:\\UIT\\KLTN\\results\\graph\\mg2b_multilang_full_v2",
+    "mg2b_python_v1": "D:\\UIT\\KLTN\\results\\graph\\mg2b_full_v1",
+    "mg2c_python_v1": "D:\\UIT\\KLTN\\results\\graph\\mg2c_full_no_policy_v1"
+  },
+  "input_manifests": {
+    "mg1_multilang": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_multilang_full_v2_1\\graph_manifest.json",
+      "sha256": "7205a7036dc2d4740b3336af93557549a23a7eee98eafe7ae1b2c5625f860557",
+      "size_bytes": 4978
+    },
+    "mg2a_multilang": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_multilang_full_v2\\operation_manifest.json",
+      "sha256": "07619cf1212545e1b7d85d21c358aa5eda3715b11da62632cbdb7e242cbdcd1d",
+      "size_bytes": 8315
+    },
+    "mg2a_python_v1": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_full_v1\\operation_manifest.json",
+      "sha256": "338def6f302969179dd6a5b080cd0c5bba87102ccead8c97d227efa37cc41c84",
+      "size_bytes": 2231
+    },
+    "mg2b_multilang": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_multilang_full_v2\\flow_manifest.json",
+      "sha256": "a64a8d1d8ad88023ad64a1bf081948f422c720f1f6db5c8f6d33e274fc653e5e",
+      "size_bytes": 7398
+    },
+    "mg2b_python_v1": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_full_v1\\dataflow_manifest.json",
+      "sha256": "c383a40960c2ecfe4b0b8d77a57a2bb6cff8004ad9a6c762db5d8843cc0cca90",
+      "size_bytes": 2212
+    },
+    "mg2c_python_v1": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2c_full_no_policy_v1\\policy_manifest.json",
+      "sha256": "a877baa6d58589f4724fb07a5b7aa9162e42ffea9a474eecc5a0948646647bd4",
+      "size_bytes": 2407
+    }
+  },
+  "input_schema_versions": {
+    "mg1_multilang": "mg1_multilang_graph_v2_1",
+    "mg2a_multilang": "mg2a_multilang_operations_v2",
+    "mg2a_python_v1": "mg2a_operations_v1",
+    "mg2b_multilang": "mg2b_multilang_flows_v2",
+    "mg2b_python_v1": "mg2b_dataflow_v1",
+    "mg2c_python_v1": "mg2c_assessment_v1"
+  },
+  "input_tables": {
+    "mg1_callsites": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_multilang_full_v2_1\\callsites.parquet",
+      "sha256": "b218fbe09f5be227d698b7d4734ebe339de89440884712462e27ae014db6df73",
+      "size_bytes": 74100019
+    },
+    "mg1_edges": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_multilang_full_v2_1\\graph_edges.parquet",
+      "sha256": "1630dae6d141a87d329b7ba464c4fa51d70b372378bedb00b2fae4a6353e862d",
+      "size_bytes": 171765845
+    },
+    "mg1_nodes": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg1_multilang_full_v2_1\\graph_nodes.parquet",
+      "sha256": "391c51e721663bcdc79f0811d41c3b7b9ca84420c0a53af100f14220f72b287d",
+      "size_bytes": 125885929
+    },
+    "mg2a_multilang_operations": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_multilang_full_v2\\operations.parquet",
+      "sha256": "699bddc90f4fdfa3aca480dee9cb2412c8d41757300a4e08d655d4ce0f22e0ba",
+      "size_bytes": 20322305
+    },
+    "mg2a_python_operations": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2a_full_v1\\operations.parquet",
+      "sha256": "2601e1b717e4a97ce262073dc88a1ca6485e16e1787f67ea844eb3cfbbd85ae3",
+      "size_bytes": 1185864
+    },
+    "mg2b_multilang_evidence": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_multilang_full_v2\\flow_evidence.parquet",
+      "sha256": "0a43bf34775f144e934923619580ce253d92b4f25442e68c8badf0a2c298ec62",
+      "size_bytes": 4475003
+    },
+    "mg2b_multilang_flows": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_multilang_full_v2\\flow_candidates.parquet",
+      "sha256": "cc8ef4c3f0cf2858a980bfce493d30b0bfbf4bc03caa7f49dcf3e359c6f54c28",
+      "size_bytes": 5756804
+    },
+    "mg2b_python_flows": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2b_full_v1\\dataflow_candidates.parquet",
+      "sha256": "caa6bce12789ff010c6ffc727be24111063325c4f771c02e1754a5eb71b5a855",
+      "size_bytes": 33781
+    },
+    "mg2c_policy_assessments": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2c_full_no_policy_v1\\policy_assessments.parquet",
+      "sha256": "d6baa6ff7167ee8264e48050d356fd3745ea306c8f00f40725fe6c1b0939b57a",
+      "size_bytes": 1096822
+    }
+  },
+  "known_limitations": [
+    "Python v1 operations require an explicit exact-span/evidence mapping to MG1 v2.1 AST IDs.",
+    "MG2C v1 is Python-only; the available Full artifact has no trusted policy loaded.",
+    "No TypeScript Full flow candidates were emitted; this is not evidence of no TypeScript flow.",
+    "Shell flow candidates are conservative and predominantly POSSIBLE_BUT_UNRESOLVED."
+  ],
+  "logical_graph": {
+    "base_graph_referenced_not_copied": true,
+    "edge_count": 10682,
+    "edge_counts_by_type": {
+      "AST_CONTAINS_ENTITY": 9686,
+      "AST_REPRESENTS_OPERATION": 601,
+      "FILE_HAS_AST_ROOT": 48,
+      "FILE_HAS_FINDING": 67,
+      "FINDING_MATCHES_CAPABILITY": 48,
+      "POLICY_ASSESSES_OPERATION": 48,
+      "SKILL_CONTAINS_FILE": 81,
+      "STATIC_DATA_DEPENDENCY": 103
+    },
+    "integration_delta_edge_count": 752,
+    "integration_delta_node_count": 649,
+    "node_count": 10556,
+    "node_counts_by_type": {
+      "APICapability": 18,
+      "ASTEntity": 9734,
+      "File": 81,
+      "Operation": 601,
+      "PolicyAssessment": 48,
+      "Skill": 7,
+      "StaticFinding": 67
+    }
+  },
+  "merge_accounting": {
+    "conflicting_duplicate_flow_count": 0,
+    "conflicting_duplicate_operation_count": 0,
+    "exact_duplicate_flow_count": 0,
+    "exact_duplicate_operation_count": 0,
+    "non_python_v2_flow_count": 94,
+    "non_python_v2_operation_count": 553,
+    "python_v1_flow_count": 9,
+    "python_v1_operation_count": 48,
+    "quarantined_record_count": 0,
+    "rejected_record_count": 0,
+    "unified_flow_count": 103,
+    "unified_operation_count": 601
+  },
+  "operation_counts_by_language": {
+    "javascript": 19,
+    "python": 48,
+    "shell": 530,
+    "typescript": 4
+  },
+  "output_artifacts": {
+    "graph_edges.parquet": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\graph_edges.parquet",
+      "row_count": 752,
+      "sha256": "cd105422815cc61ca2c510a4e88d3c5262e60613f5c129487fded2fa8668983c",
+      "size_bytes": 98449
+    },
+    "graph_nodes.parquet": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\graph_nodes.parquet",
+      "row_count": 649,
+      "sha256": "48f5e40c0b99fd3ef0911f62cd84656c5d4bffb269c77bbb06672fb0e2c494ff",
+      "size_bytes": 39641
+    },
+    "integration_limitations.csv": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\integration_limitations.csv",
+      "sha256": "9ee6d96f02b920ed458f7623db808c663800d09d1d47ddaf310905f36d328859",
+      "size_bytes": 846
+    },
+    "integration_review_queue.csv": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\integration_review_queue.csv",
+      "sha256": "af0bdae90f4d3ead0d5fe96f06886425b6fb4a99e64060f15dcdd95810646708",
+      "size_bytes": 48298
+    },
+    "language_coverage.csv": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\language_coverage.csv",
+      "sha256": "d9e137f0e7386de6253f2b29474ec5d2f39037a55ae3b70f896fb2b8a7356c84",
+      "size_bytes": 312
+    },
+    "merge_accounting.json": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\merge_accounting.json",
+      "sha256": "42c4c0fc9843be492ee7aa13adacdce539af1456829a99cea423f6b6b5101774",
+      "size_bytes": 443
+    },
+    "mg3_multilang_input_contract.json": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\mg3_multilang_input_contract.json",
+      "sha256": "2b23a3c5aad72aaed7a1545d8a2c71bab603fc691ac36d71c5312160bfb94afc",
+      "size_bytes": 4839
+    },
+    "python_ast_id_mapping.parquet": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\python_ast_id_mapping.parquet",
+      "row_count": 48,
+      "sha256": "045427633cae3b3017c5004d4aeb84b2856cd7ed0553389e116eb7502029ed28",
+      "size_bytes": 13341
+    },
+    "scientific_integration_report.md": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\scientific_integration_report.md",
+      "sha256": "a5b3d5d68c25097fb9079a60f1f6e4cf51234fac10ca271ca1d7a82eb334e502",
+      "size_bytes": 490
+    },
+    "uncertainty_distribution.csv": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\uncertainty_distribution.csv",
+      "sha256": "b966b3b3b047717e7a8907d6e3e14c3d15c8e17eb625c9057e7e4d98b8d49599",
+      "size_bytes": 206
+    },
+    "unified_flow_evidence.parquet": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_flow_evidence.parquet",
+      "row_count": 476,
+      "sha256": "d16ca09838c3cdbe6b34a74a3c0a15893f0df9ad7b6b2e9ee109f4bf34e9cb83",
+      "size_bytes": 44322
+    },
+    "unified_flows.parquet": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_flows.parquet",
+      "row_count": 103,
+      "sha256": "464a35372859314e4bf517b5c82f2563a7f0c89fcb600a8ec6b86315fdbfbceb",
+      "size_bytes": 52912
+    },
+    "unified_operations.parquet": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_operations.parquet",
+      "row_count": 601,
+      "sha256": "5eaad8bdb9e03a21966f7df9bbbd9cff9317c8c88b8b58d149bed9048691a5c2",
+      "size_bytes": 105439
+    },
+    "unified_policy_annotations.parquet": {
+      "path": "D:\\UIT\\KLTN\\results\\graph\\mg2_unified_multilang_trial_v2\\unified_policy_annotations.parquet",
+      "row_count": 48,
+      "sha256": "04f188ae9aefaa512998d0f066c40c951f0859b067386de0a4b25b9d4e29f8a2",
+      "size_bytes": 11521
+    }
+  },
+  "policy_coverage": {
+    "binding": {
+      "policy_id": null,
+      "policy_version": null,
+      "sha256": null,
+      "source_path": null,
+      "status": "not_provided",
+      "task_id": null
+    },
+    "evaluated_operation_count": 0,
+    "mode": "unavailable_no_policy",
+    "source_record_count": 48,
+    "unavailable_operation_count": 601
+  },
+  "runtime": {
+    "peak_memory_bytes": null,
+    "peak_memory_note": "not measured portably; base graph scanned in 65,536-row batches",
+    "seconds": 1146.61491
+  },
+  "schema_version": "mg2_unified_multilang_graph_v2",
+  "selection": {
+    "case_count": 7,
+    "case_ids": [
+      "case_00001",
+      "case_00004",
+      "case_00030",
+      "case_00037",
+      "case_00178",
+      "case_00552",
+      "case_01293"
+    ],
+    "file_count": 81,
+    "mode": "representative_trial"
+  },
+  "tool": {
+    "name": "kltn-auditor-mg2-integration-multilang",
+    "version": "0.2.0"
+  },
+  "validation_status": "valid"
+}

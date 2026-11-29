@@ -1,0 +1,32 @@
+{
+  "cross_case_flow_count": 0,
+  "delta_edge_count": 3,
+  "duplicate_edge_id_count": 0,
+  "duplicate_evidence_id_count": 0,
+  "duplicate_flow_id_count": 0,
+  "errors": [],
+  "evidence_count": 9,
+  "flow_count": 3,
+  "flow_counts_by_language": {
+    "shell": 3
+  },
+  "flow_status_counts": {
+    "POSSIBLE_BUT_UNRESOLVED": 3
+  },
+  "forbidden_field_occurrence_count": 0,
+  "invalid_edge_count": 0,
+  "invalid_evidence_count": 0,
+  "invalid_flow_count": 0,
+  "orphan_endpoint_count": 0,
+  "schema_version": "mg2b_multilang_flows_v2",
+  "sink_type_counts": {
+    "PROCESS_EXEC": 3
+  },
+  "source_sink_type_counts": {
+    "ENV_READ->PROCESS_EXEC": 3
+  },
+  "source_type_counts": {
+    "ENV_READ": 3
+  },
+  "status": "valid"
+}
