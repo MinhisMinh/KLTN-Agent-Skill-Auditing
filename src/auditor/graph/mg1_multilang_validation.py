@@ -16,8 +16,10 @@ from .mg1_multilang_contracts import (
     FILE_COVERAGE_SCHEMA,
     LANGUAGE_COVERAGE_COLUMNS,
     MG1_MULTILANG_AST_SCHEMA_VERSION,
+    MG1_MULTILANG_AST_SCHEMA_VERSION_V2,
     MG1_MULTILANG_CALLSITE_SCHEMA_VERSION,
-    MG1_MULTILANG_GRAPH_SCHEMA_VERSION,
+    MG1_MULTILANG_GRAPH_SCHEMA_VERSION_V2,
+    SUPPORTED_MG1_MULTILANG_GRAPH_SCHEMAS,
     PARSE_STATUSES,
     REQUIRED_AST_ATTRIBUTES,
 )
@@ -83,9 +85,14 @@ def validate_mg1_multilang_directory(graph_dir: Path) -> dict[str, Any]:
 
     manifest = _load_json(required["graph_manifest.json"])
     stored_validation = _load_json(required["mg1_multilang_validation.json"])
-    if manifest.get("schema_version") != MG1_MULTILANG_GRAPH_SCHEMA_VERSION:
+    if manifest.get("schema_version") not in SUPPORTED_MG1_MULTILANG_GRAPH_SCHEMAS:
         raise ValueError("unsupported MG1 multilingual schema version")
-    if manifest.get("ast_schema_version") != MG1_MULTILANG_AST_SCHEMA_VERSION:
+    expected_ast_schema = (
+        MG1_MULTILANG_AST_SCHEMA_VERSION_V2
+        if manifest.get("schema_version") == MG1_MULTILANG_GRAPH_SCHEMA_VERSION_V2
+        else MG1_MULTILANG_AST_SCHEMA_VERSION
+    )
+    if manifest.get("ast_schema_version") != expected_ast_schema:
         raise ValueError("unexpected AST schema version")
     if manifest.get("callsite_schema_version") != MG1_MULTILANG_CALLSITE_SCHEMA_VERSION:
         raise ValueError("unexpected callsite schema version")
@@ -118,7 +125,7 @@ def validate_mg1_multilang_directory(graph_dir: Path) -> dict[str, Any]:
         nodes,
         edges,
         expected_counts=manifest.get("expected_graph_counts"),
-        schema_version=MG1_MULTILANG_GRAPH_SCHEMA_VERSION,
+        schema_version=str(manifest["schema_version"]),
     )
     errors.extend(graph_report["errors"])
     node_by_id = {str(row["node_id"]): row for row in nodes}
@@ -136,7 +143,7 @@ def validate_mg1_multilang_directory(graph_dir: Path) -> dict[str, Any]:
         parsed_attributes[node_id] = attributes
         missing_attribute_count += int(not REQUIRED_AST_ATTRIBUTES.issubset(attributes))
         if (
-            attributes.get("attribute_schema_version") != MG1_MULTILANG_AST_SCHEMA_VERSION
+            attributes.get("attribute_schema_version") != expected_ast_schema
             or attributes.get("normalized_kind") not in {
                 "MODULE", "FUNCTION", "CLASS", "IMPORT", "CALL", "COMMAND",
                 "ASSIGNMENT", "CONDITIONAL", "LOOP", "TRY", "DATA_LITERAL",

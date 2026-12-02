@@ -1,0 +1,7 @@
+results/graph/risk_search/**/*.json text eol=lf
+results/graph/risk_search/**/*.jsonl text eol=lf
+results/graph/risk_retrieval/**/*.json text eol=lf
+results/graph/risk_retrieval/**/*.jsonl text eol=lf
+results/graph/risk_context/**/*.json text eol=lf
+results/graph/risk_context/**/*.jsonl text eol=lf
+results/graph/rsa_profiles/**/*.json text eol=lf
